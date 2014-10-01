@@ -71,10 +71,21 @@ header {
 	}
 }
 
+
+.landingClip {
+	width: 100%;
+	overflow-x: hidden;
+}
 .landing {
 	position: relative;
-	padding-top: (9/16) * 100%;
+	
 	$transDur: 0.6s;
+
+	&:after {
+		content: '';
+		display: block;
+		padding-top: (9/16) * 100%;
+	}
 	
 	.slides {
 		

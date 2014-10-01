@@ -1,3 +1,4 @@
+	<div class="landingClip">
 	<div class="landing">
 
 
@@ -17,6 +18,7 @@
 			</a>
 		</div>
 	</div>
+</div>
 
 	<script>
 	$(function() {
@@ -52,7 +54,7 @@
 				$toutTxt.css('color', $img.attr('data-text-color'));
 
 
-				next(idx, 4000);
+				next(idx, 5500);
 			}
 
 			var isLoaded = false, isDelayed = false;
@@ -72,16 +74,24 @@
 		}
 
 		function onResize() {
-			 var wd = $body.width();
-			$tout.css('font-size', (wd * 0.025)+'px');
+			var wd = $body.width(),
+			ht = $win.height() - landingTop,
+			targRatio = 16/9,
+			spaceRatio =  wd/ht,
+			wdScl = Math.max(1, targRatio/spaceRatio);
+
+			$tout.css('font-size', (wdScl * wd * 0.025)+'px');
+			$landing.css('width', (wd * wdScl) +'px');
 		}
 
 
 
-		var $win, $body, $curImg, $imgs, numImgs, $toutTxt;
+		var $win, $body, $curImg, $imgs, numImgs, $toutTxt, $landing, landingTop;
 
 		$win = $(window);
 		$body = $('body');
+		$landing = $('.landing');
+		landingTop = $landing.offset().top;
 
 		$toutTxt = $('.toutLink');
 		$imgs = $('.slides img');

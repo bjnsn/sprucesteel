@@ -168,8 +168,17 @@ header::after {
   background: url("../img/woodStrip.jpg") repeat;
 }
 
+.landingClip {
+  width: 100%;
+  overflow-x: hidden;
+}
+
 .landing {
   position: relative;
+}
+.landing:after {
+  content: '';
+  display: block;
   padding-top: 56.25%;
 }
 .landing .slides img {
