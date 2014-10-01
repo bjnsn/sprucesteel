@@ -1,0 +1,198 @@
+html, body {
+	font-family: $SANS;
+	background: #F6F6F6;
+	min-width: 750px;
+}
+
+header {
+	
+	$logoWd: 133px;
+	background: #FFF;
+	height: 70px;
+
+	position: relative;
+	
+	.identity {
+		.logo {
+			display: block;
+			position: absolute;
+
+			top: 13px;
+			left: ($sideColWd - $logoWd) * 0.5;
+			width: $logoWd;
+			height: 44px;
+			background: url('../img/logo.svg') no-repeat;
+
+			.lteIE8 & {
+				background: url('../img/logo.png') no-repeat;
+			}
+		}
+
+		.description {
+			@extend %headerText;
+			position: absolute;
+			top: 46px;
+			left: $sideColWd;
+			color: #888;
+		}
+	}
+
+	.menu {
+		position: absolute;
+		right: 40px;
+		top: 46px;
+
+		li {
+			@extend %headerText;
+			float: left;
+
+			&:not(:last-child) {
+				margin-right: 20px;
+			}
+		}
+
+		&::after {
+			clear: both;
+		}
+	}
+
+	//image strip
+	&::after {
+		content: '';
+		display: block;
+		position: absolute;
+		
+		top: 0;
+		left: $sideColWd;
+		right: 0;
+		height: 14px;
+		background: url('../img/woodStrip.jpg') repeat;
+
+	}
+}
+
+.landing {
+	position: relative;
+	padding-top: (9/16) * 100%;
+	$transDur: 0.6s;
+	
+	.slides {
+		
+
+		img {
+			position: absolute;
+			left: 0;
+			top: 0;
+			width: 100%;
+			opacity: 0;
+			visibility: hidden;
+
+
+			@include transition(opacity $transDur ease-in, visibility $transDur 0s ease-out);
+		}		
+
+		img.active {
+			opacity: 1;
+			visibility: visible;
+
+			@include transition(opacity $transDur ease-out, visibility 0.0s 0s ease-out);
+		}
+	}
+
+	.tout {
+		position: absolute;
+		left: 12.5%;
+		top: 22.22%;
+		font-size: 20px;
+		font-family: $SERIF;
+		
+		.toutLink {
+			position: relative;
+			top: -10px;
+			color: #000;
+			text-decoration: none;
+			@include transition(color 0.4s ease-out);
+		}
+
+	}
+}
+
+.us {
+	.leftCol {
+		width: $sideColWd;
+		float: left;
+
+		.contact {
+			margin-top: 125px;
+			text-align: center;
+		}
+
+		h5.label {
+			margin-top: 95px;
+			font-size: 13px;
+			font-family: $SANS;
+			margin-bottom: 4px;
+			color: #888;
+			text-transform: uppercase;
+			letter-spacing: 1px;
+		}
+
+		.email {
+			@extend %link;
+			font-size: 14px;
+			font-family: $SERIF_ITALIC;
+			font-style: italic;	
+		}
+	}
+
+	.mainCol {
+		margin-top: 28px;
+		margin-bottom: 28px;
+		float: left;
+		width: 530px;
+		font-family: $SERIF;
+		font-size: 16px;
+		line-height: 28px;
+
+
+		@media (max-width: 800px) {
+			& {
+				width: 450px;
+			}
+		}
+
+
+		img {
+			margin: 10px 0;
+		}
+
+		h5.subtitle {
+			margin-top: 28px;
+
+			.name {
+				font-family: $SERIF_ITALIC;
+				font-style: italic;
+				font-weight: 400;
+				font-size: 16px;
+			}
+
+			.position {
+				font-family: $SANS;
+				font-weight: 700;
+				font-size: 13px;
+				text-transform: uppercase;
+				color: #888;
+				letter-spacing: 1px;
+			}
+		}
+
+		.action {
+			font-family: $SERIF_ITALIC;
+			font-style: italic;
+		}
+
+		a {
+			@extend %link;
+		}
+	}
+}

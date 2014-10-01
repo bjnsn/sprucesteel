@@ -1,0 +1,274 @@
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  font-size: 100%;
+  vertical-align: baseline;
+}
+
+html {
+  line-height: 1;
+}
+
+ol, ul {
+  list-style: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+caption, th, td {
+  text-align: left;
+  font-weight: normal;
+  vertical-align: middle;
+}
+
+q, blockquote {
+  quotes: none;
+}
+q:before, q:after, blockquote:before, blockquote:after {
+  content: "";
+  content: none;
+}
+
+a img {
+  border: none;
+}
+
+article, aside, details, figcaption, figure, footer, header, hgroup, main, menu, nav, section, summary {
+  display: block;
+}
+
+/*
+ * Web Fonts from fontspring.com
+ *
+ * All OpenType features and all extended glyphs have been removed.
+ * Fully installable fonts can be purchased at http://www.fontspring.com
+ *
+ * The fonts included in this stylesheet are subject to the End User License you purchased
+ * from Fontspring. The fonts are protected under domestic and international trademark and 
+ * copyright law. You are prohibited from modifying, reverse engineering, duplicating, or
+ * distributing this font software.
+ *
+ * (c) 2010-2014 Fontspring
+ *
+ *
+ *
+ *
+ * The fonts included are copyrighted by the vendor listed below.
+ *
+ * Vendor:      FontSite Inc.
+ * License URL: http://www.fontspring.com/licenses/fontsite/webfont
+ *
+ *
+ */
+@font-face {
+  font-family: 'franklin_gothic_fs';
+  src: url("FranklinGothic-Book-webfont.eot");
+  src: url("FranklinGothic-Book-webfont.eot?#iefix") format("embedded-opentype"), url("FranklinGothic-Book-webfont.woff2") format("woff2"), url("FranklinGothic-Book-webfont.woff") format("woff"), url("FranklinGothic-Book-webfont.ttf") format("truetype"), url("FranklinGothic-Book-webfont.svg#franklin_gothic_fsbook") format("svg");
+  font-weight: 400;
+  font-style: normal;
+}
+/* @font-face {
+    font-family: 'franklin_gothic_fs';
+    src: url('FranklinGothic-Demi-webfont.eot');
+    src: url('FranklinGothic-Demi-webfont.eot?#iefix') format('embedded-opentype'),
+         url('FranklinGothic-Demi-webfont.woff2') format('woff2'),
+         url('FranklinGothic-Demi-webfont.woff') format('woff'),
+         url('FranklinGothic-Demi-webfont.ttf') format('truetype'),
+         url('FranklinGothic-Demi-webfont.svg#franklin_gothic_fsdemi') format('svg');
+    font-weight: 600;
+    font-style: normal;
+
+}  */
+header .identity .description, header .menu li {
+  text-transform: uppercase;
+  font-family: "franklin_gothic_fs", "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #000;
+}
+header .identity .description a, header .menu li a {
+  color: #000;
+  text-decoration: none;
+}
+
+.us .leftCol .email, .us .mainCol a {
+  text-decoration: none;
+  color: #000;
+  border-bottom: 1px dotted #0098c1;
+}
+
+html, body {
+  font-family: "franklin_gothic_fs", "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", sans-serif;
+  background: #F6F6F6;
+  min-width: 750px;
+}
+
+header {
+  background: #FFF;
+  height: 70px;
+  position: relative;
+}
+header .identity .logo {
+  display: block;
+  position: absolute;
+  top: 13px;
+  left: 58.5px;
+  width: 133px;
+  height: 44px;
+  background: url("../img/logo.svg") no-repeat;
+}
+.lteIE8 header .identity .logo {
+  background: url("../img/logo.png") no-repeat;
+}
+header .identity .description {
+  position: absolute;
+  top: 46px;
+  left: 250px;
+  color: #888;
+}
+header .menu {
+  position: absolute;
+  right: 40px;
+  top: 46px;
+}
+header .menu li {
+  float: left;
+}
+header .menu li:not(:last-child) {
+  margin-right: 20px;
+}
+header .menu::after {
+  clear: both;
+}
+header::after {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 250px;
+  right: 0;
+  height: 14px;
+  background: url("../img/woodStrip.jpg") repeat;
+}
+
+.landing {
+  position: relative;
+  padding-top: 56.25%;
+}
+.landing .slides img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  -moz-transition: opacity 0.6s ease-in, visibility 0.6s ease-out 0s;
+  -o-transition: opacity 0.6s ease-in, visibility 0.6s ease-out 0s;
+  -webkit-transition: opacity 0.6s ease-in, visibility 0.6s ease-out;
+  -webkit-transition-delay: 0s, 0s;
+  transition: opacity 0.6s ease-in, visibility 0.6s ease-out 0s;
+}
+.landing .slides img.active {
+  opacity: 1;
+  visibility: visible;
+  -moz-transition: opacity 0.6s ease-out, visibility 0s ease-out 0s;
+  -o-transition: opacity 0.6s ease-out, visibility 0s ease-out 0s;
+  -webkit-transition: opacity 0.6s ease-out, visibility 0s ease-out;
+  -webkit-transition-delay: 0s, 0s;
+  transition: opacity 0.6s ease-out, visibility 0s ease-out 0s;
+}
+.landing .tout {
+  position: absolute;
+  left: 12.5%;
+  top: 22.22%;
+  font-size: 20px;
+  font-family: "Libre Baskerville", Georgia, serif;
+}
+.landing .tout .toutLink {
+  position: relative;
+  top: -10px;
+  color: #000;
+  text-decoration: none;
+  -moz-transition: color 0.4s ease-out;
+  -o-transition: color 0.4s ease-out;
+  -webkit-transition: color 0.4s ease-out;
+  transition: color 0.4s ease-out;
+}
+
+.us .leftCol {
+  width: 250px;
+  float: left;
+}
+.us .leftCol .contact {
+  margin-top: 125px;
+  text-align: center;
+}
+.us .leftCol h5.label {
+  margin-top: 95px;
+  font-size: 13px;
+  font-family: "franklin_gothic_fs", "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", sans-serif;
+  margin-bottom: 4px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.us .leftCol .email {
+  font-size: 14px;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-style: italic;
+}
+.us .mainCol {
+  margin-top: 28px;
+  margin-bottom: 28px;
+  float: left;
+  width: 530px;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: 16px;
+  line-height: 28px;
+}
+@media (max-width: 800px) {
+  .us .mainCol {
+    width: 450px;
+  }
+}
+.us .mainCol img {
+  margin: 10px 0;
+}
+.us .mainCol h5.subtitle {
+  margin-top: 28px;
+}
+.us .mainCol h5.subtitle .name {
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 16px;
+}
+.us .mainCol h5.subtitle .position {
+  font-family: "franklin_gothic_fs", "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: #888;
+  letter-spacing: 1px;
+}
+.us .mainCol .action {
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-style: italic;
+}

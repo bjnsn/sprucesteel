@@ -1,0 +1,31 @@
+
+
+
+//$HEAVY_SANS: 'Roboto', sans-serif;
+$SANS: 'franklin_gothic_fs',  "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", sans-serif;
+//$SANS_CONDENSED: 'News Cycle',  "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", sans-serif;
+$SERIF: 'Libre Baskerville', Georgia, serif;//'Domine', Georgia, serif;
+$SERIF_ITALIC: $SERIF;//Georgia, serif;
+
+$ACCENT_COLOR: #0098c1;
+
+$sideColWd: 250px; 
+
+%headerText {
+	text-transform: uppercase;
+	font-family: $SANS;
+	font-size: 12px;
+	letter-spacing: 1px;
+	color: #000;
+
+	a {
+		color: #000;
+		text-decoration: none;
+	}
+}
+
+%link {
+	text-decoration: none;
+	color: #000;
+	border-bottom: 1px dotted $ACCENT_COLOR;
+}
