@@ -59,7 +59,7 @@
 			var idx = (prevIdx + 1) % numImgs;
 			var $img = $imgs.eq(idx);
 
-			if($img[0].height) {
+			if($img[0].src && $img[0].height) {
 				console.log('preLoaded');
 				isLoaded = true;
 			} else {

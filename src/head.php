@@ -20,11 +20,11 @@
 		<link href='http://fonts.googleapis.com/css?family=Libre+Baskerville:400,700,400italic|News+Cycle:700' rel='stylesheet' type='text/css'>
 		<link href='css/style.css' rel='stylesheet' />	
 
-		<!--<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+		<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
 		<script src="//cdnjs.cloudflare.com/ajax/libs/underscore.js/1.7.0/underscore-min.js"></script>
-	-->
-		<script src="js/jquery-2.0.3.js"></script>
-		<script src="js/underscore-1.6.0.js"></script>
+	
+		<!--<script src="js/jquery-2.0.3.js"></script>
+		<script src="js/underscore-1.6.0.js"></script>-->
 		
 		<script>
 		$(function(){
