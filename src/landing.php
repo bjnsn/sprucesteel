@@ -72,13 +72,16 @@
 		}
 
 		function onResize() {
-			var wd = $(window).width();
+			 var wd = $body.width();
 			$tout.css('font-size', (wd * 0.025)+'px');
 		}
 
 
 
-		var $curImg, $imgs, numImgs, $toutTxt;
+		var $win, $body, $curImg, $imgs, numImgs, $toutTxt;
+
+		$win = $(window);
+		$body = $('body');
 
 		$toutTxt = $('.toutLink');
 		$imgs = $('.slides img');
@@ -86,7 +89,7 @@
 		next(-1, 0);
 
 		var $tout = $('.tout');
-		$(window).on('resize', _.throttle(onResize, 100));
+		$win.on('resize', _.throttle(onResize, 100));
 		onResize();
 
 	});
