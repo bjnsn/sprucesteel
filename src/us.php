@@ -12,7 +12,7 @@ include_once('nav.php');
 		</div>
 	</div>
 	<div class="mainCol">
-		<!--<img src="img/bioPortrait.jpg" width="533" height="355" alt="Laura and Bonnie"></img>-->
+		<img src="img/bioPhoto.jpg" width="533" height="355" alt="Laura and Bonnie"></img>
 
 		<p>Spruce &amp; Steel is the brainchild of two Oregon natives who found each other at Marylhurst University while pursuing their BFAs in Interior Design. Bonnie Johnson and Laura Nelson were delighted to discover in one another a compliment for their skills. Laura enjoys organizing information and aiding in creating beautiful yet functional spaces while Bonnie enjoys the creative, building, sketching, and crafting part of design. Together they provide a harmonious blend that carries from project to project.<p>
 		<h5 class="subtitle"><span class="name">Bonnie Johnson</span> <span class="position">partner</span></h5>
