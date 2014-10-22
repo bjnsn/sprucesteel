@@ -8,5 +8,6 @@
 		</div>
 		<ul class="menu">
 			<li><a href="./us.php">our company</a></li>
+			<li><a href="./services.php">what we do</a></li>
 		</ul>
 	</header>
