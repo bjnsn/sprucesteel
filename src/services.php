@@ -20,7 +20,7 @@ include_once('nav.php');
 
 		<div class="service">
 			<img src="img/services/accessibility.png" class="outline">
-			<div class="description">Adapting the places we live and work to allow peopleto function independently in a safe, comfortable and aesthetically pleasing environment while meeting <em>accessibility</em> and <em>ADA needs</em>.</div>
+			<div class="description">Adapting the places we live and work to allow people to function independently in a safe, comfortable and aesthetically pleasing environment while meeting <em>accessibility</em> and <em>ADA needs</em>.</div>
 		</div>	
 
 		<div class="service">
