@@ -15,33 +15,32 @@ include_once('nav.php');
 	<div class="mainCol">
 		<div class="service">
 			<img src="img/services/materials.png">
-			<div class="description">Providing solutions from <em>space planning</em> to <em>finish</em> and <em>material selections</em> through the use of quick sketches, storyboards and simple floor layouts/plans.</div>
+			<div class="description"><h5>Design Consultations</h5><em>Space planning</em> to <em>Finish</em> and <em>Material</em> selections including quick sketches, storyboards and simple floor layouts/plans.</div>
 		</div>	
 
 		<div class="service">
 			<img src="img/services/accessibility.png" class="outline">
-			<div class="description">Adapting the places we live and work to allow people to function independently in a safe, comfortable and aesthetically pleasing environment while meeting <em>accessibility</em> and <em>ADA needs</em>.</div>
+			<div class="description"><h5>ADA &amp; Aging In Place</h5>Creating safe, comfortable and aesthetically pleasing environments while adapting for <em>Accessibility</em> and <em>ADA needs</em>.</div>
 		</div>	
 
 		<div class="service">
 			<img src="img/services/documents.png" class="outline">
-			<div class="description">Drawings ranging from <em>Proposals</em> and <em>Bids</em> to <em>Construction Documents</em>.</div>
+			<div class="description"><h5>Drawing Documents</h5>Providing drawings from <em>Proposals</em> and <em>Bids</em> to <em>Construction documents</em>.</div>
 		</div>
 
 		<div class="service">
 			<img src="img/services/brand.png">
-			<div class="description">Addressing small business needs to define who they <em>are</em> and what they <em>want to be</em> through spatial presentation, material and finish selections.
-			</div>
+			<div class="description"><h5>Visual Spatial Branding</h5>Addressing business needs to <em>Define who they are</em> and <em>What they want to be</em> through spatial presentation, material and finish selections.</div>
 		</div>		
 
 		<div class="service">
 			<img src="img/services/render.png">
-			<div class="description">Generating graphic images to communicate design ideas through <em>Hand Sketches</em>, <em>3D models</em> and <em>Rendered images</em>.</div>
+			<div class="description"><h5>3D Modeling, Rendering &amp; Sketches</h5>Generating graphic images to communicate design ideas through <em>Hand sketches</em>, <em>3D models</em> and <em>Rendered Images</em>.</div>
 		</div>
 
 		<div class="service">
 			<img src="img/services/commercial.png" class="outline">
-			<div class="description">Making the changes necessary for a new or expanding business including <em>ADA compliance</em>, <em>new layout options</em> and <em>updating</em> finishes and furnishings for office, reception and retail spaces.</div>
+			<div class="description"><h5>Tenant Improvements</h5><em>Update</em> new or expanding businesses on <em>ADA compliance</em>, <em>New layout options</em>, <em>Finishes</em> and <em>Furnishings</em>. </div>
 		</div>	
 	</div>
 <div>

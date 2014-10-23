@@ -11,11 +11,21 @@ $ACCENT_COLOR: #0098c1;
 
 $sideColWd: 250px; 
 
-%headerText {
+%kern {
+	font-feature-settings: "kern" 1;
+  	font-kerning: normal;
+}
+
+%caps {
+	@extend %kern;
+	letter-spacing: 1px;
 	text-transform: uppercase;
+}
+
+%headerText {
+	@extend %caps;
 	font-family: $SANS;
 	font-size: 12px;
-	letter-spacing: 1px;
 	color: #000;
 
 	a {
