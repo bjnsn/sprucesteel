@@ -300,7 +300,7 @@ header::after {
   }
 }
 .services .mainCol .service:not(:first-child) {
-  margin-top: 26px;
+  margin-top: 25px;
 }
 .services .mainCol .service img {
   position: relative;
