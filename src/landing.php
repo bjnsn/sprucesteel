@@ -8,8 +8,9 @@
 			<li><img data-src="img/slides/lightbox.jpg" data-text-color="#000"/></li>
 			<li><img data-src="img/slides/college.png" data-text-color="#000"/></li>
 			<li><img data-src="img/slides/sofa.jpg" data-text-color="#000"/></li>
-			<li><img data-src="img/slides/second-floor.jpg" data-text-color="#FFF"/></li>
+			<li><img data-src="img/slides/bodhi-sketch.jpg" data-text-color="#FFF" data-text-shadow="0 0 1px #000"/></li>
 			<li><img data-src="img/slides/mantle.jpg" data-text-color="#000"/></li>
+			<li><img data-src="img/slides/second-floor.jpg" data-text-color="#FFF"/></li>
 		</ul>
 
 		<div class="tout">
@@ -51,7 +52,10 @@
 				}
 				$curImg = $img;
 				$img.addClass('active');
-				$toutTxt.css('color', $img.attr('data-text-color'));
+				$toutTxt.css({
+					'color': $img.attr('data-text-color'),
+					'text-shadow': $img.attr('data-text-shadow') || '0 0 0 rgba(0,0,0,0)'
+				});
 
 
 				next(idx, 5500);
