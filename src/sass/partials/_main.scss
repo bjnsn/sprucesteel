@@ -110,22 +110,51 @@ header {
 		}
 	}
 
-	.tout {
+	.overview {
 		position: absolute;
-		left: 12.5%;
-		top: 22.22%;
-		font-size: 20px;
+		display: block;
+		top: 35px;//70px;
+		left: 45px;//70px;
+		//bottom: 0;
+		width: 525px;
+		padding: 11px 16px;
+		background: #FFF;
+
+		background: rgba(255,255,255,0.8);
+		@include box-sizing(border-box);
+		@include box-shadow(0px 0px 2px rgba(0,0,0,0.3));
+
+		text-decoration: none;
+		color: #000;
 		font-family: $SERIF;
-		
-		.toutLink {
-			position: relative;
-			top: -10px;
-			color: #000;
-			text-decoration: none;
-			@include transition(color 0.4s ease-out);
+		font-size: 16px;
+		line-height: 28px;
+
+		.smallCaps {
+			text-transform: uppercase;
+			font-size: 13px;
+			letter-spacing: 1px;
+			font-weight: bold;
+
 		}
 
+		&:after {
+			display: inline-block;
+			content: '→';
+			color: $ACCENT_COLOR;
+			padding-left: 8px;
+			@include transition(all 0.15s ease-out);
+
+		}
+
+		&:hover{
+			&:after {
+				//color: #000;
+				padding-left: 13px;
+			}
+		}
 	}
+
 }
 
 .us, .services {

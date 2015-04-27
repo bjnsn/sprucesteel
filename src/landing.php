@@ -3,21 +3,20 @@
 
 
 		<ul class="slides">
-			<li><img data-src="img/slides/assist.jpg" data-text-color="#000"/></li>
-			<li><img data-src="img/slides/entrance.jpg" data-text-color="#FFF"/></li>
-			<li><img data-src="img/slides/lightbox.jpg" data-text-color="#000"/></li>
-			<li><img data-src="img/slides/college.png" data-text-color="#000"/></li>
-			<li><img data-src="img/slides/sofa.jpg" data-text-color="#000"/></li>
-			<li><img data-src="img/slides/bodhi-sketch.jpg" data-text-color="#FFF" data-text-shadow="0 0 1px #000"/></li>
-			<li><img data-src="img/slides/mantle.jpg" data-text-color="#000"/></li>
-			<li><img data-src="img/slides/second-floor.jpg" data-text-color="#FFF"/></li>
+			<li><img data-src="img/slides/assist.jpg" /></li>
+			<li><img data-src="img/slides/entrance.jpg" /></li>
+			<li><img data-src="img/slides/lightbox.jpg" /></li>
+			<li><img data-src="img/slides/college.png" /></li>
+			<li><img data-src="img/slides/sofa.jpg" /></li>
+			<li><img data-src="img/slides/bodhi-sketch.jpg" /></li>
+			<li><img data-src="img/slides/mantle.jpg" /></li>
+			<li><img data-src="img/slides/second-floor.jpg" /></li>
 		</ul>
 
-		<div class="tout">
-			<a class="toutLink" href="us.php">
-			Make it beautiful &rsaquo;
-			</a>
-		</div>
+		<a class="overview" href="us.php">
+			<span class="smallCaps">Our mission</span> is to design spaces that bring life &mdash; ones that help older adults continue to enjoy the homes they love &mdash; and gathering places that give life to neighborhoods.
+		</a>
+
 	</div>
 </div>
 
@@ -52,11 +51,6 @@
 				}
 				$curImg = $img;
 				$img.addClass('active');
-				$toutTxt.css({
-					'color': $img.attr('data-text-color'),
-					'text-shadow': $img.attr('data-text-shadow') || '0 0 0 rgba(0,0,0,0)'
-				});
-
 
 				next(idx, 5500);
 			}
@@ -84,25 +78,22 @@
 			spaceRatio =  wd/ht,
 			wdScl = Math.max(1, targRatio/spaceRatio);
 
-			$tout.css('font-size', (wdScl * wd * 0.025)+'px');
 			$landing.css('width', (wd * wdScl) +'px');
 		}
 
 
 
-		var $win, $body, $curImg, $imgs, numImgs, $toutTxt, $landing, landingTop;
+		var $win, $body, $curImg, $imgs, numImgs, $landing, landingTop;
 
 		$win = $(window);
 		$body = $('body');
 		$landing = $('.landing');
 		landingTop = $landing.offset().top;
 
-		$toutTxt = $('.toutLink');
 		$imgs = $('.slides img');
 		numImgs = $imgs.length;
 		next(-1, 0);
 
-		var $tout = $('.tout');
 		$win.on('resize', _.throttle(onResize, 100));
 		onResize();
 

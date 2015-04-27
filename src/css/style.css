@@ -1,3 +1,4 @@
+@charset "UTF-8";
 html, body, div, span, applet, object, iframe,
 h1, h2, h3, h4, h5, h6, p, blockquote, pre,
 a, abbr, acronym, address, big, cite, code,
@@ -211,22 +212,45 @@ header::after {
   -webkit-transition-delay: 0s, 0s;
   transition: opacity 0.6s ease-out, visibility 0s ease-out 0s;
 }
-.landing .tout {
+.landing .overview {
   position: absolute;
-  left: 12.5%;
-  top: 22.22%;
-  font-size: 20px;
-  font-family: "Libre Baskerville", Georgia, serif;
-}
-.landing .tout .toutLink {
-  position: relative;
-  top: -10px;
-  color: #000;
+  display: block;
+  top: 35px;
+  left: 45px;
+  width: 525px;
+  padding: 11px 16px;
+  background: #FFF;
+  background: rgba(255, 255, 255, 0.8);
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  -moz-box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.3);
+  -webkit-box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.3);
+  box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.3);
   text-decoration: none;
-  -moz-transition: color 0.4s ease-out;
-  -o-transition: color 0.4s ease-out;
-  -webkit-transition: color 0.4s ease-out;
-  transition: color 0.4s ease-out;
+  color: #000;
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: 16px;
+  line-height: 28px;
+}
+.landing .overview .smallCaps {
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+.landing .overview:after {
+  display: inline-block;
+  content: '→';
+  color: #0098c1;
+  padding-left: 8px;
+  -moz-transition: all 0.15s ease-out;
+  -o-transition: all 0.15s ease-out;
+  -webkit-transition: all 0.15s ease-out;
+  transition: all 0.15s ease-out;
+}
+.landing .overview:hover:after {
+  padding-left: 13px;
 }
 
 .us .leftCol, .services .leftCol {
