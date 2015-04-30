@@ -10,7 +10,7 @@
 			<li><img data-src="img/slides/sofa.jpg" /></li>
 			<li><img data-src="img/slides/bodhi-sketch.jpg" /></li>
 			<li><img data-src="img/slides/mantle.jpg" /></li>
-			<li><img data-src="img/slides/second-floor.jpg" /></li>
+			<li><img data-src="img/slides/bath-remodel-sketch.jpg" /></li>
 		</ul>
 
 		<a class="overview" href="us.php">
