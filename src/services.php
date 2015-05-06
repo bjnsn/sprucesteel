@@ -43,7 +43,7 @@ include_once('nav.php');
 			<div class="description"><h5>Tenant Improvements</h5><em>Update</em> new or expanding businesses on <em>ADA compliance</em>, <em>New layout options</em>, <em>Finishes</em> and <em>Furnishings</em>. </div>
 		</div>	
 	</div>
-<div>
+</div>
 
 <?php
 include_once('foot.php');
