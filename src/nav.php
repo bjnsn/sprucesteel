@@ -1,5 +1,8 @@
 
+
 <body>
+	<?php include_once("img/icons.svg"); ?>
+
 	<header>
 		<div class="identity">
 		<a class="logo" href="./index.php">

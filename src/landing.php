@@ -1,101 +1,137 @@
-	<div class="landingClip">
-	<div class="landing">
 
 
+
+	<div class="slidesWrap">
 		<ul class="slides">
+			<!---->
+			<li class="active">
+				<img data-src="img/slides/sofa.jpg" />
+			</li>
+			<li><img data-src="img/slides/bodhi-sketch.jpg" /></li>
 			<li><img data-src="img/slides/assist.jpg" /></li>
 			<li><img data-src="img/slides/entrance.jpg" /></li>
 			<li><img data-src="img/slides/lightbox.jpg" /></li>
-			<li><img data-src="img/slides/college.png" /></li>
-			<li><img data-src="img/slides/sofa.jpg" /></li>
-			<li><img data-src="img/slides/bodhi-sketch.jpg" /></li>
 			<li><img data-src="img/slides/mantle.jpg" /></li>
 			<li><img data-src="img/slides/bath-remodel-sketch.jpg" /></li>
+			<li><img data-src="img/slides/college.png" /></li>
 		</ul>
 
-		<a class="overview" href="us.php">
-			<span class="smallCaps">Our mission</span> is to design spaces that bring life &mdash; ones that help older adults continue to enjoy the homes they love &mdash; and gathering places that give life to neighborhoods.
-		</a>
+		<nav>
+			<div class="prev disabled" alt="previous slide">
+				<svg class="icon"><use xlink:href="#left-arrow" /></svg>
+			</div>
+			<div class="next" alt="next slide">
+				<svg class="icon"><use xlink:href="#right-arrow" /></svg>
+			</div>
+		</nav>
 
+		<div class="slidesFooter active">
+			<a class="slidesTout" href="us.php">
+				<span class="smallCaps">Spaces of Life and Beauty</span> Our goal is to help neighbors gather together and people retire in homes they love.
+			</a>
+		</div>
 	</div>
-</div>
+
+		
+
 
 	<script>
 	$(function() {
-		//cycle through images
-
-
-
-		function next(prevIdx, delay) {
-			console.log('slides');
-			function loaded() {
-				console.log('loaded');
-				isLoaded = true;
-				check();
-			}
-
-			function delayed() {
-				isDelayed = true;
-				check();
-			}
-
-			function check() {
-				if(isDelayed && isLoaded) {
-					swap();
-				}
-			}
-
-			function swap() {
-				if($curImg) {
-					$curImg.removeClass('active');
-				}
-				$curImg = $img;
-				$img.addClass('active');
-
-				next(idx, 5500);
-			}
-
-			var isLoaded = false, isDelayed = false;
-			var idx = (prevIdx + 1) % numImgs;
-			var $img = $imgs.eq(idx);
-
-			if($img[0].src && $img[0].height) {
-				console.log('preLoaded');
-				isLoaded = true;
-			} else {
-				$img[0].onload = loaded;
-				$img.attr('src', $img.attr('data-src')); 
-			}
-			
-			
-			setTimeout(delayed, delay);
-		}
 
 		function onResize() {
-			var wd = $body.width(),
-			ht = $win.height() - landingTop,
-			targRatio = 16/9,
-			spaceRatio =  wd/ht,
-			wdScl = Math.max(1, targRatio/spaceRatio);
+			//update slides cropping
+			
+			var proportion = 16/9,
+			headerHt = $header.height(),
+			ht = $window.height(),
+			wd = $window.width(),
+			wrapHt = ht - headerHt;
 
-			$landing.css('width', (wd * wdScl) +'px');
+			var navTop = Math.round(0.75 * (wrapHt - $slidesFooter.height() - 45 - 35) );
+			console.log(navTop);
+			$slidesNav.css('top',  navTop);
+
+
+			if(wd / wrapHt < proportion) {
+				var slidesWd = wrapHt * proportion;
+				//crop horizontally
+				$slides.css({
+					width: slidesWd,
+					left: -(slidesWd - wd) * 0.5,
+					height: wrapHt,
+					top: 0
+				});
+			} else {
+				var slidesHt = wd / proportion;
+
+				//crop vertically
+				$slides.css({
+					width: wd,
+					left: 0,
+					height: slidesHt,
+					top: -(slidesHt - wrapHt) * 0.5
+				});
+			}
+
+			$slidesWrap.css('height', wrapHt);
 		}
 
 
+		function updateArrows() {
+			$prev.removeClass('disabled');
+			
+		}
 
-		var $win, $body, $curImg, $imgs, numImgs, $landing, landingTop;
+		function next() {
+			$slidesItems.eq(activeIdx).removeClass('active');
+			activeIdx = (activeIdx + 1 ) % $slidesItems.length;
+			$slidesItems.eq(activeIdx).addClass('active');
+			$slidesFooter.removeClass('active');
 
-		$win = $(window);
-		$body = $('body');
-		$landing = $('.landing');
-		landingTop = $landing.offset().top;
+			updateArrows();
+		}
 
-		$imgs = $('.slides img');
-		numImgs = $imgs.length;
-		next(-1, 0);
+		function prev() {
+			$slidesItems.eq(activeIdx).removeClass('active');
+			activeIdx = (activeIdx - 1 + $slidesItems.length) % $slidesItems.length;
+			$slidesItems.eq(activeIdx).addClass('active');
+			$slidesFooter.removeClass('active');
 
-		$win.on('resize', _.throttle(onResize, 100));
+			updateArrows();
+		}
+
+		function wireup() {
+			$prev.click(prev);
+			$next.click(next);
+		}
+
+		function loadSlides() {
+			var $imgs = $('.slides img').
+			each(function(){
+				var $this = $(this);
+				$this.attr('src', $this.attr('data-src'));
+			})
+		}
+
+		var activeIdx = 0;
+
+		var $window = $(window),
+		$header = $('header'),
+		$slidesWrap = $('.slidesWrap'),
+		$slidesNav = $slidesWrap.find('nav'),
+		$slidesFooter = $slidesWrap.find('.slidesFooter'),
+		$slides = $('.slides'),
+		$slidesItems = $slides.find('li'),
+		$prev = $slidesNav.find('.prev'),
+		$next = $slidesNav.find('.next');
+
+		
+		loadSlides();
+		wireup();
 		onResize();
+
+		$window.resize(onResize);
+		
 
 	});
 	</script>

@@ -23,12 +23,11 @@ include_once('nav.php');
 		<h5 class="subtitle"><span class="name">Laura Nelson</span> <span class="position">partner</span></h5>
 		<p>Laura has always held a fascination for spaces and architecture. She is analytical in how she looks at spaces and dedicated to providing efficient, functional and gracious solutions for projects. Organizing information and details while keeping in mind the big picture is what she does best. She has worked independently and at LRS Architects in Portland. She enjoys spending time with family, running and hiking, floating on lakes, and watching Sci-Fi and BBC dramas. <span class="action">Reach her at <a class="emRehydrate" data-nm="laura" data-dom="sprucesteel.com"></a>.</span></p>
 	</div>
-<div>
+</div>
 
-
-
-</body>
-</html>
+<?php
+include_once('foot.php');
+?>
 
 
 

@@ -44,8 +44,10 @@ include_once('nav.php');
 		</div>	
 	</div>
 <div>
-</body>
-</html>
+
+<?php
+include_once('foot.php');
+?>
 
 
 

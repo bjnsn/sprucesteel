@@ -8,8 +8,10 @@ $SERIF: 'Libre Baskerville', Georgia, serif;//'Domine', Georgia, serif;
 $SERIF_ITALIC: $SERIF;//Georgia, serif;
 
 $ACCENT_COLOR: #0098c1;
+$TEXT_GRAY: #888;
 
 $sideColWd: 250px; 
+$HEADER_HEIGHT: 70px;
 
 %kern {
 	font-feature-settings: "kern" 1;
@@ -38,4 +40,9 @@ $sideColWd: 250px;
 	text-decoration: none;
 	color: #000;
 	border-bottom: 1px dotted $ACCENT_COLOR;
+}
+
+%body-width-element {
+	padding-left: 10px;
+	padding-right: 10px;
 }
