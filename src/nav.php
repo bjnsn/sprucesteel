@@ -7,7 +7,7 @@
 		<div class="identity">
 		<a class="logo" href="./index.php">
 		</a>
-		<span class="description">INTERIOR DESIGN | SPACE PLANNING</span>
+		<span class="description">SCULPTURAL INTERIOR DESIGN</span>
 		</div>
 		<ul class="menu">
 			<li><a href="./us.php">our company</a></li>

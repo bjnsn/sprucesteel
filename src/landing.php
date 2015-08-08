@@ -4,16 +4,13 @@
 	<div class="slidesWrap">
 		<ul class="slides">
 			<!---->
-			<li class="active">
-				<img data-src="img/slides/sofa.jpg" />
-			</li>
-			<li><img data-src="img/slides/bodhi-sketch.jpg" /></li>
-			<li><img data-src="img/slides/assist.jpg" /></li>
-			<li><img data-src="img/slides/entrance.jpg" /></li>
-			<li><img data-src="img/slides/lightbox.jpg" /></li>
-			<li><img data-src="img/slides/mantle.jpg" /></li>
-			<li><img data-src="img/slides/bath-remodel-sketch.jpg" /></li>
-			<li><img data-src="img/slides/college.png" /></li>
+			<li class="active"><img data-src="img/slides/lightbox_compose.jpg" /></li>
+			<li><img data-src="img/slides/cameo_compose.jpg" /></li>
+			<li><img data-src="img/slides/chevrons_compose.jpg" /></li>
+			<li><img data-src="img/slides/birdwire_compose.jpg" /></li>
+			<li><img data-src="img/slides/paper_flowers_compose.jpg" /></li>
+			<li><img data-src="img/slides/sails_compose.jpg" /></li>
+			<li><img data-src="img/slides/wrapped_branches_compose.jpg" /></li>
 		</ul>
 
 		<nav>
@@ -27,8 +24,7 @@
 
 		<div class="slidesFooter active">
 			<a class="slidesTout" href="us.php">
-				<span class="smallCaps">Spaces of Life and Beauty</span> Our goal is to help neighbors gather together and people retire in homes they love.
-			</a>
+				<span class="smallCaps">Spaces of Life and Beauty</span> Our goal is to create a sense of place and community by fusing interior design and sculpture.</a>
 		</div>
 	</div>
 

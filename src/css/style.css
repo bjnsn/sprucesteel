@@ -97,12 +97,12 @@ article, aside, details, figcaption, figure, footer, header, hgroup, main, menu,
     font-style: normal;
 
 }  */
-header .identity .description, header .menu li, .us .leftCol h5.label, .services .leftCol h5.label, .us .mainCol h5.subtitle .position, .services .mainCol .service .description h5 {
+header .identity .description, header .menu li, .us .leftCol h5.label, .services .leftCol h5.label, .us .mainCol h6, .us .mainCol h5.subtitle .position, .services .mainCol .service .description h5 {
   font-feature-settings: "kern" 1;
   font-kerning: normal;
 }
 
-header .identity .description, header .menu li, .us .leftCol h5.label, .services .leftCol h5.label, .us .mainCol h5.subtitle .position, .services .mainCol .service .description h5 {
+header .identity .description, header .menu li, .us .leftCol h5.label, .services .leftCol h5.label, .us .mainCol h6, .us .mainCol h5.subtitle .position, .services .mainCol .service .description h5 {
   letter-spacing: 1px;
   text-transform: uppercase;
 }
@@ -312,6 +312,7 @@ footer {
   font-family: "Libre Baskerville", Georgia, serif;
   font-size: 27px;
   line-height: 45px;
+  background: rgba(255, 255, 255, 0.7);
 }
 .slidesTout .smallCaps {
   text-transform: uppercase;
@@ -377,6 +378,17 @@ footer {
 }
 .us .mainCol img {
   margin: 10px 0;
+}
+.us .mainCol img:not(:first-child) {
+  margin-top: 28px;
+  margin-bottom: 0;
+}
+.us .mainCol h6 {
+  margin-top: 28px;
+  font-family: "franklin_gothic_fs", "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: #888;
 }
 .us .mainCol h5.subtitle {
   margin-top: 28px;
