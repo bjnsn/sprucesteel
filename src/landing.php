@@ -24,7 +24,7 @@
 
 		<div class="slidesFooter active">
 			<a class="slidesTout" href="us.php">
-				<span class="smallCaps">Spaces of Life and Beauty</span> Our goal is to create a sense of place and community by fusing interior design and sculpture.</a>
+				<span class="smallCaps">Spaces of Life and Beauty</span> Our goal is to create a sense of place and community by fusing interior design and sculptural art.</a>
 		</div>
 	</div>
 

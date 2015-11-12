@@ -18,15 +18,11 @@ include_once('nav.php');
 			<div class="description"><h5>Design Consultations</h5><em>Space planning</em> to <em>Finish</em> and <em>Material</em> selections including quick sketches, storyboards and simple floor layouts/plans.</div>
 		</div>	
 
-		<div class="service">
-			<img src="img/services/accessibility.png" class="outline">
-			<div class="description"><h5>ADA &amp; Aging In Place</h5>Creating safe, comfortable and aesthetically pleasing environments while adapting for <em>Accessibility</em> and <em>ADA needs</em>.</div>
-		</div>	
 
 		<div class="service">
-			<img src="img/services/documents.png" class="outline">
-			<div class="description"><h5>Drawing Documents</h5>Providing drawings from <em>Proposals</em> and <em>Bids</em> to <em>Construction documents</em>.</div>
-		</div>
+			<img src="img/services/sculpture.png">
+			<div class="description"><h5>Custom Art Installations</h5>Create art with a sculptural flare that is tailored to your needs and connects with your community.</div>
+		</div>		
 
 		<div class="service">
 			<img src="img/services/brand.png">

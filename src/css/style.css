@@ -302,7 +302,7 @@ footer {
   position: relative;
   display: block;
   margin: 0 auto;
-  width: 525px;
+  width: 560px;
   padding: 17px 30px;
   -moz-box-sizing: border-box;
   -webkit-box-sizing: border-box;
@@ -331,6 +331,7 @@ footer {
   -o-transition: all 0.15s ease-out;
   -webkit-transition: all 0.15s ease-out;
   transition: all 0.15s ease-out;
+  font-family: Georgia, "Times New Roman", serif;
 }
 .slidesTout:hover:after {
   color: #0098c1;
