@@ -9,7 +9,7 @@
 			<li><img data-src="img/slides/chevrons_compose.jpg" /></li>
 			<li><img data-src="img/slides/birdwire_compose.jpg" /></li>
 			<li><img data-src="img/slides/paper_flowers_compose.jpg" /></li>
-			<li><img data-src="img/slides/sails_compose.jpg" /></li>
+			<li><img data-src="img/slides/copper_wreath.jpg" /></li>
 			<li><img data-src="img/slides/wrapped_branches_compose.jpg" /></li>
 		</ul>
 
