@@ -26,7 +26,7 @@ include_once('nav.php');
 
 		<div class="service">
 			<img src="img/services/brand.png">
-			<div class="description"><h5>Visual Spatial Branding</h5>Addressing business needs to <em>Define who they are</em> and <em>What they want to be</em> through spatial presentation, material and finish selections.</div>
+			<div class="description"><h5>Visual Spatial Branding</h5>Addressing business needs to <em>Define who you are</em> and <em>What you want to be</em> through spatial presentation, material and finish selections.</div>
 		</div>		
 
 		<div class="service">
