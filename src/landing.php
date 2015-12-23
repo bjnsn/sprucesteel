@@ -6,11 +6,12 @@
 			<!---->
 			<li class="active"><img data-src="img/slides/lightbox_compose.jpg" /></li>
 			<li><img data-src="img/slides/cameo_compose.jpg" /></li>
+			<li><img data-src="img/slides/paper_flowers_compose.jpg" /></li>
 			<li><img data-src="img/slides/chevrons_compose.jpg" /></li>
 			<li><img data-src="img/slides/birdwire_compose.jpg" /></li>
-			<li><img data-src="img/slides/paper_flowers_compose.jpg" /></li>
 			<li><img data-src="img/slides/copper_wreath.jpg" /></li>
 			<li><img data-src="img/slides/wrapped_branches_compose.jpg" /></li>
+			<li><img data-src="img/slides/pinwheel_compose.jpg" /></li>
 		</ul>
 
 		<nav>
