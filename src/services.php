@@ -5,29 +5,25 @@ include_once('nav.php');
 ?>
 
 <div class="services">
-	<div class="leftCol">
-		<div class="contact">
-			<h5 class="label">Contact Us</h5>
-			<a class="email emRehydrate" data-nm="hello" data-dom="sprucesteel.com"></a>
-		</div>
-	</div>
 
-	<div class="mainCol">
+
+	<div class="main-col">
+		<div class="col-shell">
 		<div class="service">
 			<img src="img/services/materials.png">
 			<div class="description"><h5>Design Consultations</h5><em>Space planning</em> to <em>Finish</em> and <em>Material</em> selections including quick sketches, storyboards and simple floor layouts/plans.</div>
-		</div>	
+		</div>
 
 
 		<div class="service">
 			<img src="img/services/sculpture.png">
 			<div class="description"><h5>Custom Art Installations</h5>Create art with a sculptural flare that is tailored to your needs and connects with your community.</div>
-		</div>		
+		</div>
 
 		<div class="service">
 			<img src="img/services/brand.png">
 			<div class="description"><h5>Visual Spatial Branding</h5>Addressing business needs to <em>Define who you are</em> and <em>What you want to be</em> through spatial presentation, material and finish selections.</div>
-		</div>		
+		</div>
 
 		<div class="service">
 			<img src="img/services/render.png">
@@ -37,7 +33,15 @@ include_once('nav.php');
 		<div class="service">
 			<img src="img/services/commercial.png" class="outline">
 			<div class="description"><h5>Tenant Improvements</h5><em>Update</em> new or expanding businesses on <em>ADA compliance</em>, <em>New layout options</em>, <em>Finishes</em> and <em>Furnishings</em>. </div>
-		</div>	
+		</div>
+		</div>
+	</div>
+
+	<div class="left-col">
+		<div class="contact">
+			<h5 class="label">Contact Us</h5>
+			<a class="email emRehydrate" data-nm="hello" data-dom="sprucesteel.com"></a>
+		</div>
 	</div>
 </div>
 

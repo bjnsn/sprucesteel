@@ -4,13 +4,16 @@
 	<?php include_once("img/icons.svg"); ?>
 
 	<header>
-		<div class="identity">
-		<a class="logo" href="./index.php">
-		</a>
-		<span class="description">SCULPTURAL INTERIOR DESIGN</span>
+		<div class="logo-block">
+				<a class="logo" href="./index.php"></a>
 		</div>
-		<ul class="menu">
-			<li><a href="./us.php">our company</a></li>
-			<li><a href="./services.php">what we do</a></li>
-		</ul>
+		<div class="right-block">
+
+			<div class="description">SCULPTURAL INTERIOR DESIGN</div>
+			<ul class="menu">
+				<li><a href="./us.php">our company</a></li>
+				<li><a href="./services.php">what we do</a></li>
+			</ul>
+		</div>
+
 	</header>

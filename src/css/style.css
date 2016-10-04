@@ -97,27 +97,29 @@ article, aside, details, figcaption, figure, footer, header, hgroup, main, menu,
     font-style: normal;
 
 }  */
-header .identity .description, header .menu li, .us .leftCol h5.label, .services .leftCol h5.label, .us .mainCol h6, .us .mainCol h5.subtitle .position, .services .mainCol .service .description h5 {
+/** Measurements */
+/** Fonts */
+header .description, header .menu li, .us .left-col h5.label, .services .left-col h5.label, .us .main-col h6, .us .main-col h5.subtitle .position, .services .main-col .service .description h5 {
   font-feature-settings: "kern" 1;
   font-kerning: normal;
 }
 
-header .identity .description, header .menu li, .us .leftCol h5.label, .services .leftCol h5.label, .us .mainCol h6, .us .mainCol h5.subtitle .position, .services .mainCol .service .description h5 {
+header .description, header .menu li, .us .left-col h5.label, .services .left-col h5.label, .us .main-col h6, .us .main-col h5.subtitle .position, .services .main-col .service .description h5 {
   letter-spacing: 1px;
   text-transform: uppercase;
 }
 
-header .identity .description, header .menu li {
+header .description, header .menu li {
   font-family: "franklin_gothic_fs", "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", sans-serif;
   font-size: 12px;
   color: #000;
 }
-header .identity .description a, header .menu li a {
+header .description a, header .menu li a {
   color: #000;
   text-decoration: none;
 }
 
-.us .leftCol .email, .services .leftCol .email, .us .mainCol a {
+.us .left-col .email, .services .left-col .email, .us .main-col a {
   text-decoration: none;
   color: #000;
   border-bottom: 1px dotted #0098c1;
@@ -131,7 +133,6 @@ footer {
 html, body {
   font-family: "franklin_gothic_fs", "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", sans-serif;
   background: #F6F6F6;
-  min-width: 750px;
 }
 
 * {
@@ -140,51 +141,8 @@ html, body {
 
 header {
   background: #FFF;
-  height: 70px;
   width: 100%;
   position: relative;
-}
-header .identity .logo {
-  display: block;
-  position: absolute;
-  top: 13px;
-  left: 58.5px;
-  width: 133px;
-  height: 44px;
-  background: url("../img/logo.svg") no-repeat;
-}
-.lteIE8 header .identity .logo {
-  background: url("../img/logo.png") no-repeat;
-}
-header .identity .description {
-  position: absolute;
-  top: 46px;
-  left: 250px;
-  color: #888;
-}
-header .menu {
-  position: absolute;
-  right: 40px;
-  top: 46px;
-}
-header .menu li {
-  float: left;
-}
-header .menu li:not(:last-child) {
-  margin-right: 20px;
-}
-header .menu::after {
-  clear: both;
-}
-header::after {
-  content: '';
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 250px;
-  right: 0;
-  height: 14px;
-  background: url("../img/woodStrip.jpg") repeat;
 }
 
 footer {
@@ -198,94 +156,17 @@ footer {
   padding-bottom: 10px;
 }
 
-.slidesWrap {
-  overflow: hidden;
-  position: relative;
-}
-.slidesWrap nav {
-  position: absolute;
-  width: 100%;
-  top: 175px;
-  width: 100%;
-}
-.slidesWrap nav .icon {
-  height: 19px;
-  fill: inherit;
-}
-.slidesWrap nav .prev {
-  left: 0;
-}
-.slidesWrap nav .next {
-  right: 0;
-}
-.slidesWrap nav .prev, .slidesWrap nav .next {
-  position: absolute;
-  width: 30px;
-  padding: 10px;
-  padding-top: 16px;
-  padding-bottom: 12px;
-  background: #FFF;
-  -moz-box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.3);
-  -webkit-box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.3);
-  box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.3);
-  -moz-transition: all 0.3s ease-in-out;
-  -o-transition: all 0.3s ease-in-out;
-  -webkit-transition: all 0.3s ease-in-out;
-  transition: all 0.3s ease-in-out;
-  fill: #000;
-  opacity: 0.5;
-}
-.slidesWrap nav .prev:hover, .slidesWrap nav .next:hover {
-  fill: #0098c1;
-  opacity: 1;
-}
-.slidesWrap nav .prev.disabled, .slidesWrap nav .next.disabled {
-  visibility: hidden;
-  opacity: 0.0;
-}
-.slidesWrap nav .next {
-  margin-left: 5px;
-}
-
-.slides {
-  position: relative;
-  max-height: inherit;
-}
 .slides li {
-  width: 100%;
-  position: absolute;
-  top: 0;
-  visibility: hidden;
-  opacity: 0;
-  -moz-transition: all 0.5s ease-in-out;
-  -o-transition: all 0.5s ease-in-out;
-  -webkit-transition: all 0.5s ease-in-out;
-  transition: all 0.5s ease-in-out;
-  max-height: inherit;
-}
-.slides li.active {
-  visibility: visible;
-  opacity: 1;
+  position: relative;
 }
 .slides img {
   display: block;
   width: 100%;
 }
-.slides:before {
-  content: '';
-  display: block;
-  padding-top: 56.25%;
-}
 
 .slidesFooter {
-  visibility: hidden;
-  opacity: 0;
-  -moz-transition: all 0.5s ease-in-out;
-  -o-transition: all 0.5s ease-in-out;
-  -webkit-transition: all 0.5s ease-in-out;
-  transition: all 0.5s ease-in-out;
   position: absolute;
-  bottom: 45px;
+  bottom: 0;
   left: 0;
   right: 0;
   background: rgba(255, 255, 255, 0.2);
@@ -293,35 +174,31 @@ footer {
   -webkit-box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.1);
   box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.1);
 }
-.slidesFooter.active {
-  visibility: visible;
-  opacity: 1;
-}
 
 .slidesTout {
   position: relative;
   display: block;
   margin: 0 auto;
-  width: 560px;
-  padding: 17px 30px;
+  padding: 8px 16px;
+  max-width: 400px;
   -moz-box-sizing: border-box;
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
   text-decoration: none;
   color: #000;
   font-family: "Libre Baskerville", Georgia, serif;
-  font-size: 27px;
-  line-height: 45px;
+  font-size: 15px;
+  line-height: 25px;
   background: rgba(255, 255, 255, 0.7);
 }
 .slidesTout .smallCaps {
   text-transform: uppercase;
-  font-size: 17px;
-  letter-spacing: 1px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
   font-weight: bold;
   font-family: "franklin_gothic_fs", "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", sans-serif;
   display: block;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 .slidesTout:after {
   display: inline-block;
@@ -337,22 +214,18 @@ footer {
   color: #0098c1;
 }
 
-.us .leftCol, .services .leftCol {
-  width: 250px;
-  float: left;
-}
-.us .leftCol .contact, .services .leftCol .contact {
-  margin-top: 125px;
+.us .left-col .contact, .services .left-col .contact {
+  margin: 25px 0;
   text-align: center;
 }
-.us .leftCol h5.label, .services .leftCol h5.label {
-  margin-top: 95px;
+.us .left-col h5.label, .services .left-col h5.label {
+  margin-top: 60px;
   font-size: 13px;
   font-family: "franklin_gothic_fs", "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", sans-serif;
   margin-bottom: 4px;
   color: #888;
 }
-.us .leftCol .email, .services .leftCol .email {
+.us .left-col .email, .services .left-col .email {
   font-size: 14px;
   font-family: "Libre Baskerville", Georgia, serif;
   font-style: italic;
@@ -363,99 +236,195 @@ footer {
   clear: both;
 }
 
-.us .mainCol {
-  margin-top: 28px;
-  margin-bottom: 28px;
-  float: left;
-  width: 530px;
+.us .main-col,
+.services .main-col {
+  margin: 28px auto;
+  padding: 0 10px 0 10px;
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+.us .main-col,
+.us .main-col .col-shell,
+.services .main-col,
+.services .main-col .col-shell {
+  max-width: 543px;
+}
+
+.us .main-col {
   font-family: "Libre Baskerville", Georgia, serif;
   font-size: 16px;
   line-height: 28px;
 }
-@media (max-width: 800px) {
-  .us .mainCol {
-    width: 450px;
-  }
-}
-.us .mainCol img {
+.us .main-col img {
   margin: 10px 0;
+  width: 100%;
 }
-.us .mainCol img:not(:first-child) {
+.us .main-col img:not(:first-child) {
   margin-top: 28px;
   margin-bottom: 0;
 }
-.us .mainCol h6 {
+.us .main-col h6 {
   margin-top: 28px;
   font-family: "franklin_gothic_fs", "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", sans-serif;
   font-weight: 700;
   font-size: 13px;
   color: #888;
 }
-.us .mainCol h5.subtitle {
+.us .main-col h5.subtitle {
   margin-top: 28px;
 }
-.us .mainCol h5.subtitle .name {
+.us .main-col h5.subtitle .name {
   font-family: "Libre Baskerville", Georgia, serif;
   font-style: italic;
   font-weight: 400;
   font-size: 16px;
 }
-.us .mainCol h5.subtitle .position {
+.us .main-col h5.subtitle .position {
   font-family: "franklin_gothic_fs", "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", sans-serif;
   font-weight: 700;
   font-size: 13px;
   color: #888;
 }
-.us .mainCol .action {
+.us .main-col .action {
   font-family: "Libre Baskerville", Georgia, serif;
   font-style: italic;
 }
 
-.services .mainCol {
-  margin-top: 74px;
-  margin-bottom: 74px;
-  float: left;
-  width: 530px;
+.services .main-col {
+  margin: 50px auto;
   font-family: "Libre Baskerville", Georgia, serif;
 }
-@media (max-width: 800px) {
-  .services .mainCol {
-    width: 450px;
-  }
-}
-.services .mainCol .service:not(:first-child) {
+.services .main-col .service:not(:first-child) {
   margin-top: 25px;
 }
-.services .mainCol .service img {
+.services .main-col .service img {
   position: relative;
   float: left;
-  margin: 7px 20px 0 0;
+  margin: 7px 20px 0px 0;
   width: 78px;
   height: 78px;
 }
-.services .mainCol .service img.outline {
+.services .main-col .service img.outline {
   outline: 1px solid #DDD;
 }
-.services .mainCol .service .description {
-  float: left;
-  width: 345px;
+.services .main-col .service .description {
+  overflow: hidden;
   font-size: 14px;
   line-height: 23px;
   color: #555;
 }
-.services .mainCol .service .description h5 {
+.services .main-col .service .description h5 {
   font-family: "franklin_gothic_fs", "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", sans-serif;
   font-weight: 700;
-  font-size: 13px;
   color: #888;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.08em;
 }
-.services .mainCol .service .description em {
+.services .main-col .service .description em {
   font-style: italic;
   color: #000;
 }
-.services .mainCol .service:after {
+.services .main-col .service:after {
   content: '';
   display: block;
   clear: both;
+}
+
+header .logo-block {
+  width: 33.3%;
+  float: left;
+}
+header .right-block {
+  width: 66.7%;
+  float: left;
+}
+header .right-block::before {
+  content: '';
+  display: block;
+  background: url("../img/woodStrip.jpg") repeat;
+  height: 13px;
+}
+header .logo {
+  display: block;
+  width: 75px;
+  height: 49px;
+  margin: 24px auto 0 auto;
+  background: url("../img/logo.svg") no-repeat;
+}
+.lteIE8 header .logo {
+  background: url("../img/logo.png") no-repeat;
+}
+header .description {
+  color: #AAA;
+  font-size: 10px;
+  display: inline-block;
+  padding: 10px 0 7px 0;
+  border-bottom: 1px solid #DDD;
+}
+header .menu {
+  padding: 10px 0;
+  position: relative;
+}
+header .menu li {
+  float: left;
+}
+header .menu li:not(:last-child) {
+  margin-right: 20px;
+}
+header .menu::after {
+  clear: both;
+}
+header:after {
+  display: block;
+  content: '';
+  clear: both;
+}
+
+@media (min-width: 700px) {
+  header {
+    height: 70px;
+  }
+  header .logo {
+    width: 104px;
+    margin: 18px auto 0 auto;
+  }
+  header .description {
+    font-size: 12px;
+    border-bottom: 0;
+  }
+  header .menu {
+    font-size: 12px;
+    text-align: right;
+  }
+  header .description,
+  header .menu {
+    width: 50%;
+    float: left;
+    padding: 28px 0 0 0;
+  }
+
+  .slidesTout {
+    font-size: 27px;
+    line-height: 45px;
+    max-width: 540px;
+  }
+  .slidesTout .smallCaps {
+    font-size: 17px;
+    margin-bottom: 10px;
+  }
+
+  .us .main-col, .services .main-col {
+    width: 66.7%;
+    max-width: 100%;
+    padding-left: 0;
+    margin-right: 0;
+    margin-left: 0;
+  }
+  .us .left-col, .services .left-col {
+    margin-top: 42px;
+    width: 33.3%;
+  }
+  .us .main-col, .us .left-col, .services .main-col, .services .left-col {
+    float: right;
+  }
 }

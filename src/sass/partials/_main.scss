@@ -1,8 +1,10 @@
+
+$logoWd: 75px;
+
+
 html, body {
 	font-family: $SANS;
 	background: #F6F6F6;
-	min-width: 750px;
-
 }
 
 * {
@@ -11,71 +13,14 @@ html, body {
 }
 
 header {
-	
-	$logoWd: 133px;
+
+
 	background: #FFF;
-	height: $HEADER_HEIGHT;
+
 	width: 100%;
 
 	position: relative;
-	
-	.identity {
-		.logo {
-			display: block;
-			position: absolute;
 
-			top: 13px;
-			left: ($sideColWd - $logoWd) * 0.5;
-			width: $logoWd;
-			height: 44px;
-			background: url('../img/logo.svg') no-repeat;
-
-			.lteIE8 & {
-				background: url('../img/logo.png') no-repeat;
-			}
-		}
-
-		.description {
-			@extend %headerText;
-			position: absolute;
-			top: 46px;
-			left: $sideColWd;
-			color: $TEXT_GRAY;
-		}
-	}
-
-	.menu {
-		position: absolute;
-		right: 40px;
-		top: 46px;
-
-		li {
-			@extend %headerText;
-			float: left;
-
-			&:not(:last-child) {
-				margin-right: 20px;
-			}
-		}
-
-		&::after {
-			clear: both;
-		}
-	}
-
-	//image strip
-	&::after {
-		content: '';
-		display: block;
-		position: absolute;
-		
-		top: 0;
-		left: $sideColWd;
-		right: 0;
-		height: 14px;
-		background: url('../img/woodStrip.jpg') repeat;
-
-	}
 }
 
 
@@ -92,118 +37,22 @@ footer {
 	padding-bottom: 10px;
 }
 
-
-.slidesWrap {
-	overflow: hidden;
-	position: relative;
-
-	nav {
-		position: absolute;
-		width: 100%;
-		top: 175px;
-
-		width: 100%;
-
-		.icon {
-			height: 19px;
-			fill: inherit;
-		}
-
-		.prev {
-			left: 0;//15px;
-		}
-
-		.next {
-			right: 0;//15px;
-		}
-
-		.prev, .next {
-			position: absolute;
-
-			width: 30px;
-			padding: 10px;
-			padding-top: 16px;
-			padding-bottom: 12px;
-			background: #FFF;
-			@include box-shadow(0px 0px 2px rgba(0,0,0,0.3));
-
-			@include transition(all 0.3s ease-in-out);
-			fill: #000;
-			opacity: 0.5;
-
-			&:hover {
-				fill: $ACCENT_COLOR;
-				
-				opacity: 1;
-			}
-
-			&.disabled {
-				visibility: hidden;
-				opacity: 0.0;
-			}
-		}
-
-		.next {
-			margin-left: 5px;
-		}
-
-		//display: inline-block;
-		//background: #000 url(../img/tweetSprite.png) -54px -56px;
-		
-		//content: url(../img/shareIcon.svg);
-
-	}
-}
-
 .slides {
-	position: relative;
-	max-height: inherit;
-
-
 	li {
-		width: 100%;
-		position: absolute;
-		top: 0;
-		visibility: hidden;
-		opacity: 0;
-
-		@include transition(all 0.5s ease-in-out);
-
-		&.active {
-			visibility: visible;
-			opacity: 1;
-		}
-
-		max-height: inherit;
+		position: relative;
 	}
 
 	img {
 		display: block;
 		width: 100%;
 	}
-
-
-	//creates space for stacked images
-	&:before {
-		content: '';
-		display: block;
-		padding-top: 56.25%; //proportion is 16x9
-	} 		
-
-
 }
 
-.slidesFooter {
-		visibility: hidden;
-		opacity: 0;
-		@include transition(all 0.5s ease-in-out);
+	.slidesFooter {
 
-		&.active {
-			visibility: visible;
-			opacity: 1;
-		}
+
 		position: absolute;
-		bottom: 45px;
+		bottom: 0;
 		left: 0;
 		right: 0;
 		background: rgba(255,255,255,0.2);
@@ -211,31 +60,36 @@ footer {
 
 	}
 
+
+
 	.slidesTout {
-
-
 		position: relative;
 		display: block;
 		margin: 0 auto;
-		width: 560px;
-		padding: 17px 30px;
+		padding: 8px 16px;
+		max-width: 400px;
 		@include box-sizing(border-box);
-		
+
 		text-decoration: none;
 		color: #000;
 		font-family: $SERIF;
-		font-size: 27px;
-		line-height: 45px;
+		font-size: 15px;
+		line-height: 25px;
+
+		//font-size: 27px;
+		//line-height: 45px;
 		background: rgba(255, 255, 255, 0.7);
 
 		.smallCaps {
 			text-transform: uppercase;
-			font-size: 17px;
-			letter-spacing: 1px;
+			font-size: 10px;
+			//font-size: 17px;
+			letter-spacing: 0.08em;
 			font-weight: bold;
 			font-family: $SANS;
 			display: block;
-			margin-bottom: 10px;
+			//margin-bottom: 10px;
+			margin-bottom: 6px;
 		}
 
 		&:after {
@@ -245,7 +99,6 @@ footer {
 			padding-left: 8px;
 			@include transition(all 0.15s ease-out);
 			font-family: Georgia, "Times New Roman", serif;
-
 		}
 
 		&:hover{
@@ -258,18 +111,20 @@ footer {
 
 
 .us, .services {
-	.leftCol {
-		width: $sideColWd;
-		float: left;
+	.left-col {
+		// width: $sideColWd;
+		// float: left;
 
 		.contact {
-			margin-top: 125px;
+			margin: 25px 0;
+			//margin-top: 25px;
+			//margin-top: 125px;
 			text-align: center;
 		}
 
 		h5.label {
 			@extend %caps;
-			margin-top: 95px;
+			margin-top: 60px;//95px;
 			font-size: 13px;
 			font-family: $SANS;
 			margin-bottom: 4px;
@@ -280,7 +135,7 @@ footer {
 			@extend %link;
 			font-size: 14px;
 			font-family: $SERIF_ITALIC;
-			font-style: italic;	
+			font-style: italic;
 		}
 	}
 
@@ -291,33 +146,40 @@ footer {
 	}
 }
 
-.us {
-	
+.us,
+.services {
+	.main-col {
+		margin: 28px auto;
 
-	.mainCol {
-		margin-top: 28px;
-		margin-bottom: 28px;
-		float: left;
-		width: 530px;
+		padding: 0 10px 0 10px;
+		@include box-sizing(border-box);
+
+		&,
+		.col-shell {
+			max-width: 543px;
+		}
+	}
+}
+
+.us {
+	.main-col {
+
 		font-family: $SERIF;
 		font-size: 16px;
 		line-height: 28px;
 
 
-		@media (max-width: 800px) {
-			& {
-				width: 450px;
-			}
-		}
+
 
 		img {
 			margin: 10px 0;
+			width: 100%;
 
 			&:not(:first-child) {
 				margin-top: 28px;
 				margin-bottom: 0;
 			}
-			
+
 		}
 
 		h6 {
@@ -361,23 +223,15 @@ footer {
 }
 
 .services {
-	
 
-	.mainCol {
-		//margin-left: $sideColWd;
-		margin-top: 74px;
-		margin-bottom: 74px;
-		float: left;
-		width: 530px;
+
+	.main-col {
+		margin: 50px auto;
 		font-family: $SERIF;
-		
 
 
-		@media (max-width: 800px) {
-			& {
-				width: 450px;
-			}
-		}
+
+
 
 		.service {
 			&:not(:first-child) {
@@ -387,7 +241,7 @@ footer {
 			img {
 				position: relative;
 				float: left;
-				margin: 7px 20px 0 0;
+				margin: 7px 20px 0px 0;
 				width: 78px;
 				height: 78px;
 
@@ -397,8 +251,8 @@ footer {
 			}
 
 			.description {
-				float: left;
-				width: 345px;
+				overflow: hidden;
+
 				font-size: 14px;
 				line-height: 23px;
 				color: #555;
@@ -407,9 +261,8 @@ footer {
 					@extend %caps;
 					font-family: $SANS;
 					font-weight: 700;
-					font-size: 13px;
 					color: #888;
-					letter-spacing: 0.5px;
+					letter-spacing: 0.08em;
 				}
 
 				em {
@@ -424,8 +277,149 @@ footer {
 				clear: both;
 			}
 		}
-		
 
+
+	}
+
+}
+
+
+header {
+	.logo-block {
+		width: 33.3%;
+		float: left;
+	}
+
+	.right-block {
+		width: 66.7%;
+		float: left;
+
+		//image strip
+		&::before {
+			content: '';
+			display: block;
+			background: url('../img/woodStrip.jpg') repeat;
+
+			height: 13px;
+		}
+	}
+
+
+
+	.logo {
+		display: block;
+		width: $logoWd;
+		height: 49px;
+		margin: 24px auto 0 auto;
+
+		background: url('../img/logo.svg') no-repeat;
+
+		.lteIE8 & {
+			background: url('../img/logo.png') no-repeat;
+		}
+	}
+
+	.description {
+		@extend %headerText;
+		color: #AAA;
+		font-size: 10px;
+		display: inline-block;
+		padding: 10px 0 7px 0;
+
+		border-bottom: 1px solid #DDD
+	}
+
+	.menu {
+		padding: 10px 0;
+		position: relative;
+
+		li {
+			@extend %headerText;
+			float: left;
+
+			&:not(:last-child) {
+				margin-right: 20px;
+			}
+		}
+
+		&::after {
+			clear: both;
+		}
+	}
+
+	&:after {
+		display: block;
+		content: '';
+		clear: both;
+	}
+}
+
+@media (min-width: $TABLET_WIDTH) {
+
+
+}
+
+
+@media (min-width: $TABLET_WIDTH) {
+	header {
+		height: $HEADER_HEIGHT;
+
+		.logo {
+			width: 104px;
+			margin: 18px auto 0 auto;
+		}
+
+
+
+
+		.description {
+			font-size: 12px;
+			border-bottom: 0;
+		}
+
+		.menu {
+			font-size: 12px;
+			text-align: right;
+		}
+
+		.description,
+		.menu {
+			width: 50%;
+			float: left;
+			padding: 28px 0 0 0;
+		}
+	}
+
+	.slidesTout {
+		font-size: 27px;
+		line-height: 45px;
+		max-width: 540px;
+
+		.smallCaps {
+			font-size: 17px;
+			margin-bottom: 10px;
+		}
+	}
+
+
+	.us, .services {
+		.main-col {
+			width: 100% - $sideColWd;
+			max-width: 100%;
+			padding-left: 0;
+			margin-right: 0;
+			margin-left: 0;
+		}
+
+		.left-col {
+			margin-top: 42px;
+			width: $sideColWd;
+		}
+
+
+		.main-col, .left-col {
+			float: right;
+		}
 	}
 
 }
