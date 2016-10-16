@@ -8,7 +8,7 @@ include_once('nav.php');
 
 	<div class="main-col">
 		<div class="col-shell">
-		<p>Spruce &amp; Steel is an interior design firm that graciously pairs interior design with efficient, functional solutions and classic beauty. The heartbeat of their focus is to enliven neighborhoods by crafting spaces that build community for all ages.</p>
+		<p>At Spruce &amp; Steel, we combine sculptural window displays and interior design to tell your story. Our ultimate goal is to enliven neighborhoods by crafting spaces that build community for all ages. We believe your shop can be one of those places.</p>
 <!--
 		<h6>Boutique Public Spaces</h6>
 

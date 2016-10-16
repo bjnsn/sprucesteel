@@ -148,12 +148,13 @@ header {
 footer {
   background: #FFF;
   font-family: "franklin_gothic_fs", "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", sans-serif;
-  font-size: 12px;
+  font-size: 10px;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: #888;
   padding-top: 10px;
   padding-bottom: 10px;
+  text-align: center;
 }
 
 .slides li {
@@ -165,7 +166,6 @@ footer {
 }
 
 .slidesFooter {
-  position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
@@ -176,10 +176,9 @@ footer {
 }
 
 .slidesTout {
-  position: relative;
   display: block;
   margin: 0 auto;
-  padding: 8px 16px;
+  padding: 16px;
   max-width: 400px;
   -moz-box-sizing: border-box;
   -webkit-box-sizing: border-box;
@@ -187,8 +186,8 @@ footer {
   text-decoration: none;
   color: #000;
   font-family: "Libre Baskerville", Georgia, serif;
-  font-size: 15px;
-  line-height: 25px;
+  font-size: 16px;
+  line-height: 32px;
   background: rgba(255, 255, 255, 0.7);
 }
 .slidesTout .smallCaps {

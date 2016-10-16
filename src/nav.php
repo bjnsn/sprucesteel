@@ -9,7 +9,7 @@
 		</div>
 		<div class="right-block">
 
-			<div class="description">SCULPTURAL INTERIOR DESIGN</div>
+			<div class="description">WINDOW DISPLAY DESIGN</div>
 			<ul class="menu">
 				<li><a href="./us.php">our company</a></li>
 				<li><a href="./services.php">what we do</a></li>
