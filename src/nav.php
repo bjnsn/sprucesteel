@@ -2,7 +2,7 @@
 
 <body>
 	<?php include_once("img/icons.svg"); ?>
-
+	<div class="content">
 	<header>
 		<div class="logo-block">
 				<a class="logo" href="./index.php"></a>

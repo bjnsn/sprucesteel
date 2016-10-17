@@ -145,6 +145,22 @@ header {
   position: relative;
 }
 
+/** sticky footer */
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;
+}
+
+/** end sticky footer */
 footer {
   background: #FFF;
   font-family: "franklin_gothic_fs", "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", sans-serif;

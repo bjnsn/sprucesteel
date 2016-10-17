@@ -23,6 +23,20 @@ header {
 
 }
 
+/** sticky footer */
+html {
+  height: 100%;
+}
+body {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.content {
+  flex: 1;
+}
+/** end sticky footer */
+
 
 footer {
 	@extend %body-width-element;
