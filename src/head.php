@@ -18,7 +18,7 @@
 
 		<!--<link href='http://fonts.googleapis.com/css?family=Domine:400,700' rel='stylesheet' type='text/css'>-->
 		<link href='http://fonts.googleapis.com/css?family=Libre+Baskerville:400,700,400italic|News+Cycle:700' rel='stylesheet' type='text/css'>
-		<link href='css/style.css?v=0.0.4' rel='stylesheet' />
+		<link href='css/style.css?v=0.0.5' rel='stylesheet' />
 
 		<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
 
