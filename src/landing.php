@@ -5,7 +5,18 @@
 		<ul class="slides">
 			<!---->
 			<li>
-				<img src="img/slides/bernards-wine-jealous.png" />
+				<img
+					srcset="img/slides/bernards-wine-jealous-320w.jpg 320w,
+							img/slides/bernards-wine-jealous-480w.jpg 480w,
+							img/slides/bernards-wine-jealous-800w.jpg 800w,
+							img/slides/bernards-wine-jealous.jpg 1360w"
+
+				     sizes="(max-width: 320px) 320px,
+				            (max-width: 480px) 480px,
+				            (max-width: 800px) 800px,
+				            1360px"
+				/>
+
 				<div class="quotation">
 					<div class="quotation-shell">
 					The best decision I made year one was working with Spruce &amp; Steel.
@@ -23,9 +34,32 @@
 						</a>
 				</div>
 			</li>
-			<li><img src="img/slides/lady-di-wreath.png" /></li>
+			<li>
+				<img
+					srcset="img/slides/lady-di-wreath-320w.jpg 320w,
+							img/slides/lady-di-wreath-480w.jpg 480w,
+							img/slides/lady-di-wreath-800w.jpg 800w,
+							img/slides/lady-di-wreath.jpg 1360w"
+
+				     sizes="(max-width: 320px) 320px,
+				            (max-width: 480px) 480px,
+				            (max-width: 800px) 800px,
+				            1360px"
+				/>
+
+			</li>
 			<li class="spaced-slide">
-				<img src="img/slides/lady-di-tea-two.png" />
+				<img
+					srcset="img/slides/lady-di-tea-two-320w.jpg 320w,
+							img/slides/lady-di-tea-two-480w.jpg 480w,
+							img/slides/lady-di-tea-two-800w.jpg 800w,
+							img/slides/lady-di-tea-two.jpg 1360w"
+
+				     sizes="(max-width: 320px) 320px,
+				            (max-width: 480px) 480px,
+				            (max-width: 800px) 800px,
+				            1360px"
+				/>
 				<div class="quotation">
 					<div class="quotation-shell">
 					Such creative and beautiful ideas. Our customer&rsquo;s have really enjoyed Spruce &amp; Steel&rsquo;s work.

@@ -18,9 +18,12 @@
 
 		<!--<link href='http://fonts.googleapis.com/css?family=Domine:400,700' rel='stylesheet' type='text/css'>-->
 		<link href='http://fonts.googleapis.com/css?family=Libre+Baskerville:400,700,400italic|News+Cycle:700' rel='stylesheet' type='text/css'>
-		<link href='css/style.css?v=0.0.5' rel='stylesheet' />
+		<link href='css/style.css?v=0.0.6' rel='stylesheet' />
 
 		<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+
+		<script>/* Picture element HTML5 shiv */ document.createElement( "picture" );</script>
+		<script src="//cdnjs.cloudflare.com/ajax/libs/picturefill/3.0.2/picturefill.min.js" async></script>
 
 		<!--<script src="js/jquery-2.0.3.js"></script>
 		<script src="js/underscore-1.6.0.js"></script>-->
