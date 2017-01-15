@@ -65,6 +65,59 @@ footer {
 	.spaced-slide {
 		margin-top: 15px;
 	}
+
+	.quotation {
+
+
+		background: #333;
+		color: #fff;
+		font-size: 10px;
+		line-height: 15px;
+		border: 1px solid rgba(0, 0, 0, 0.4);//rgba(255, 255, 255, 0.1);
+
+
+		font-family: $SERIF;
+
+		.quotation-shell {
+			margin: 0 0 0 auto;
+			padding: 10px 40px;
+			max-width: 280px;
+		}
+
+		.attribution {
+			text-align: right;
+			//color: $ACCENT_COLOR;
+			font-style: italic;
+
+			&:before {
+				content: '—'; //em dash
+
+				font-size: 10px;
+
+			}
+		}
+
+	}
+
+	@media (min-width: 500px) {
+		.quotation {
+			.quotation-shell {
+				margin: 0;
+				max-width: auto;
+				padding: 0;
+			}
+			width: 350px;
+			padding: 10px;
+			position: absolute;
+			right: 5px;
+			bottom: 5px;
+			background: rgba(50, 50, 50, 0.7);
+			font-size: 12px;
+			line-height: 18px;
+			border: 1px solid rgba(0, 0, 0, 0.4);//rgba(255, 255, 255, 0.1);
+
+		}
+	}
 }
 
 	.slidesFooter {
