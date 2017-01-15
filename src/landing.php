@@ -13,8 +13,10 @@
 						</a>
 				</div>
 			</li>
-			<li><img src="img/slides/birdsong2.png" /></li>
-			<!--<li><img src="img/slides/cameo_compose.jpg" /></li>
+			<li><img src="img/slides/lady-di-wreath.png" /></li>
+			<li class="spaced-slide"><img src="img/slides/lady-di-tea-two.png" /></li>
+			<!--<li class="spaced-slide"><img src="img/slides/birdsong2.png" /></li>
+			<li><img src="img/slides/cameo_compose.jpg" /></li>
 			<li><img src="img/slides/paper_flowers_compose.jpg" /></li>
 			<li><img src="img/slides/chevrons_compose.jpg" /></li>
 			<li><img src="img/slides/birdwire_compose.jpg" /></li>
