@@ -19,7 +19,7 @@ class LowestCommonAncestor extends React.Component<IMainProps, any> {
 		const { nav, store } = this.props;
 		return (
 			<div>
-				<Header />
+				<Header nav={nav} />
 				{(() => {
 					switch (nav.section) {
 						case Section.our_company:

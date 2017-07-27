@@ -1,9 +1,14 @@
 import React = require('react');
 import RouterSetup from '../router/redux/RouterSetup';
-import { Section } from '../nav/state';
+import { Section, NavState } from '../nav/state';
 
-export default class Header extends React.PureComponent<any> {
+interface IProps {
+	nav: NavState;
+}
+
+export default class Header extends React.PureComponent<IProps> {
 	render() {
+		const { nav } = this.props;
 		let router = RouterSetup.instance;
 
 		return (
@@ -14,22 +19,32 @@ export default class Header extends React.PureComponent<any> {
 				<div className="right-block">
 					<div className="description">WINDOW DISPLAY DESIGN</div>
 					<ul className="menu">
-						<li>
-							{Header.createDeepLink(
-								router.encodeAsHref({
-									nav: { section: Section.our_company }
-								}),
-								'Our Company'
-							)}
-						</li>
-						<li>
-							{Header.createDeepLink(
-								router.encodeAsHref({
-									nav: { section: Section.what_we_do }
-								}),
-								'What We Do'
-							)}
-						</li>
+						{[
+							{
+								label: 'Our Company',
+								section: Section.our_company
+							},
+							{
+								label: 'What We Do',
+								section: Section.what_we_do
+							}
+						].map((data, idx) => {
+							let classes = ['menu-item'];
+
+							if (data.section === nav.section) {
+								classes.push('active');
+							}
+							return (
+								<li className={classes.join(' ')}>
+									{Header.createDeepLink(
+										router.encodeAsHref({
+											nav: { section: data.section }
+										}),
+										data.label
+									)}
+								</li>
+							);
+						})}
 					</ul>
 				</div>
 			</header>

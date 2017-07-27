@@ -372,9 +372,31 @@ header {
 		li {
 			@extend %headerText;
 			float: left;
+			position: relative;
 
 			&:not(:last-child) {
 				margin-right: 20px;
+			}
+
+			&:after {
+				content: '';
+				display: block;
+				position: absolute;
+				left: 20%;
+				right: 20%;
+				bottom: -2px;
+				height: 1px;
+				background: $TEXT_GRAY;
+				opacity: 0;
+				@include transition(all 0.25s ease-in-out);
+			}
+
+			&.active {
+				&:after {
+					right: 0%;
+					left: 0%;
+					opacity: 1;
+				}
 			}
 		}
 
