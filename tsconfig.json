@@ -1,0 +1,19 @@
+{
+    "compilerOptions": {
+        "target": "es5",
+        "jsx": "react",
+        "module": "commonjs",
+        "noImplicitAny": false,
+        "removeComments": true,
+        "preserveConstEnums": true,
+        "sourceMap": true,
+        "allowJs": true,
+        "moduleResolution": "node",
+        "outDir": "js"
+    },
+    "exclude": [
+        "node_modules",
+        "dist",
+        "server"
+    ]
+}
