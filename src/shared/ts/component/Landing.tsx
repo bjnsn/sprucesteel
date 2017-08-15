@@ -7,10 +7,7 @@ export default class SlidesWrap extends React.PureComponent<any> {
 			<div className="slidesWrap">
 				<ul className="slides">
 					<li>
-						<SlideImage
-							path="public/slides/bernards-home-chocolate-lives"
-							extension="jpg"
-						/>
+						<SlideImage path="public/slides/bernards-home-chocolate-lives.jpg" />
 					</li>
 					<li>
 						<div className="slidesFooter active">
@@ -24,10 +21,7 @@ export default class SlidesWrap extends React.PureComponent<any> {
 						</div>
 					</li>
 					<li>
-						<SlideImage
-							path="public/slides/bernards-wine-jealous"
-							extension="jpg"
-						/>
+						<SlideImage path="public/slides/bernards-wine-jealous.jpg" />
 
 						<div className="quotation">
 							<div className="quotation-shell">
@@ -41,16 +35,10 @@ export default class SlidesWrap extends React.PureComponent<any> {
 					</li>
 
 					<li className="spaced-slide">
-						<SlideImage
-							path="public/slides/lady-di-wreath"
-							extension="jpg"
-						/>
+						<SlideImage path="public/slides/lady-di-wreath.jpg" />
 					</li>
 					<li className="spaced-slide">
-						<SlideImage
-							path="public/slides/lady-di-tea-two"
-							extension="jpg"
-						/>
+						<SlideImage path="public/slides/lady-di-tea-two.jpg" />
 						<div className="quotation">
 							<div className="quotation-shell">
 								Such creative and beautiful ideas. Our

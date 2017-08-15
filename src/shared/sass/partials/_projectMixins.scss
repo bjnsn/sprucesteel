@@ -1,0 +1,21 @@
+@mixin sans($cap-height: null, $line-height: null, $dimensions-only: true, $round-size: true) {
+	@include font-mixin(
+		$rem-cap-height: 6.75,
+		$cap-height: $cap-height,
+		$family: $SANS,
+		$line-height: $line-height,
+		$dimensions-only: $dimensions-only,
+		$round-size: $round-size
+	);
+}
+
+@mixin serif($cap-height: null, $line-height: null, $dimensions-only: false, $round-size: true) {
+	@include font-mixin(
+		$rem-cap-height: 7.7,
+		$cap-height: $cap-height,
+		$family: $SERIF,
+		$line-height: $line-height,
+		$dimensions-only: $dimensions-only,
+		$round-size: $round-size
+	);
+}

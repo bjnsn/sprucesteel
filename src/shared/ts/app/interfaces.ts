@@ -1,0 +1,23 @@
+export interface IRawData {
+	clients: IClient[];
+}
+
+export interface IQuote {
+	text: string;
+	attribution: string;
+}
+
+export interface IProject {
+	name: string;
+	gallery: string[];
+}
+
+export interface IClient {
+	id: string;
+	shortName: string;
+	name: string;
+	text: string;
+	highlight: string;
+	projects: IProject[];
+	quote?: IQuote;
+}

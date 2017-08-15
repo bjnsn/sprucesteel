@@ -1,4 +1,4 @@
-$logoWd: 75px;
+
 
 html,
 body {
@@ -8,6 +8,14 @@ body {
 
 * {
 	text-rendering: optimizeLegibility;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+i, em {
+    font-style: italic;
 }
 
 header {
@@ -162,11 +170,11 @@ footer {
 	}
 }
 
-.us,
-.services {
+%contact-col {
 	.left-col {
 		// width: $sideColWd;
 		// float: left;
+		margin-bottom: 28px;
 
 		.contact {
 			margin: 25px 0;
@@ -199,10 +207,9 @@ footer {
 	}
 }
 
-.us,
-.services {
+%primary-col {
 	.main-col {
-		margin: 28px auto;
+		margin: 56px auto;
 
 		padding: 0 10px 0 10px;
 		@include box-sizing(border-box);
@@ -214,234 +221,29 @@ footer {
 	}
 }
 
-.us {
-	.main-col {
-		font-family: $SERIF;
-		font-size: 16px;
-		line-height: 28px;
+%widescreen-slide {
+	position: relative;
+	overflow: hidden;
+	background: #888;
 
-		img {
-			margin: 10px 0;
-			width: 100%;
-
-			&:not(:first-child) {
-				margin-top: 28px;
-				margin-bottom: 0;
-			}
-		}
-
-		h6 {
-			margin-top: 28px;
-
-			@extend %caps;
-			font-family: $SANS;
-			font-weight: 700;
-			font-size: 13px;
-			color: #888;
-		}
-
-		h5.subtitle {
-			margin-top: 28px;
-
-			.name {
-				font-family: $SERIF_ITALIC;
-				font-style: italic;
-				font-weight: 400;
-				font-size: 16px;
-			}
-
-			.position {
-				@extend %caps;
-				font-family: $SANS;
-				font-weight: 700;
-				font-size: 13px;
-				color: #888;
-			}
-		}
-
-		.action {
-			font-family: $SERIF_ITALIC;
-			font-style: italic;
-		}
-
-		a {
-			@extend %link;
-		}
-	}
-}
-
-.services {
-	.main-col {
-		margin: 50px auto;
-		font-family: $SERIF;
-
-		.service {
-			&:not(:first-child) {
-				margin-top: 25px;
-			}
-
-			img {
-				position: relative;
-				float: left;
-				margin: 7px 20px 0px 0;
-				width: 78px;
-				height: 78px;
-
-				&.outline {
-					outline: 1px solid #ddd;
-				}
-			}
-
-			.description {
-				overflow: hidden;
-
-				font-size: 14px;
-				line-height: 23px;
-				color: #555;
-
-				h5 {
-					@extend %caps;
-					font-family: $SANS;
-					font-weight: 700;
-					color: #888;
-					letter-spacing: 0.08em;
-				}
-
-				em {
-					font-style: italic;
-					color: #000;
-				}
-			}
-
-			&:after {
-				content: '';
-				display: block;
-				clear: both;
-			}
-		}
-	}
-}
-
-header {
-	.logo-block {
-		width: 33.3%;
-		float: left;
-	}
-
-	.right-block {
-		width: 66.7%;
-		float: left;
-
-		//image strip
-		&::before {
-			content: '';
-			display: block;
-			background: url('/public/brand/woodStrip.jpg') repeat;
-
-			height: 13px;
-		}
-	}
-
-	.logo {
-		display: block;
-		width: $logoWd;
-		height: 49px;
-		margin: 24px auto 0 auto;
-
-		background: url('/public/brand/logo.svg') no-repeat;
-
-		.lteIE8 & {
-			background: url('/public/brand/logo.png') no-repeat;
-		}
-	}
-
-	.description {
-		@extend %headerText;
-		color: #aaa;
-		font-size: 10px;
-		display: inline-block;
-		padding: 10px 0 7px 0;
-
-		border-bottom: 1px solid #ddd;
-	}
-
-	.menu {
-		padding: 10px 0;
-		position: relative;
-
-		li {
-			@extend %headerText;
-			float: left;
-			position: relative;
-
-			&:not(:last-child) {
-				margin-right: 20px;
-			}
-
-			&:after {
-				content: '';
-				display: block;
-				position: absolute;
-				left: 20%;
-				right: 20%;
-				bottom: -2px;
-				height: 1px;
-				background: $TEXT_GRAY;
-				opacity: 0;
-				@include transition(all 0.25s ease-in-out);
-			}
-
-			&.active {
-				&:after {
-					right: 0%;
-					left: 0%;
-					opacity: 1;
-				}
-			}
-		}
-
-		&::after {
-			clear: both;
-		}
-	}
-
-	&:after {
-		display: block;
+	// enforce size, proportion
+	// 16x9
+	&:before {
 		content: '';
-		clear: both;
+		display: block;
+		padding-top: 56.25%;
+	}
+
+	img {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
 	}
 }
 
-@media (min-width: $TABLET_WIDTH) {
-}
 
 @media (min-width: $TABLET_WIDTH) {
-	header {
-		height: $HEADER_HEIGHT;
-
-		.logo {
-			width: 104px;
-			margin: 18px auto 0 auto;
-		}
-
-		.description {
-			font-size: 12px;
-			border-bottom: 0;
-		}
-
-		.menu {
-			font-size: 12px;
-			text-align: right;
-		}
-
-		.description,
-		.menu {
-			width: 50%;
-			float: left;
-			padding: 28px 0 0 0;
-		}
-	}
-
 	.slidesTout {
 		font-size: 27px;
 		line-height: 45px;
@@ -453,8 +255,8 @@ header {
 		}
 	}
 
-	.us,
-	.services {
+	// column relayout
+	%primary-contact-tablet {
 		.main-col {
 			width: 100% - $sideColWd;
 			max-width: 100%;
@@ -464,7 +266,7 @@ header {
 		}
 
 		.left-col {
-			margin-top: 42px;
+			margin-top: 70px;
 			width: $sideColWd;
 		}
 

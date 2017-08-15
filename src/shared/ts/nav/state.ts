@@ -5,12 +5,14 @@ import _ = require('lodash');
 export enum Section {
 	home,
 	our_company,
-	what_we_do
+	what_we_do,
+	clients
 }
 
 /** the form of the state **/
 export interface NavState {
 	section: Section;
+	clientId?: string;
 	store?: any;
 }
 
@@ -42,11 +44,22 @@ export const nav = (
 	}
 };
 
+const clientsSubConfig = new RouteConfig<{nav: NavState}, NavState>(DEFAULTS, {reducerKey: 'nav'})
+	.addStringLayer('clientId');
+
 // add route configuration for nav
 export const registerNavRoutes = function(router) {
 	router.addConfig(
 		new RouteConfig<{ nav: NavState }, NavState>(DEFAULTS, {
 			reducerKey: 'nav'
 		}).addEnumStringLayer(Section, 'section')
+		.addBrancher((lastLayerVal: Section) => {
+			switch(lastLayerVal) {
+				case Section.clients:
+					return clientsSubConfig;
+				default:
+					return null;
+			}
+		})
 	);
 };

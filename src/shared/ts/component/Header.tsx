@@ -27,6 +27,10 @@ export default class Header extends React.PureComponent<IProps> {
 							{
 								label: 'What We Do',
 								section: Section.what_we_do
+							},
+							{
+								label: 'Clients',
+								section: Section.clients
 							}
 						].map((data, idx) => {
 							let classes = ['menu-item'];
@@ -35,7 +39,7 @@ export default class Header extends React.PureComponent<IProps> {
 								classes.push('active');
 							}
 							return (
-								<li className={classes.join(' ')}>
+								<li className={classes.join(' ')} key={idx}>
 									{Header.createDeepLink(
 										router.encodeAsHref({
 											nav: { section: data.section }

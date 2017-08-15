@@ -1,25 +1,4 @@
 
-/** Measurements */
-$MOBILE_WIDTH: 480px;
-$TABLET_WIDTH: 700px;
-$MOBILE_PADDING: 18px;
-$LAPTOP_PADDING: 36px;
-$LAPTOP_WIDTH: 960px;
-$DESKTOP_WIDTH: 1280px;
-$DESKTOP_PADDING: 48px;
-
-/** Fonts */
-//$HEAVY_SANS: 'Roboto', sans-serif;
-$SANS: 'franklin_gothic_fs',  "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", sans-serif;
-//$SANS_CONDENSED: 'News Cycle',  "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", sans-serif;
-$SERIF: 'Libre Baskerville', Georgia, serif;//'Domine', Georgia, serif;
-$SERIF_ITALIC: $SERIF;//Georgia, serif;
-
-$ACCENT_COLOR: #0098c1;
-$TEXT_GRAY: #888;
-
-$sideColWd: 33.3%;
-$HEADER_HEIGHT: 70px;
 
 %kern {
 	font-feature-settings: "kern" 1;

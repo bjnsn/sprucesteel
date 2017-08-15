@@ -1,0 +1,70 @@
+
+@mixin rem-size($size-val: 1.6,  $rem2px: 10) {
+	// Fallback
+	font-size:  ($size-val * $rem2px) + px;
+
+	// Rems
+	font-size: $size-val + rem;
+}
+
+@mixin font-mixin(
+	$cap-height: null, // The desired cap-height of the text
+	$rem-cap-height: 8, // Cap-height of font in pixels at 1 rem
+	$family: null,
+	$line-height: null,
+	$dimensions-only: false,
+	$round-size: true
+) {
+
+
+	$rem2px: 10;
+	$size-val: null;
+
+	@if $cap-height != null {
+		$size-val: $cap-height / $rem-cap-height;
+
+		@if $round-size == true {
+			$size-val: round($size-val * 10) / 10;
+		}
+
+		@include rem-size($size-val, $rem2px);
+	}
+
+	@if $line-height != null {
+		line-height: $line-height + px;
+
+		@if $size-val != null {
+			$line-unitless: $line-height / ($size-val * $rem2px);
+
+			// Catch case where unitless line-height would result in smaller line-height due to truncation of a long decimal
+			// (e.g. 24px line-height for 18px type is 1.33333333,
+			// but due CSS rounding down would show 23px line-height)
+			$line-unitless: ceil($line-unitless * 100000) / 100000;
+
+			line-height: $line-unitless;
+		}
+	}
+
+	@if $dimensions-only == false {
+		font-family: $family;
+	}
+}
+
+//Significantly improves font rendering quality, and adds ligatures if they exist in small text. Note that this
+//can have performance implications if used in large amounts of text.
+@mixin quality-font-rendering($text_rendering: optimizeLegibility, $font_smoothing: antialiased, $font_kerning: auto) {
+	text-rendering: $text_rendering;
+
+	//if text_rendering = optimizeLegibility then font-kerning of auto is same as normal (on)
+	font-kerning: $font_kerning;
+
+	//font-smoothing or best equivalent
+	-webkit-font-smoothing: $font_smoothing;
+
+	@if $font_smoothing == antialiased {
+		-moz-osx-font-smoothing: grayscale;
+	}
+	@else {
+		-moz-osx-font-smoothing: auto;
+	}
+}

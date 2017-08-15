@@ -8,6 +8,14 @@
 @import "frameworks/_reset";
 
 // app
+@import "partials/_mixins";
+@import "partials/_constants";
 @import "partials/_fonts";
+@import "partials/_projectMixins";
 @import "partials/_shared";
+@import "partials/_header";
 @import "partials/_main";
+@import "partials/_us";
+@import "partials/_services";
+@import "partials/_clients";
+@import "partials/_client";

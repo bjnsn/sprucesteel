@@ -2,20 +2,20 @@ import React = require('react');
 
 interface IProps {
 	path: string;
-	extension: string;
 }
 
 export default class SlideImage extends React.PureComponent<IProps> {
 	props: IProps;
 
 	render() {
-		const { path, extension } = this.props;
+		const { path } = this.props;
+		const { base, extension } = SlideImage.getPathParts(path);
 
 		const opts = {
-			srcSet: `${path}-320w.${extension} 320w,
-								${path}-480w.${extension} 480w,
-								${path}-800w.${extension} 800w,
-								${path}.${extension} 1360w`,
+			srcSet: `${base}-320w.${extension} 320w,
+								${base}-480w.${extension} 480w,
+								${base}-800w.${extension} 800w,
+								${base}.${extension} 1360w`,
 
 			sizes: `(max-width: 320px) 320px,
 					            (max-width: 480px) 480px,
@@ -24,5 +24,13 @@ export default class SlideImage extends React.PureComponent<IProps> {
 		} as any;
 
 		return <img {...opts} />;
+	}
+
+	private static getPathParts(path) {
+		let idx = path.lastIndexOf('.');
+		return {
+			base: path.substring(0, idx),
+			extension: path.substring(idx + 1)
+		};
 	}
 }

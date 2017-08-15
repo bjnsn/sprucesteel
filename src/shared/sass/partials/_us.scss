@@ -1,0 +1,66 @@
+.us {
+	@extend %contact-col;
+	@extend %primary-col;
+}
+
+.us {
+	.main-col {
+		font-family: $SERIF;
+		font-size: 16px;
+		line-height: 28px;
+
+		img {
+			margin: 10px 0;
+			width: 100%;
+
+			&:not(:first-child) {
+				margin-top: 28px;
+				margin-bottom: 0;
+			}
+		}
+
+		h6 {
+			margin-top: 28px;
+
+			@extend %caps;
+			font-family: $SANS;
+			font-weight: 700;
+			font-size: 13px;
+			color: #888;
+		}
+
+		h5.subtitle {
+			margin-top: 28px;
+
+			.name {
+				font-family: $SERIF_ITALIC;
+				font-style: italic;
+				font-weight: 400;
+				font-size: 16px;
+			}
+
+			.position {
+				@extend %caps;
+				font-family: $SANS;
+				font-weight: 700;
+				font-size: 13px;
+				color: #888;
+			}
+		}
+
+		.action {
+			font-family: $SERIF_ITALIC;
+			font-style: italic;
+		}
+
+		a {
+			@extend %link;
+		}
+	}
+}
+
+@media (min-width: $TABLET_WIDTH) {
+	.us {
+		@extend %primary-contact-tablet;
+	}
+}

@@ -1,0 +1,81 @@
+.clients {
+	@extend %contact-col;
+
+	.main-col {
+		margin-top: 70px;
+
+		&:after {
+			content: '';
+			display: block;
+			clear: both;
+		}
+	}
+}
+
+.client-stub {
+	margin-top: 20px;
+	@extend %widescreen-slide;
+
+	.overlay {
+		text-decoration: none;
+		opacity: 0;
+		position: absolute;
+		top: 15px;
+		left: 15px;
+		right: 15px;
+		bottom: 15px;
+		background: rgba(0, 0, 0, 0.7);
+		@include transition(all 0.5s ease-in-out);
+		text-align: center;
+
+		@include quality-font-rendering();
+
+
+		// ghost element centering technique
+		&:before {
+			content: '';
+			display: inline-block;
+			height: 100%;
+			vertical-align: middle;
+			margin-right: -0.35em;
+		}
+		.position {
+			display: inline-block;
+			vertical-align: middle;
+
+			h3 {
+				text-align: center;
+				color: #fff;
+				@include serif(16);
+				font-style: italic;
+			}
+		}
+
+
+
+		&:focus {
+			outline: 0;
+		}
+	}
+
+
+	&:hover, &:focus {
+		.overlay {
+			opacity: 1;
+		}
+	}
+
+
+}
+
+.client-stub {
+	width: 100%;
+	float: left;
+}
+
+
+@media (min-width: $MOBILE_WIDTH) {
+	.client-stub {
+		width: 50%;
+	}
+}
