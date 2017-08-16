@@ -38,7 +38,7 @@ class LowestCommonAncestor extends React.Component<IMainProps, any> {
 
 							return <Clients clients={dummyData.clients} />;
 						default:
-							return <Landing />;
+							return <Landing {...dummyData.landing}/>;
 					}
 				})()}
 				{/*<Landing />*/}

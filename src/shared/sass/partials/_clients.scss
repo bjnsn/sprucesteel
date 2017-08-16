@@ -2,8 +2,6 @@
 	@extend %contact-col;
 
 	.main-col {
-		margin-top: 70px;
-
 		&:after {
 			content: '';
 			display: block;
@@ -13,7 +11,6 @@
 }
 
 .client-stub {
-	margin-top: 20px;
 	@extend %widescreen-slide;
 
 	.overlay {
@@ -74,7 +71,7 @@
 }
 
 
-@media (min-width: $MOBILE_WIDTH) {
+@media (min-width: $TABLET_WIDTH) {
 	.client-stub {
 		width: 50%;
 	}

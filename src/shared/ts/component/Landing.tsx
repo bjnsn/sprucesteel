@@ -1,26 +1,55 @@
 import React = require('react');
 import SlideImage from './SlideImage';
+import RouterSetup from '../router/redux/RouterSetup';
+import { Section } from '../nav/state';
 
-export default class SlidesWrap extends React.PureComponent<any> {
+interface IProps {
+	leadImage: string;
+}
+
+export default class SlidesWrap extends React.PureComponent<IProps> {
+
+	anchorWrap(linkState: any, content: JSX.Element, attrs?: any ) {
+		const router = RouterSetup.instance;
+		const href = router.encodeAsHref(linkState);
+		return <a href={href} onClick={router.onClickPartial(href)} {...attrs}>{content}</a>;
+	}
+
 	render() {
+		const {leadImage} = this.props;
+		let router = RouterSetup.instance;
+
+
+
 		return (
 			<div className="slidesWrap">
 				<ul className="slides">
 					<li>
-						<SlideImage path="public/slides/bernards-home-chocolate-lives.jpg" />
+						{this.anchorWrap(
+							{
+								nav: { section: Section.clients }
+							},
+							<SlideImage path={leadImage} />
+						)
+						}
 					</li>
 					<li>
 						<div className="slidesFooter active">
-							<a className="slidesTout" href="us.php">
-								<span className="smallCaps">
+						{this.anchorWrap(
+							{
+								nav: { section: Section.our_company }
+							},
+							<span><span className="smallCaps">
 									Telling Stories
 								</span>
 								We create art that connects people to your shop
-								and your story.
-							</a>
+								and your story.</span>,
+							{className: 'slidesTout'}
+
+						)}
 						</div>
 					</li>
-					<li>
+					{/*<li>
 						<SlideImage path="public/slides/bernards-wine-jealous.jpg" />
 
 						<div className="quotation">
@@ -36,20 +65,8 @@ export default class SlidesWrap extends React.PureComponent<any> {
 
 					<li className="spaced-slide">
 						<SlideImage path="public/slides/lady-di-wreath.jpg" />
-					</li>
-					<li className="spaced-slide">
-						<SlideImage path="public/slides/lady-di-tea-two.jpg" />
-						<div className="quotation">
-							<div className="quotation-shell">
-								Such creative and beautiful ideas. Our
-								customer&rsquo;s have really enjoyed Spruce
-								&amp; Steel&rsquo;s work.
-								<div className="attribution">
-									Lady Di&rsquo;s British Shop &amp; Tearoom
-								</div>
-							</div>
-						</div>
-					</li>
+					</li>*/}
+
 				</ul>
 			</div>
 		);
