@@ -1,4 +1,16 @@
+%unselectable {
+	-webkit-user-select: none;  /* Chrome all / Safari all */
+	-moz-user-select: none;     /* Firefox all */
+	-ms-user-select: none;      /* IE 10+ */
+	user-select: none;          /* Likely future */
+}
 
+%selectable {
+	-webkit-user-select: text;  /* Chrome all / Safari all */
+	-moz-user-select: text;     /* Firefox all */
+	-ms-user-select: text;      /* IE 10+ */
+	user-select: text;          /* Likely future */
+}
 
 %kern {
 	font-feature-settings: "kern" 1;
@@ -32,4 +44,10 @@
 %body-width-element {
 	padding-left: 10px;
 	padding-right: 10px;
+}
+
+svg.icon {
+    display: inline-block;
+    height: 1em;
+    width: 1em;
 }

@@ -18,7 +18,7 @@ export = {
 				{
 					name: 'Christmas 2016',
 					gallery: ['public/slides/bernards-home-chocolate-lives.jpg',
-					'public/slides/bernards-home-chocolate-lives.jpg']
+					'public/slides/bernards-wine-jealous.jpg']
 				},
 				{
 					name: 'Fall 2016',
