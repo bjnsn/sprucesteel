@@ -25,16 +25,13 @@ class ProjectNav extends React.PureComponent<INavProps> {
 		const {project, slideIndex} = this.props;
 		const {gallery} = project;
 
-		let prevClasses= ['nav-arrow'];
-
-
 		return <div className="project-nav">
 			<div className="nav-arrow" onClick={this.decrement}>
-			<Icon href={require('../../icon/prev-arrow.svg')} />
+			<Icon sprite={require('../../icon/prev-arrow.svg')} />
 			</div>
 			{slideIndex + 1} / {gallery.length}
 			<div className="nav-arrow" onClick={this.increment}>
-			<Icon href={require('../../icon/next-arrow.svg')} />
+			<Icon sprite={require('../../icon/next-arrow.svg')} />
 			</div>
 		</div>;
 	}
