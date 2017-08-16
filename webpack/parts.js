@@ -99,7 +99,8 @@ exports.commonLoaders = {
               prefixize: true
             })
           }
-        ]
+        ],
+        exclude: /static/
       },
       {
         test: /\.(json|jpg|jpeg|png|gif|csv|eot|ttf|woff|woff2)$/,
@@ -158,6 +159,18 @@ exports.serverLoaders = {
             }
           }
         ],
+      },
+      {
+        test: /\.svg$/,
+        use: [
+          {
+            loader: 'svg-sprite-loader?' + JSON.stringify({
+              name: '[name]_[hash]',
+              prefixize: true
+            })
+          }
+        ],
+        exclude: /static/
       },
       {
         test: /\.(ts|tsx)$/,

@@ -7,7 +7,7 @@ export = {
 			text:
 				"It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).",
 
-			highlight: 'public/slides/bernards-home-chocolate-lives.jpg',
+			highlight: '/public/slides/bernards-home-chocolate-lives.jpg',
 
 			quote: {
 				text:
@@ -17,13 +17,13 @@ export = {
 			projects: [
 				{
 					name: 'Christmas 2016',
-					gallery: ['public/slides/bernards-home-chocolate-lives.jpg',
-					'public/slides/bernards-wine-jealous.jpg']
+					gallery: ['/public/slides/bernards-home-chocolate-lives.jpg',
+					'/public/slides/bernards-wine-jealous.jpg']
 				},
 				{
 					name: 'Fall 2016',
-					gallery: ['public/slides/bernards-wine-jealous.jpg',
-					'public/slides/bernards-wine-jealous.jpg']
+					gallery: ['/public/slides/bernards-wine-jealous.jpg',
+					'/public/slides/bernards-wine-jealous.jpg']
 				}
 			]
 		},
@@ -34,7 +34,7 @@ export = {
 			text:
 				"It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).",
 
-			highlight: 'public/slides/lady-di-tea-two.jpg',
+			highlight: '/public/slides/lady-di-tea-two.jpg',
 			quote: {
 				text:
 					'Such creative and beautiful ideas. Our customer’s have really enjoyed Spruce & Steel’s work.',
@@ -43,11 +43,11 @@ export = {
 			projects: [
 				{
 					name: 'Christmas 2016',
-					gallery: ['public/slides/lady-di-wreath.jpg']
+					gallery: ['/public/slides/lady-di-wreath.jpg']
 				},
 				{
 					name: 'Fall 2016',
-					gallery: ['public/slides/lady-di-tea-two.jpg']
+					gallery: ['/public/slides/lady-di-tea-two.jpg']
 				}
 			]
 		}

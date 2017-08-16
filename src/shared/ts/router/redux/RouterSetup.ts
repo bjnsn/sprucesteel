@@ -145,7 +145,7 @@ export default class RouterSetup<StoreStateT> {
 	}
 
 	public navigate(route: string) {
-		route = this.trimPrefix(route);
+		route = '/' + this.trimPrefix(route);
 
 		if (this.prevRoute !== '/' + route) {
 			this.history.push(route);
