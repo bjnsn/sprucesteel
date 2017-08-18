@@ -5,10 +5,18 @@ export default class Services extends React.PureComponent<any> {
 	render() {
 		return (
 			<div className="services">
+				<div
+					className="img-slice"
+					style={{
+						backgroundSize: 'cover',
+						backgroundImage:
+							'url(/public/brand/paper_flowers_slice.jpg)',
+						height: '150px'
+					}}
+				/>
 				<div className="main-col">
 					<div className="col-shell">
 						<div className="service">
-							<img src="/public/services/window-display.png" />
 							<div className="description">
 								<h5>Window Display Design</h5>Tell{' '}
 								<em>your story</em> to your potential customers
@@ -16,7 +24,6 @@ export default class Services extends React.PureComponent<any> {
 							</div>
 						</div>
 						<div className="service">
-							<img src="/public/services/sculpture.png" />
 							<div className="description">
 								<h5>Custom Art Installations</h5>Create art with
 								a sculptural flare that is tailored to your
@@ -25,7 +32,6 @@ export default class Services extends React.PureComponent<any> {
 						</div>
 
 						<div className="service">
-							<img src="/public/services/materials.png" />
 							<div className="description">
 								<h5>Design Consultations</h5>
 								<em>Space planning</em> to <em>Finish</em> and{' '}
@@ -36,7 +42,6 @@ export default class Services extends React.PureComponent<any> {
 						</div>
 
 						<div className="service">
-							<img src="/public/services/render.png" />
 							<div className="description">
 								<h5>
 									3D Modeling, Rendering &amp; Sketches
