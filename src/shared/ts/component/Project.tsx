@@ -8,35 +8,40 @@ import CSSTransitionGroup = require('react-addons-css-transition-group');
 interface INavProps {
 	slideIndex: number;
 	project: IProject;
-	incrementSlideIndexBy: {(amt: number): void};
+	incrementSlideIndexBy: { (amt: number): void };
 }
 
 class ProjectNav extends React.PureComponent<INavProps> {
-
 	decrement = () => {
 		this.props.incrementSlideIndexBy(-1);
-	}
+	};
 
 	increment = () => {
 		this.props.incrementSlideIndexBy(1);
-	}
+	};
 
 	render() {
-		const {project, slideIndex} = this.props;
-		const {gallery} = project;
+		const { project, slideIndex } = this.props;
+		const { gallery } = project;
+		let classes = ['project-nav'];
 
-		return <div className="project-nav">
-			<div className="nav-arrow" onClick={this.decrement}>
-			<Icon sprite={require('../../icon/prev-arrow.svg')} />
+		if (gallery.length <= 1) {
+			classes.push('disabled');
+		}
+
+		return (
+			<div className={classes.join(' ')}>
+				<div className="nav-arrow" onClick={this.decrement}>
+					<Icon sprite={require('../../icon/prev-arrow.svg')} />
+				</div>
+				{slideIndex + 1} / {gallery.length}
+				<div className="nav-arrow" onClick={this.increment}>
+					<Icon sprite={require('../../icon/next-arrow.svg')} />
+				</div>
 			</div>
-			{slideIndex + 1} / {gallery.length}
-			<div className="nav-arrow" onClick={this.increment}>
-			<Icon sprite={require('../../icon/next-arrow.svg')} />
-			</div>
-		</div>;
+		);
 	}
 }
-
 
 interface IProps {
 	project: IProject;
@@ -52,53 +57,64 @@ export default class Project extends React.PureComponent<IProps, IState> {
 
 	constructor() {
 		super();
-		this.state = {slideIndex: 0};
+		this.state = { slideIndex: 0 };
 	}
 
 	increment = () => {
 		this.incrementSlideIndexBy(1);
-	}
+	};
 
 	incrementSlideIndexBy = (amt: number) => {
-		const {slideIndex} = this.state;
-		const {project} = this.props;
-		const {gallery} = project;
+		const { slideIndex } = this.state;
+		const { project } = this.props;
+		const { gallery } = project;
 
 		let idx = (slideIndex + amt + gallery.length) % gallery.length;
 		this.setSlideIndex(idx);
-	}
+	};
 
 	setSlideIndex = (slideIndex: number) => {
-		this.setState({slideIndex})
-	}
+		this.setState({ slideIndex });
+	};
 
 	render() {
 		const { project } = this.props;
 		const { slideIndex } = this.state;
-		const {name, gallery} = project;
+		const { name, gallery } = project;
 		return (
 			<div className="project">
-			<div className="project-head">
-				<h4>{name}</h4>
-				<ProjectNav {...{project, slideIndex, incrementSlideIndexBy: this.incrementSlideIndexBy}}/>
-			</div>
-			{(()=>{
-			    let image = gallery[slideIndex];
-			    return <CSSTransitionGroup
-			    	className="gallery"
-			    	component="div"
-					transitionName="fade"
-					transitionEnterTimeout={300}
-					transitionLeaveTimeout={300}
-					onClick={this.increment}
-				>
-				<div className="slide" key={slideIndex}><SlideImage path={image}/></div>
-				</CSSTransitionGroup>;
-			    /*return <div className="gallery" onClick={this.increment}>
+				<div className="project-head">
+					<h4>
+						{name}
+					</h4>
+					<ProjectNav
+						{...{
+							project,
+							slideIndex,
+							incrementSlideIndexBy: this.incrementSlideIndexBy
+						}}
+					/>
+				</div>
+				{(() => {
+					let image = gallery[slideIndex];
+					return (
+						<CSSTransitionGroup
+							className="gallery"
+							component="div"
+							transitionName="fade"
+							transitionEnterTimeout={300}
+							transitionLeaveTimeout={300}
+							onClick={this.increment}
+						>
+							<div className="slide" key={slideIndex}>
+								<SlideImage path={image} />
+							</div>
+						</CSSTransitionGroup>
+					);
+					/*return <div className="gallery" onClick={this.increment}>
 					<div className="slide"><SlideImage path={image}/></div>
 					</div>;*/
-			})()}
-
+				})()}
 			</div>
 		);
 	}

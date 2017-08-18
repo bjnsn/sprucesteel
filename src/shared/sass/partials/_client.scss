@@ -67,8 +67,6 @@
 
 				.nav-arrow {
 					display: inline-block;
-					cursor: pointer;
-
 
 					padding: 0 8px;
 					.icon {
@@ -77,12 +75,23 @@
 
 						@include transition(all 0.2s ease-in-out);
 					}
+				}
 
+				&:not(.disabled) {
+					.nav-arrow {
+						cursor: pointer;
 
-					&:hover {
-						.icon {
-							fill: $ACCENT_COLOR;
+						&:hover {
+							.icon {
+								fill: $ACCENT_COLOR;
+							}
 						}
+					}
+				}
+
+				&.disabled {
+					.nav-arrow {
+						opacity: 0.3;
 					}
 				}
 			}
@@ -99,7 +108,6 @@
 			position: relative;
 		}
 
-
 		.slide {
 			@extend %widescreen-slide;
 			//margin: 0 auto;
@@ -112,7 +120,6 @@
 				top: 0;
 				left: 0;
 			}
-
 		}
 
 		&:after {
