@@ -88,6 +88,7 @@
   },
   "author": "Periscopic",
   "dependencies": {
+    "dotenv": "^4.0.0",
     "react-picture": "0.0.4"
   }
 }

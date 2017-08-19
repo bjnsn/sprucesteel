@@ -1,3 +1,6 @@
+// environment variables
+require('dotenv').config();
+
 // currently unused
 // import AppConfig from '../AppConfig';
 
