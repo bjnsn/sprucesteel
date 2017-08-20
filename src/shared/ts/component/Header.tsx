@@ -1,12 +1,39 @@
 import React = require('react');
 import RouterSetup from '../router/redux/RouterSetup';
 import { Section, NavState } from '../nav/state';
+import Icon from './Icon';
 
 interface IProps {
 	nav: NavState;
 }
 
+interface IState {
+	menuExpanded: boolean;
+}
+
 export default class Header extends React.PureComponent<IProps> {
+	state: IState = { menuExpanded: false };
+
+	onClickMenu = () => {
+		if (!this.state.menuExpanded) {
+			this.setState({ menuExpanded: true });
+		}
+	};
+
+	onClickCollapse = () => {
+		if (this.state.menuExpanded) {
+			this.setState({ menuExpanded: false });
+		}
+	};
+
+	componentDidMount() {
+		document.body.addEventListener('click', this.onClickCollapse);
+	}
+
+	componentWillUnmount() {
+		document.body.removeEventListener('click', this.onClickCollapse);
+	}
+
 	render() {
 		const { nav } = this.props;
 		let router = RouterSetup.instance;
@@ -15,42 +42,62 @@ export default class Header extends React.PureComponent<IProps> {
 			<header>
 				<div className="logo-block">
 					{Header.createDeepLink(router.encodeAsHref({}), '', 'logo')}
-				</div>
-				<div className="right-block">
 					<div className="description">WINDOW DISPLAY DESIGN</div>
-					<ul className="menu">
-						{[
-							{
-								label: 'Our Company',
-								section: Section.our_company
-							},
-							{
-								label: 'What We Do',
-								section: Section.what_we_do
-							},
-							{
-								label: 'Clients',
-								section: Section.clients
-							}
-						].map((data, idx) => {
-							let classes = ['menu-item'];
-
-							if (data.section === nav.section) {
-								classes.push('active');
-							}
-							return (
-								<li className={classes.join(' ')} key={idx}>
-									{Header.createDeepLink(
-										router.encodeAsHref({
-											nav: { section: data.section }
-										}),
-										data.label
-									)}
-								</li>
-							);
-						})}
-					</ul>
 				</div>
+
+				{(() => {
+					let classes = ['menu'];
+					if (this.state.menuExpanded) {
+						classes.push('expanded');
+					}
+					return (
+						<div className={classes.join(' ')}>
+							<div
+								className="menu-icon"
+								onClick={this.onClickMenu}
+							>
+								<Icon sprite={require('../../icon/menu.svg')} />
+							</div>
+							<ul className="menu-body">
+								{[
+									{
+										label: 'Our Company',
+										section: Section.our_company
+									},
+									{
+										label: 'What We Do',
+										section: Section.what_we_do
+									},
+									{
+										label: 'Clients',
+										section: Section.clients
+									}
+								].map((data, idx) => {
+									let classes = ['menu-item'];
+
+									if (data.section === nav.section) {
+										classes.push('active');
+									}
+									return (
+										<li
+											className={classes.join(' ')}
+											key={idx}
+										>
+											{Header.createDeepLink(
+												router.encodeAsHref({
+													nav: {
+														section: data.section
+													}
+												}),
+												data.label
+											)}
+										</li>
+									);
+								})}
+							</ul>
+						</div>
+					);
+				})()}
 			</header>
 		);
 	}
