@@ -29,23 +29,25 @@ header {
 		li {
 			@extend %headerText;
 
-			position: relative;
+			a {
+				position: relative;
 
-			&:after {
-				content: '';
-				display: block;
-				position: absolute;
-				left: 20%;
-				right: 20%;
-				bottom: -2px;
-				height: 1px;
-				background: $TEXT_GRAY;
-				opacity: 0;
-				@include transition(all 0.25s ease-in-out);
+				&:after {
+					content: '';
+					display: block;
+					position: absolute;
+					left: 20%;
+					right: 20%;
+					bottom: -2px;
+					height: 1px;
+					background: $TEXT_GRAY;
+					opacity: 0;
+					@include transition(all 0.25s ease-in-out);
+				}
 			}
 
 			&.active {
-				&:after {
+				a:after {
 					right: 0%;
 					left: 0%;
 					opacity: 1;
@@ -94,7 +96,7 @@ header {
 			&.expanded {
 				ul {
 					position: absolute;
-					top: 50px;
+					top: 47px;
 					padding: 5px 10px 10px;
 					right: 14px;
 					display: block;
@@ -105,7 +107,7 @@ header {
 
 					li {
 						white-space: nowrap;
-						margin-top: 7px;
+						margin-top: 10px;
 					}
 				}
 			}
