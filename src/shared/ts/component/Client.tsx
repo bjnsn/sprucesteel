@@ -12,28 +12,30 @@ export default class Client extends React.PureComponent<IProps> {
 
 	render() {
 		const { client } = this.props;
-		const {quote} = client;
+		const { quote } = client;
 		return (
 			<div className="client">
 				<div className="main-col">
 					<div className="col-shell">
-						<h3>{client.name}</h3>
+						<h3>
+							{client.name}
+						</h3>
 
-						{(()=>{
-						   if (quote) {
-						    	return <div className="quote">
-						    	{
-						    		quote.text
-						    	}
-						    	<div className="attribution">
-						    	{quote.attribution}
-						    	</div>
-						    	</div>;
-						    }
+						{(() => {
+							if (quote) {
+								return (
+									<div className="quote">
+										{quote.text}
+										<div className="attribution">
+											{quote.attribution}
+										</div>
+									</div>
+								);
+							}
 						})()}
 						{client.projects.map((project, idx) => {
 							return (
-								<Project {...{ project }} key={idx} />
+								<Project {...{ project, client }} key={idx} />
 							);
 						})}
 					</div>

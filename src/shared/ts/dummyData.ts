@@ -7,8 +7,9 @@ export = {
 			id: 'bernard',
 			shortName: 'Chocolates by Bernard',
 			name: 'Chocolates by Bernard',
+			directory: '/public/slides/bernard/',
 
-			highlight: '/public/slides/bernards-home-chocolate-lives.jpg',
+			highlight: 'bernards-home-chocolate-lives.jpg',
 
 			quote: {
 				text:
@@ -18,13 +19,11 @@ export = {
 			projects: [
 				{
 					name: 'Christmas 2016',
-					gallery: [
-						'/public/slides/bernards-home-chocolate-lives.jpg'
-					]
+					gallery: ['bernards-home-chocolate-lives.jpg']
 				},
 				{
 					name: 'Fall 2016',
-					gallery: ['/public/slides/bernards-wine-jealous.jpg']
+					gallery: ['bernards-wine-jealous.jpg']
 				}
 			]
 		},
@@ -32,8 +31,9 @@ export = {
 			id: 'lady-di',
 			shortName: 'Lady Di’s',
 			name: 'Lady Di’s British Shop & Tearoom',
+			directory: '/public/slides/lady-di/',
 
-			highlight: '/public/slides/lady-di-tea-two.jpg',
+			highlight: 'lady-di-tea-two.jpg',
 			quote: {
 				text:
 					'Such creative and beautiful ideas. Our customer’s have really enjoyed Spruce & Steel’s work.',
@@ -42,11 +42,11 @@ export = {
 			projects: [
 				{
 					name: 'Christmas 2016',
-					gallery: ['/public/slides/lady-di-wreath.jpg']
+					gallery: ['lady-di-wreath.jpg']
 				},
 				{
 					name: 'Fall 2016',
-					gallery: ['/public/slides/lady-di-tea-two.jpg']
+					gallery: ['lady-di-tea-two.jpg']
 				}
 			]
 		},
@@ -54,8 +54,9 @@ export = {
 			id: 'tanya-rochat',
 			shortName: 'Tanya Rochat | Portrait',
 			name: 'Tanya Rochat | Portrait',
+			directory: '/public/slides/rochat/',
 
-			highlight: '/public/slides/TanyaRochat_BTSBonnie053.jpg',
+			highlight: 'TanyaRochat_BTSBonnie053.jpg',
 
 			/*quote: {
 				text:
@@ -65,7 +66,15 @@ export = {
 			projects: [
 				{
 					name: 'Summer 2017',
-					gallery: ['/public/slides/TanyaRochat_BTSBonnie053.jpg']
+					gallery: [
+						'RosesFrameGoldLetters.jpg',
+						'TR_Exterior.jpg',
+						'TR_InstallationFlowerCreation.jpg',
+						'TR_InstallingCollageRosesOption3.jpg',
+						'TR_InstallingGoldLetters&Ladders.jpg',
+						'TR_InteriorShot.jpg',
+						'TanyaRochat_BTSBonnie053.jpg'
+					]
 				}
 			]
 		},
@@ -73,8 +82,9 @@ export = {
 			id: 'birdsong',
 			shortName: 'Birdsong Dental',
 			name: 'Birdsong Dental',
+			directory: '/public/slides/birdsong/',
 
-			highlight: '/public/slides/birdsong2.jpg',
+			highlight: 'birdsong2.jpg',
 
 			/*quote: {
 				text:
@@ -83,8 +93,8 @@ export = {
 			},*/
 			projects: [
 				{
-					name: 'Summer 2017',
-					gallery: ['/public/slides/birdsong2.jpg']
+					name: 'Songbirds Scuplture',
+					gallery: ['birdsong2.jpg']
 				}
 			]
 		}

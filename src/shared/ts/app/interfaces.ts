@@ -16,6 +16,7 @@ export interface IClient {
 	id: string;
 	shortName: string;
 	name: string;
+	directory: string;
 	highlight: string;
 	projects: IProject[];
 	quote?: IQuote;

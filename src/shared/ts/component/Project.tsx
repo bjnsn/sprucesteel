@@ -45,6 +45,7 @@ class ProjectNav extends React.PureComponent<INavProps> {
 
 interface IProps {
 	project: IProject;
+	client: IClient;
 }
 
 interface IState {
@@ -78,7 +79,7 @@ export default class Project extends React.PureComponent<IProps, IState> {
 	};
 
 	render() {
-		const { project } = this.props;
+		const { project, client } = this.props;
 		const { slideIndex } = this.state;
 		const { name, gallery } = project;
 		return (
@@ -96,7 +97,7 @@ export default class Project extends React.PureComponent<IProps, IState> {
 					/>
 				</div>
 				{(() => {
-					let image = gallery[slideIndex];
+					let image = client.directory + gallery[slideIndex];
 					return (
 						<CSSTransitionGroup
 							className="gallery"
