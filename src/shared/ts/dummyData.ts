@@ -1,6 +1,6 @@
 export = {
 	landing: {
-		leadImage: '/public/slides/bernard-sunflower-candid-4.jpg'
+		leadImage: '/public/slides/landing/bernard-sunflower-candid-4.jpg'
 	},
 	clients: [
 		{

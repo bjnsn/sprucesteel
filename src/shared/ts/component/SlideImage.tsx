@@ -9,13 +9,13 @@ export default class SlideImage extends React.PureComponent<IProps> {
 
 	render() {
 		const { path } = this.props;
-		const { base, extension } = SlideImage.getPathParts(path);
+		const { base, fileName } = SlideImage.getPathParts(path);
 
 		const opts = {
-			srcSet: `${base}-320w.${extension} 320w,
-								${base}-480w.${extension} 480w,
-								${base}-800w.${extension} 800w,
-								${base}.${extension} 1360w`,
+			srcSet: `${base}320/${fileName} 320w,
+								${base}480/${fileName} 480w,
+								${base}800/${fileName} 800w,
+								${base}1360/${fileName} 1360w`,
 
 			sizes: `(max-width: 320px) 320px,
 					            (max-width: 480px) 480px,
@@ -27,10 +27,21 @@ export default class SlideImage extends React.PureComponent<IProps> {
 	}
 
 	private static getPathParts(path) {
-		let idx = path.lastIndexOf('.');
+		let idx = path.lastIndexOf('/');
+		let base: string;
+		let fileName: string;
+
+		if (idx >= 0) {
+			base = path.substring(0, idx + 1);
+			fileName = path.substring(idx + 1);
+		} else {
+			fileName = path;
+			base = '';
+		}
+
 		return {
-			base: path.substring(0, idx),
-			extension: path.substring(idx + 1)
+			base,
+			fileName
 		};
 	}
 }
