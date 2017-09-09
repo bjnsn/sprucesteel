@@ -41,6 +41,20 @@ export = {
 			},
 			projects: [
 				{
+					name: 'Spring 2017',
+					gallery: [
+						'LadyDi_WindowTea.jpg',
+						'LadyDi_PinkRoseSpd_CL.jpg',
+						'LadyDi_PoppySpd.jpg',
+						'LadyDi_SweetPeaSpread.jpg',
+						'LadyDi_TableBlue.jpg',
+						'LadyDi_TableBluePink.jpg',
+						'LadyDi_TablePink.jpg',
+						'LadyDi_White&BlueFlower.jpg',
+						'LadyDi_LadderTEASpd.jpg'
+					]
+				},
+				{
 					name: 'Christmas 2016',
 					gallery: ['lady-di-wreath.jpg']
 				},
