@@ -9,7 +9,7 @@ export = {
 			name: 'Chocolates by Bernard',
 			directory: '/public/slides/bernard/',
 
-			highlight: 'bernards-home-chocolate-lives.jpg',
+			highlight: 'BC_Window.jpg',
 
 			quote: {
 				text:
@@ -17,6 +17,15 @@ export = {
 				attribution: 'Chocolates by Bernard, Lake Oswego'
 			},
 			projects: [
+				{
+					name: 'Summer 2017',
+					gallery: [
+						'BC_Window.jpg',
+						'BC_Materials&Sketch.jpg',
+						'BC_PetalMaking.jpg',
+						'BC_GiantSunflower.jpg'
+					]
+				},
 				{
 					name: 'Christmas 2016',
 					gallery: ['bernards-home-chocolate-lives.jpg']
@@ -33,7 +42,7 @@ export = {
 			name: 'Lady Di’s British Shop & Tearoom',
 			directory: '/public/slides/lady-di/',
 
-			highlight: 'lady-di-tea-two.jpg',
+			highlight: 'LadyDi_WindowTea.jpg',
 			quote: {
 				text:
 					'Such creative and beautiful ideas. Our customer’s have really enjoyed Spruce & Steel’s work.',
@@ -55,8 +64,25 @@ export = {
 					]
 				},
 				{
+					name: 'Winter 2017',
+					gallery: [
+						"LadyDi's_Mantle.jpg",
+						"LadyDi's_CabinetCutTipAlliums.jpg",
+						"LadyDi's_FrontDoorWreath.jpg",
+						"LadyDi's_MandelCutTipAlliums.jpg",
+						"LadyDi's_ShopWindow.jpg",
+						"LadyDi's_SnowFlakes.jpg"
+					]
+				},
+				{
 					name: 'Christmas 2016',
-					gallery: ['lady-di-wreath.jpg']
+					gallery: [
+						"LadyDi's_DoorWreath.jpg",
+						"LadyDi's_Mantel.jpg",
+						"LadyDi's_ShopWindowGifts.jpg",
+						"LadyDi's_TeaWindow.jpg",
+						"LadyDi's_TreeOrnament2.jpg"
+					]
 				},
 				{
 					name: 'Fall 2016',
