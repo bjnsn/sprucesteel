@@ -1,6 +1,6 @@
 require('../shared/sass/style.scss');
 
-import startup = require('./startup');
+import startup, { prefetchData } from './startup';
 
 // Router deps
 import RouterSetup from '../shared/ts/router/redux/RouterSetup';
@@ -16,17 +16,20 @@ const initialState = router.decodeHrefToState({}, urlLocation as any);
 
 // Create Redux store with initial state and router
 import { StoreVault } from '../shared/ts/app/state';
-StoreVault.initStore(router, initialState);
-const store = StoreVault.getStore();
 
-/*
-const unsubscribe = store.subscribe(() => {
-	console.log('subscription to store: ', store.getState());
+prefetchData(initialState, transformedState => {
+	StoreVault.initStore(router, transformedState);
+	const store = StoreVault.getStore();
+
+	/*
+	const unsubscribe = store.subscribe(() => {
+		console.log('subscription to store: ', store.getState());
+	});
+	*/
+
+	// Initialize the router
+	router.setStore(store).init();
+
+	// Get the party started
+	startup(store);
 });
-*/
-
-// Initialize the router
-router.setStore(store).init();
-
-// Get the party started
-startup(store);

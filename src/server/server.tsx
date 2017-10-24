@@ -15,7 +15,7 @@ const path = require('path');
 const compression = require('compression');
 
 // DOM deps
-import renderHTML from './html';
+import renderHTML, { prefetchData } from './html';
 
 // Store and Router deps
 import RouterSetup from '../shared/ts/router/redux/RouterSetup';
@@ -36,8 +36,10 @@ app.get('*', (req, res) => {
 	// Use the url to initialize a redux store
 	const stateFromUrl = router.decodeHrefToState({}, req.originalUrl.slice(1));
 
-	// Render the HTML template, passing in the store for the DOM tree
-	res.status(200).send(renderHTML('', router, stateFromUrl));
+	prefetchData(stateFromUrl, (initialState: any) => {
+		// Render the HTML template, passing in the store for the DOM tree
+		res.status(200).send(renderHTML('', router, initialState));
+	});
 });
 
 // Listen

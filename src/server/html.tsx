@@ -22,16 +22,29 @@ class Html extends React.Component<IHtmlProps, {}> {
 	}
 }
 
+export function prefetchData(
+	initialState: any,
+	callback: { (data: any): void }
+) {
+	let LCA: any = LowestCommonAncestor;
+
+	if (LCA.prefetchData) {
+		LCA.prefetchData(initialState, callback);
+	} else {
+		callback(initialState);
+	}
+}
+
 export default function renderHTML(
 	markup: string,
 	router: any,
-	stateFromUrl: any
+	initialState: any
 ) {
-	StoreVault.initStore(router, stateFromUrl, true);
+	StoreVault.initStore(router, initialState, true);
 	const store = StoreVault.getStore();
 
 	// Save off the current store state for handoff to client
-	const initialState = store.getState();
+	initialState = store.getState();
 
 	// Render the DOM tree, passing in the store
 	const html = ReactDOMServer.renderToString(<Html store={store} />);

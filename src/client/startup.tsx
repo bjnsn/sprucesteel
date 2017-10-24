@@ -24,9 +24,22 @@ function hasSupport() {
 	return true;
 }
 
-function startup(store) {
+export function prefetchData(
+	initialState: any,
+	callback: { (data: any): void }
+) {
+	let LCA: any = LowestCommonAncestor;
+
+	if (LCA.prefetchData) {
+		LCA.prefetchData(initialState, callback);
+	} else {
+		callback(initialState);
+	}
+}
+
+export default function startup(store) {
 	// Fire callback when document is ready
-	domready(function () {
+	domready(function() {
 		if (hasSupport()) {
 			success(store);
 		} else {
@@ -34,5 +47,3 @@ function startup(store) {
 		}
 	});
 }
-
-export = startup;

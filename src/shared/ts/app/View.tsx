@@ -8,9 +8,11 @@ import Client from '../component/Client';
 import Us from '../component/Us';
 import Footer from '../component/Footer';
 import { Section } from '../nav/state';
-import dummyData = require('../dummyData');
+import { ISiteData } from '../interfaces';
+import loadRootRelative from '../utils/loadRootRelative';
 
 interface IMainProps {
+	data?: ISiteData;
 	nav?: any;
 	filters?: any;
 	btn?: any;
@@ -19,7 +21,7 @@ interface IMainProps {
 
 class LowestCommonAncestor extends React.Component<IMainProps, any> {
 	render() {
-		const { nav, store } = this.props;
+		const { nav, data } = this.props;
 		return (
 			<div>
 				<Header nav={nav} />
@@ -30,29 +32,42 @@ class LowestCommonAncestor extends React.Component<IMainProps, any> {
 						case Section.what_we_do:
 							return <Services />;
 						case Section.clients:
-							let client = dummyData.clients.filter(c => c.id === nav.clientId)[0];
+							let client = data.clients.filter(
+								c => c.id === nav.clientId
+							)[0];
 
 							if (client) {
-								return <Client {...{client}} />;
+								return <Client {...{ client }} />;
 							}
 
-							return <Clients clients={dummyData.clients} />;
+							return <Clients clients={data.clients} />;
 						default:
-							return <Landing {...dummyData.landing}/>;
+							return <Landing {...data.landing} />;
 					}
 				})()}
-				{/*<Landing />*/}
-				{/*<Services />
-				<Us />*/}
 				<Footer />
 			</div>
 		);
+	}
+
+	static prefetchData(
+		initialState: any,
+		callback: { (transformedState: any): void }
+	) {
+		loadRootRelative('/public/siteData.json').then((text: string) => {
+			let data = JSON.parse(text);
+			callback({
+				...initialState,
+				data
+			});
+		});
 	}
 }
 
 function mapStateToProps(state, ownProps) {
 	return {
 		nav: state.nav,
+		data: state.data,
 		store: ownProps.store
 	};
 }
