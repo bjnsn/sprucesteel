@@ -81,13 +81,24 @@ export default class Project extends React.PureComponent<IProps, IState> {
 	render() {
 		const { project, client } = this.props;
 		const { slideIndex } = this.state;
-		const { name, gallery } = project;
+		const { name, gallery, caption } = project;
 		return (
 			<div className="project">
 				<div className="project-head">
-					<h4>
-						{name}
-					</h4>
+					<div className="project-title-bar">
+						<h4>
+							{name}
+						</h4>
+						{(() => {
+							if (caption) {
+								return (
+									<em className="caption">
+										{caption}
+									</em>
+								);
+							}
+						})()}
+					</div>
 					<ProjectNav
 						{...{
 							project,

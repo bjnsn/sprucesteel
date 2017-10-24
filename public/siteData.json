@@ -15,6 +15,14 @@
 			},
 			"projects": [
 				{
+					"name": "Fall 2017",
+					"caption": "for wine walk",
+					"gallery": [
+						"BC_MainWin-SideMiddle.jpg",
+						"BC_CaramSauce-Szd.jpg"
+					]
+				},
+				{
 					"name": "Summer 2017",
 					"gallery": [
 						"BC_Window.jpg",
@@ -24,12 +32,37 @@
 					]
 				},
 				{
+					"name": "Valentines to Easter 2017",
+					"caption": "progressive window display",
+					"gallery": [
+						"BC_Valentines-MainWindowSlide.jpg",
+						"BC_SpringBirdWreathSpread.jpg",
+						"BC_SpringVineLeavesLadder.jpg",
+						"BC_Main3PanelWindowEasterWebSize.jpg",
+						"BC_EasterTulipsCallaliliesWebSize.jpg"
+					]
+				},
+				{
 					"name": "Christmas 2016",
-					"gallery": ["bernards-home-chocolate-lives.jpg"]
+					"gallery": [
+						"bernards-home-chocolate-lives.jpg",
+						"BC_GingerbreadFrameCanvas.jpg",
+						"BC_WindowBoxRibbonGreensBoxes.jpg"
+					]
 				},
 				{
 					"name": "Fall 2016",
+					"caption": "for wine walk",
 					"gallery": ["bernards-wine-jealous.jpg"]
+				},
+				{
+					"name": "Summer 2016",
+					"gallery": [
+						"BC_SummerMainWindow.jpg",
+						"BC_Panels.jpg",
+						"BC_Balloon-Process.jpg",
+						"BC_MainCenterPanel.jpg"
+					]
 				}
 			]
 		},
@@ -110,7 +143,15 @@
 			"directory": "/public/slides/birdsong/",
 			"highlight": "birdsong2.jpg",
 			"projects": [
-				{ "name": "Songbirds Scuplture", "gallery": ["birdsong2.jpg"] }
+				{
+					"name": "Songbirds Scuplture",
+					"gallery": [
+						"birdsong2.jpg",
+						"V_RdYellowBirdsSpread.jpg",
+						"V_AloneBirdSpread.jpg",
+						"V_S&SBirdsRibbonSpread.jpg"
+					]
+				}
 			]
 		}
 	]

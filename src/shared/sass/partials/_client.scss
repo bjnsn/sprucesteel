@@ -50,14 +50,23 @@
 		.project-head {
 			margin: 60px 0 0 0;
 
-			h4 {
-				@include sans(10, 20);
-				@extend %caps;
-				font-weight: bold;
-				color: #000;
-				margin: 0 0 8px 15px;
+			.project-title-bar {
 				float: left;
 				max-width: 50%;
+
+				h4 {
+					@include sans(10, 20);
+					@extend %caps;
+					font-weight: bold;
+					color: #000;
+					margin: 0 0 8px 15px;
+					display: inline-block;
+				}
+
+				em {
+					@include serif(8, 20);
+					margin-left: 8px;
+				}
 			}
 
 			.project-nav {

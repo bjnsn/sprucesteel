@@ -9,6 +9,7 @@ export interface IQuote {
 
 export interface IProject {
 	name: string;
+	caption?: string;
 	gallery: string[];
 }
 
