@@ -9,9 +9,14 @@ export default class SlideImage extends React.PureComponent<IProps> {
 
 	render() {
 		const { path } = this.props;
+		const opts = SlideImage.getImageOpts(path) as any;
+		return <img {...opts} />;
+	}
+
+	static getImageOpts(path: string) {
 		const { base, fileName } = SlideImage.getPathParts(path);
 
-		const opts = {
+		return {
 			srcSet: `${base}320/${fileName} 320w,
 								${base}480/${fileName} 480w,
 								${base}800/${fileName} 800w,
@@ -21,9 +26,7 @@ export default class SlideImage extends React.PureComponent<IProps> {
 					            (max-width: 480px) 480px,
 					            (max-width: 800px) 800px,
 					            1360px`
-		} as any;
-
-		return <img {...opts} />;
+		};
 	}
 
 	private static getPathParts(path) {

@@ -72,6 +72,7 @@ export default class Project extends React.PureComponent<IProps, IState> {
 
 		let idx = (slideIndex + amt + gallery.length) % gallery.length;
 		this.setSlideIndex(idx);
+		this.preloadNextImage();
 	};
 
 	setSlideIndex = (slideIndex: number) => {
@@ -130,4 +131,26 @@ export default class Project extends React.PureComponent<IProps, IState> {
 			</div>
 		);
 	}
+
+	componentDidMount() {
+		this.preloadNextImage();
+	}
+
+	private preloadNextImage() {
+		// make sure current images get loaded (or at least well underway)
+		setTimeout(this._preloadNextImage, 250);
+	}
+
+	private _preloadNextImage = () => {
+		const { project, client } = this.props;
+		const { gallery } = project;
+		const { slideIndex } = this.state;
+		let nextIndex = (slideIndex + 1 + gallery.length) % gallery.length;
+
+		let imagePath = client.directory + gallery[nextIndex];
+		let opts = SlideImage.getImageOpts(imagePath);
+		let img = new Image();
+		img.sizes = opts.sizes;
+		img.srcset = opts.srcSet;
+	};
 }
