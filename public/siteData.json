@@ -8,12 +8,30 @@
 			"shortName": "Chocolates by Bernard",
 			"name": "Chocolates by Bernard",
 			"directory": "/public/slides/bernard/",
-			"highlight": "BC_Window.jpg",
+			"highlight": "B_Valentine's_FrontWindow&Side.jpg",
 			"quote": {
 				"text": "The best decision I made year one was working with Spruce & Steel.",
 				"attribution": "Chocolates by Bernard, Lake Oswego"
 			},
 			"projects": [
+				{
+					"name": "Valentine’s 2018",
+					"gallery": [
+						"B_Valentine's_FrontWindow&Side.jpg",
+						"B_Valentine's_Heart.jpg",
+						"B_Valentine's_HeartMaking.jpg",
+						"B_Valentine's_LetterInstallation.jpg",
+						"B_Valentine's_StackOfHearts.jpg"
+					]
+				},
+				{
+					"name": "Winter 2017",
+					"gallery": [
+						"B_Winter2017_FrontWindow&Side.jpg",
+						"B_Winter2017_Assembling.jpg",
+						"B_Winter2017_FrontWindow.jpg"
+					]
+				},
 				{
 					"name": "Fall 2017",
 					"caption": "for wine walk",
@@ -32,7 +50,7 @@
 					]
 				},
 				{
-					"name": "Valentines to Easter 2017",
+					"name": "Valentine’s to Easter 2017",
 					"caption": "progressive window display",
 					"gallery": [
 						"BC_Valentines-MainWindowSlide.jpg",
@@ -150,6 +168,23 @@
 						"V_RdYellowBirdsSpread.jpg",
 						"V_AloneBirdSpread.jpg",
 						"V_S&SBirdsRibbonSpread.jpg"
+					]
+				}
+			]
+		},
+		{
+			"id": "blossom",
+			"shortName": "Blossom Salon",
+			"name": "Blossom Salon",
+			"directory": "/public/slides/blossom/",
+			"highlight": "Blossom_YardMirrorWall3.jpg",
+			"projects": [
+				{
+					"name": "Conversations",
+					"gallery": [
+						"Blossom_YardMirrorWall3.jpg",
+						"Blossom_YardMirrorWall4.jpg",
+						"Blossom_YardMirrorWall2.jpg"
 					]
 				}
 			]
