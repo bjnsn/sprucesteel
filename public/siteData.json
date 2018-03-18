@@ -8,12 +8,21 @@
 			"shortName": "Chocolates by Bernard",
 			"name": "Chocolates by Bernard",
 			"directory": "/public/slides/bernard/",
-			"highlight": "B_Valentine's_FrontWindow&Side.jpg",
+			"highlight": "B_Spring2018_card_crop.jpg",
 			"quote": {
 				"text": "The best decision I made year one was working with Spruce & Steel.",
 				"attribution": "Chocolates by Bernard, Lake Oswego"
 			},
 			"projects": [
+				{
+					"name": "Spring 2018",
+					"gallery": [
+						"B_Spring2018_card_crop.jpg",
+						"B_Spring2018_2555.jpg",
+						"B_Spring2018_2524.jpg",
+						"B_Spring2018_2564.jpg"
+					]
+				},
 				{
 					"name": "Valentine’s 2018",
 					"gallery": [
