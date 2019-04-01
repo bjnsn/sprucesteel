@@ -27,7 +27,7 @@ export type SetAction = {
 // union of applicable action types
 export type NavStateAction = OtherAction | SetAction;
 
-export const DEFAULTS = { section: Section.home };
+export const DEFAULTS = { section: Section.home, clientId: null };
 
 /** Redux Reducer that updates state based on action. NOTE: this must be a PURE function with no mutations to state.**/
 export const nav = (
