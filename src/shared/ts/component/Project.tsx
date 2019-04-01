@@ -4,6 +4,8 @@ import SlideImage from './SlideImage';
 import { Section } from '../nav/state';
 import Icon from './Icon';
 import CSSTransitionGroup = require('react-addons-css-transition-group');
+import PDOM = require('prismic-dom');
+
 
 interface INavProps {
 	slideIndex: number;
@@ -88,13 +90,13 @@ export default class Project extends React.PureComponent<IProps, IState> {
 				<div className="project-head">
 					<div className="project-title-bar">
 						<h4>
-							{name}
+							{PDOM.RichText.asText(name)}
 						</h4>
 						{(() => {
-							if (caption) {
+							if (caption && caption.length) {
 								return (
 									<em className="caption">
-										{caption}
+										{PDOM.RichText.asText(caption)}
 									</em>
 								);
 							}
@@ -109,7 +111,6 @@ export default class Project extends React.PureComponent<IProps, IState> {
 					/>
 				</div>
 				{(() => {
-					let image = client.directory + gallery[slideIndex];
 					return (
 						<CSSTransitionGroup
 							className="gallery"
@@ -120,7 +121,7 @@ export default class Project extends React.PureComponent<IProps, IState> {
 							onClick={this.increment}
 						>
 							<div className="slide" key={slideIndex}>
-								<SlideImage path={image} />
+								<SlideImage slide={project.gallery[slideIndex]} />
 							</div>
 						</CSSTransitionGroup>
 					);
@@ -147,8 +148,7 @@ export default class Project extends React.PureComponent<IProps, IState> {
 		const { slideIndex } = this.state;
 		let nextIndex = (slideIndex + 1 + gallery.length) % gallery.length;
 
-		let imagePath = client.directory + gallery[nextIndex];
-		let opts = SlideImage.getImageOpts(imagePath);
+		let opts = SlideImage.getImageOpts(gallery[nextIndex]);
 		let img = new Image();
 		img.sizes = opts.sizes;
 		img.srcset = opts.srcSet;

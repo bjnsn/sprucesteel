@@ -38,6 +38,7 @@
     "lint-staged": "^4.0.1",
     "lodash": "^4.13.1",
     "prettier": "^1.5.2",
+    "prismic-dom": "^2.1.0",
     "react": "^15.1.0",
     "react-autosuggest": "^3.7.4",
     "react-click-outside": "^2.1.0",
@@ -53,7 +54,7 @@
     "sass-resources-loader": "^1.2.0-beta.2",
     "style-loader": "^0.13.1",
     "svg-sprite-loader": "^3.1.7",
-    "typescript": "2.3.0",
+    "typescript": "^3.3.1",
     "webpack": "^2.2.1",
     "webpack-bundle-size-analyzer": "^2.0.2",
     "webpack-dev-server": "^1.14.1",
@@ -91,6 +92,7 @@
     "dotenv": "^4.0.0",
     "isomorphic-fetch": "https://registry.npmjs.org/isomorphic-fetch/-/isomorphic-fetch-2.2.1.tgz",
     "node-sass": "^4.7.2",
+    "prismic-javascript": "^2.0.3",
     "react-picture": "0.0.4"
   }
 }

@@ -10,6 +10,9 @@ import Footer from '../component/Footer';
 import { Section } from '../nav/state';
 import { ISiteData } from '../interfaces';
 import loadRootRelative from '../utils/loadRootRelative';
+import Prismic = require('prismic-javascript');
+import PrismicConfig from './prismicConfig';
+
 
 interface IMainProps {
 	data?: ISiteData;
@@ -22,6 +25,7 @@ interface IMainProps {
 class LowestCommonAncestor extends React.Component<IMainProps, any> {
 	render() {
 		const { nav, data } = this.props;
+
 		return (
 			<div>
 				<Header nav={nav} />
@@ -42,25 +46,12 @@ class LowestCommonAncestor extends React.Component<IMainProps, any> {
 
 							return <Clients clients={data.clients} />;
 						default:
-							return <Landing {...data.landing} />;
+							return <Landing {...data.homepage} />;
 					}
 				})()}
 				<Footer />
 			</div>
 		);
-	}
-
-	static prefetchData(
-		initialState: any,
-		callback: { (transformedState: any): void }
-	) {
-		loadRootRelative('/public/siteData.json').then((text: string) => {
-			let data = JSON.parse(text);
-			callback({
-				...initialState,
-				data
-			});
-		});
 	}
 }
 

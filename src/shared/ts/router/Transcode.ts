@@ -1,12 +1,12 @@
 export default class Transcode {
-/**
+	/**
 	 * An encoder that converts a boolean value to a string.
 	 *
 	 * @param  {boolean} val
 	 * @param  {Object} state Context
 	 * @return {string}
 	 */
-	static encodeBoolean(val: boolean/*, state?: any*/) {
+	static encodeBoolean(val: boolean /*, state?: any*/) {
 		return val ? '1' : '0';
 	}
 
@@ -17,11 +17,11 @@ export default class Transcode {
 	 * @param  {Object} state Context
 	 * @return {boolean}
 	 */
-	static decodeBoolean(val: string/*, state?: any*/) {
+	static decodeBoolean(val: string /*, state?: any*/) {
 		return val === '1';
 	}
 
-	static decodeInt(val: string/*, state?: any*/): number {
+	static decodeInt(val: string /*, state?: any*/): number {
 		let num = parseInt(val, 10);
 
 		if (!isNaN(num)) {
@@ -32,7 +32,7 @@ export default class Transcode {
 		return undefined;
 	}
 
-	static encodeInt(val: number/*, state?: any*/): string {
+	static encodeInt(val: number /*, state?: any*/): string {
 		if (val === undefined || val === null) {
 			return '';
 		}
@@ -53,16 +53,16 @@ export default class Transcode {
 	// TODO: figure out type constraints for enums
 	// see: https://github.com/Microsoft/TypeScript/issues/2491
 	static createEnumStringEncoder<ENM>(anEnum: any) {
-		return function(val: any/*, state?: any*/): string {
+		return function(val: any /*, state?: any*/): string {
 			return anEnum[val] || '';
 		};
 	}
 
 	static createEnumStringDecoder<ENM>(anEnum: any) {
-		return function(val: string/*, state?: any*/): ENM {
+		return function(val: string /*, state?: any*/): ENM {
 			let num = anEnum[val];
 			if (!isNaN(num) && anEnum[num] !== undefined) {
-				return num as any as ENM;
+				return (num as any) as ENM;
 			}
 
 			// default
@@ -71,20 +71,20 @@ export default class Transcode {
 	}
 
 	static createEnumIntEncoder<ENM>(anEnum: any) {
-		return function(val: ENM/*, state?: any*/): string {
+		return function(val: ENM /*, state?: any*/): string {
 			if (val === undefined || val === null) {
 				return '';
 			}
-			return (val as any as number).toString();
+			return ((val as any) as number).toString();
 		};
 	}
 
 	static createEnumIntDecoder<ENM>(anEnum: any) {
-		return function(val: string/*, state?: any*/): ENM {
-			let num = Transcode.decodeInt(val/*, state*/);
+		return function(val: string /*, state?: any*/): ENM {
+			let num = Transcode.decodeInt(val /*, state*/);
 
 			if (anEnum[num] !== undefined) {
-				return num as any as ENM;
+				return (num as any) as ENM;
 			}
 
 			// default

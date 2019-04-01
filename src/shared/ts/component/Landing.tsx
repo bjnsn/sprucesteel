@@ -2,9 +2,11 @@ import React = require('react');
 import SlideImage from './SlideImage';
 import RouterSetup from '../router/redux/RouterSetup';
 import { Section } from '../nav/state';
+import {IHomePageData} from '../app/interfaces';
 
-interface IProps {
-	leadImage: string;
+
+interface IProps extends IHomePageData{
+	
 }
 
 export default class SlidesWrap extends React.PureComponent<IProps> {
@@ -16,10 +18,8 @@ export default class SlidesWrap extends React.PureComponent<IProps> {
 	}
 
 	render() {
-		const {leadImage} = this.props;
+		const {leadimage} = this.props;
 		let router = RouterSetup.instance;
-
-
 
 		return (
 			<div className="slidesWrap">
@@ -29,7 +29,7 @@ export default class SlidesWrap extends React.PureComponent<IProps> {
 							{
 								nav: { section: Section.clients }
 							},
-							<SlideImage path={leadImage} />
+							<SlideImage slide={leadimage} />
 						)
 						}
 					</li>

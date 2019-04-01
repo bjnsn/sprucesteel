@@ -3,6 +3,7 @@ import { IClient } from '../app/interfaces';
 import SlideImage from './SlideImage';
 import RouterSetup from '../router/redux/RouterSetup';
 import { Section } from '../nav/state';
+import PDOM = require('prismic-dom');
 
 interface IProps {
 	client: IClient;
@@ -17,10 +18,9 @@ export default class ClientStub extends React.PureComponent<IProps> {
 		const href = router.encodeAsHref({
 			nav: { section: Section.clients, clientId: client.id }
 		});
-		const image = client.directory + client.highlight;
 		return (
 			<div className="client-stub">
-				<SlideImage path={image} />
+				<SlideImage slide={client.highlight} />
 				<a
 					className="overlay"
 					onClick={router.onClickPartial(href)}
@@ -28,7 +28,7 @@ export default class ClientStub extends React.PureComponent<IProps> {
 				>
 					<span className="position">
 						<h3>
-							{client.shortName}
+							{PDOM.RichText.asText(client.shortName)}
 						</h3>
 					</span>
 				</a>

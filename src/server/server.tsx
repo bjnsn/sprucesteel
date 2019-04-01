@@ -1,6 +1,3 @@
-// environment variables
-require('dotenv').config();
-
 // currently unused
 // import AppConfig from '../AppConfig';
 
@@ -15,14 +12,15 @@ const path = require('path');
 const compression = require('compression');
 
 // DOM deps
-import renderHTML, { prefetchData } from './html';
+import renderHTML from './html';
 
 // Store and Router deps
-import RouterSetup from '../shared/ts/router/redux/RouterSetup';
+import StatelessRouterSetup from '../shared/ts/router/redux/StatelessRouterSetup';
 import registerRoutes from '../shared/ts/router/routes';
+import { prefetchData } from '../shared/ts/app/state';
 
 // Create router and register routes
-const router = RouterSetup.createInstance('memory');
+const router = new StatelessRouterSetup();
 registerRoutes(router);
 
 // Create Express server and pile on the middleware
@@ -33,12 +31,16 @@ app.use('/public', express.static(path.join(__dirname, 'public')));
 
 // Catch everything else now
 app.get('*', (req, res) => {
-	// Use the url to initialize a redux store
-	const stateFromUrl = router.decodeHrefToState({}, req.originalUrl.slice(1));
-
-	prefetchData(stateFromUrl, (initialState: any) => {
-		// Render the HTML template, passing in the store for the DOM tree
-		res.status(200).send(renderHTML('', router, initialState));
+	// Load the base level of data
+	prefetchData().then(initialState => {
+		// load additional data based on route
+		router
+			.loadAndDecodeHrefToState(initialState, req.originalUrl.slice(1))
+			.then(initialState => {
+				// Render the HTML template, passing in the store for the DOM tree
+				let html = renderHTML('', router, initialState);
+				res.status(200).send(html);
+			});
 	});
 });
 
@@ -48,8 +50,8 @@ app.listen(process.env.PORT || 8080, process.env.HOST || 'localhost', err => {
 		console.error(err);
 	} else {
 		console.info(
-			`SERVER :: Listening at http://${process.env.PORT || 8080}:${process
-				.env.HOST || 'localhost'}`
+			`SERVER :: Listening at http://${process.env.HOST ||
+				'localhost'}:${process.env.PORT || 8080}`
 		);
 	}
 });

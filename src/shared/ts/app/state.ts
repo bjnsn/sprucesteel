@@ -8,6 +8,9 @@ import {
 
 import { nav, NavStateAction, NavState } from '../nav/state';
 import { ISiteData } from '../interfaces';
+import PrismicConfig from '../app/PrismicConfig';
+import Prismic = require('prismic-javascript');
+import _ = require('lodash');
 
 // union of applicable action types
 export type AppStateAction = OtherAction | NavStateAction;
@@ -44,4 +47,66 @@ export class StoreVault {
 		}
 		return this._store;
 	}
+}
+
+export function prefetchData(
+	initialState: any = {}
+): Promise<any> {	
+		return Prismic.api(PrismicConfig.apiEndpoint, {accessToken: PrismicConfig.accessToken}).then(api => {
+			return api.query('', {ref: api.ref('Initial-Release'), pageSize: 100} as any).then(resp => {
+				function getProject(id: string) {
+					const {data} = itemsById[id];
+					return {
+						...data,
+						gallery: data.gallery.map(item => item.image)
+					}
+				}
+
+				const itemsById = _.keyBy(resp.results, r => r.id);
+
+				const homepage = _.find(resp.results, r => r.type === 'homepage').data;
+
+				const clients = resp.results.filter(r => r.type === 'client')
+					.map(c => {
+						const data = c.data;
+						
+						return {
+							id: c.uid,
+							shortName: data.shortname,
+							name: data.name,
+							highlight: data.highlight_image,
+							quote: {
+								text: data.quote_text,
+								attribution: data.quote_attribution
+							},
+							projects: data.projects.map(p => getProject(p.project.id)
+							)
+						}
+					});
+
+				
+				return {
+					homepage,
+					clients
+				};
+			})
+			// api.query('', {}).then(resp => {
+			// 	debugger;
+			// });
+			
+		}).then(data => {
+			return {
+				...initialState,
+				data
+			}
+		})
+	
+
+	// loadRootRelative('/public/siteData.json').then((text: string) => {
+	// 	let data = JSON.parse(text);
+	// 	callback({
+	// 		...initialState,
+	// 		data
+	// 	});
+	// });
 }

@@ -1596,6 +1596,27 @@
         "is-windows": "1.0.1"
       }
     },
+    "cross-fetch": {
+      "version": "2.2.3",
+      "resolved": "https://registry.npmjs.org/cross-fetch/-/cross-fetch-2.2.3.tgz",
+      "integrity": "sha512-PrWWNH3yL2NYIb/7WF/5vFG3DCQiXDOVf8k3ijatbrtnwNuhMWLC7YF7uqf53tbTFDzHIUD8oITw4Bxt8ST3Nw==",
+      "requires": {
+        "node-fetch": "2.1.2",
+        "whatwg-fetch": "2.0.4"
+      },
+      "dependencies": {
+        "node-fetch": {
+          "version": "2.1.2",
+          "resolved": "https://registry.npmjs.org/node-fetch/-/node-fetch-2.1.2.tgz",
+          "integrity": "sha1-q4hOjn5X44qUR1POxwb3iNF2i7U="
+        },
+        "whatwg-fetch": {
+          "version": "2.0.4",
+          "resolved": "https://registry.npmjs.org/whatwg-fetch/-/whatwg-fetch-2.0.4.tgz",
+          "integrity": "sha512-dcQ1GWpOD/eEQ97k66aiEVpNnapVj90/+R+SXTPYGHpYBBypfKJEQjLrvMZ7YXbKm21gXd4NcuxUTjiv1YtLng=="
+        }
+      }
+    },
     "cross-spawn": {
       "version": "5.1.0",
       "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-5.1.0.tgz",
@@ -7204,6 +7225,42 @@
         "utila": "0.4.0"
       }
     },
+    "prismic-dom": {
+      "version": "2.1.0",
+      "resolved": "https://registry.npmjs.org/prismic-dom/-/prismic-dom-2.1.0.tgz",
+      "integrity": "sha512-SHXaVYiGC0IehnnTjLXWMAG2FBPRsNpMU04iGI05ByLZRJR1P2PKegQL/BjpnfHpCuucdEZxvehqsOMwA/ZGvg==",
+      "dev": true,
+      "requires": {
+        "escape-html": "1.0.3",
+        "prismic-helpers": "1.0.0",
+        "prismic-richtext": "0.4.2"
+      }
+    },
+    "prismic-helpers": {
+      "version": "1.0.0",
+      "resolved": "https://registry.npmjs.org/prismic-helpers/-/prismic-helpers-1.0.0.tgz",
+      "integrity": "sha1-gzdCDPGH9V+3t6i+dVUjyGlvwyk=",
+      "dev": true
+    },
+    "prismic-javascript": {
+      "version": "2.0.3",
+      "resolved": "https://registry.npmjs.org/prismic-javascript/-/prismic-javascript-2.0.3.tgz",
+      "integrity": "sha512-FODv9IYhwVBy5mSPsV5UcHw1nDDHFVe41vSCiJoM3Q3q2TbwAE5/Pz+jNoKUbIDQvVzNcGJKm1KAB8CkxT0qiA==",
+      "requires": {
+        "cross-fetch": "2.2.3",
+        "promise-polyfill": "8.0.0"
+      }
+    },
+    "prismic-richtext": {
+      "version": "0.4.2",
+      "resolved": "https://registry.npmjs.org/prismic-richtext/-/prismic-richtext-0.4.2.tgz",
+      "integrity": "sha512-+6frCZktVUHX+IA2a/s4EUukVvlLwjgdsJPRVkZmq/inaR1NVnjTHqM9l81QGEXAlTO5Jhzk0hhQBL1Pj73TYw==",
+      "dev": true,
+      "requires": {
+        "ramda": "0.25.0",
+        "uuid": "3.1.0"
+      }
+    },
     "private": {
       "version": "0.1.7",
       "resolved": "https://registry.npmjs.org/private/-/private-0.1.7.tgz",
@@ -7229,6 +7286,11 @@
       "requires": {
         "asap": "2.0.6"
       }
+    },
+    "promise-polyfill": {
+      "version": "8.0.0",
+      "resolved": "https://registry.npmjs.org/promise-polyfill/-/promise-polyfill-8.0.0.tgz",
+      "integrity": "sha512-QGmPnw2hDEaRS6freHynJ7nfS1nDg0/P0c/CGglA43utoJjYQMiY9ojEpK0HaJ4wbUztdmwqQRlEfGWdsEQ5uQ=="
     },
     "prop-types": {
       "version": "15.5.10",
@@ -7334,6 +7396,12 @@
           "dev": true
         }
       }
+    },
+    "ramda": {
+      "version": "0.25.0",
+      "resolved": "https://registry.npmjs.org/ramda/-/ramda-0.25.0.tgz",
+      "integrity": "sha512-GXpfrYVPwx3K7RQ6aYT8KPS8XViSXUVJT1ONhoKPE9VAleW42YE+U+8VEyGWt41EnEQW7gwecYJriTI0pKoecQ==",
+      "dev": true
     },
     "randomatic": {
       "version": "1.1.7",
@@ -9025,9 +9093,9 @@
       }
     },
     "typescript": {
-      "version": "2.3.0",
-      "resolved": "https://registry.npmjs.org/typescript/-/typescript-2.3.0.tgz",
-      "integrity": "sha1-LmPgkoQ5K8gViiREwz4gk3lcBBg=",
+      "version": "3.3.1",
+      "resolved": "https://registry.npmjs.org/typescript/-/typescript-3.3.1.tgz",
+      "integrity": "sha512-cTmIDFW7O0IHbn1DPYjkiebHxwtCMU+eTy30ZtJNBPF9j2O1ITu5XH2YnBeVRKWHqF+3JQwWJv0Q0aUgX8W7IA==",
       "dev": true
     },
     "ua-parser-js": {

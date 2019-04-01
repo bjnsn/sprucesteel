@@ -1,4 +1,3 @@
-import _ = require('lodash');
 import RouteConfig from './RouteConfig';
 // this usage of 'history' is based on https://github.com/mjackson/history
 // v.4.4.1
@@ -16,12 +15,17 @@ import {
 import { Store, Action } from 'redux';
 
 import { OtherAction, composeReducers, IReducer } from './typed';
+import RouteUtils from './RouteUtils';
+import AsapPromise from '../AsapPromise';
 export type SET = 'ROUTE/SET';
 export const SET: SET = 'ROUTE/SET';
 export type SetAction = {
 	type: SET;
 	val: string;
 };
+
+import StatelessRouterSetup from './StatelessRouterSetup';
+import { merge } from 'lodash-es';
 
 // union of applicable action types
 export type RouteStateAction = OtherAction | SetAction;
@@ -65,25 +69,28 @@ export type RouteStateAction = OtherAction | SetAction;
 		.init();
  */
 
-export default class RouterSetup<StoreStateT> {
+export default class RouterSetup<StoreStateT> extends StatelessRouterSetup<
+	StoreStateT
+> {
 	private static _instance: RouterSetup<any>;
 
-	private routeConfigs: RouteConfig<StoreStateT, any>[] = [];
+	//private routeConfigs: RouteConfig<StoreStateT, any>[] = [];
 	private isSyncingToRoute: boolean = false;
 	private isSyncingToState: boolean = false;
-	private inited: boolean = false;
-	private prevRoute: string = '';
-	public history: History;
+	private initialized: boolean = false;
+	private inboundRoute: string = '';
+	private outboundRoute: string = '/';
 	private store: Store<StoreStateT>;
-	private hasReduxInited = false;
-	private env: string;
+	private hasReduxInitialized = false;
+
+	private static _history: History;
 
 	static createInstance(env = 'browser') {
 		if (RouterSetup._instance) {
 			throw 'RouterSetup already created';
 		}
 
-		return (RouterSetup._instance = new RouterSetup(env));
+		return (RouterSetup._instance = new RouterSetup());
 	}
 
 	static get instance() {
@@ -94,27 +101,11 @@ export default class RouterSetup<StoreStateT> {
 		return RouterSetup._instance;
 	}
 
-	constructor(env = 'browser') {
-		this.env = env;
 
-		if (env === 'browser') {
-			this.history = createBrowserHistory({
-				forceRefresh: false
-			});
-		} else if (env === 'hash') {
-			this.history = createHashHistory({
-				basename: '',
-				hashType: 'noslash'
-			});
-		} else {
-			this.history = createMemoryHistory();
-		}
-	}
-
-	public wrapReducer(reducer: IReducer<StoreStateT, any>) {
+	public wrapReducer<R extends IReducer<StoreStateT, any>>(reducer: R): R {
 		// piggy backs the router reducer on top of an existing reducer
 		// so that RouterSetup can adjust state when the route changes
-		return composeReducers(reducer, this.reducer);
+		return composeReducers(reducer, this.reducer) as R;
 	}
 
 	public setStore(store: Store<StoreStateT>) {
@@ -123,7 +114,7 @@ export default class RouterSetup<StoreStateT> {
 	}
 
 	public init() {
-		if (this.inited) {
+		if (this.initialized) {
 			throw 'RouterSetup already initialized';
 		}
 
@@ -131,64 +122,13 @@ export default class RouterSetup<StoreStateT> {
 			throw 'RouterSetup must have a `store` when `init` is called';
 		}
 
-		this.inited = true;
+		this.initialized = true;
 		// Setup
-		this.history.listen(this.handleHistoryLocation);
-		this.handleHistoryLocation(this.history.location);
+		const history = RouterSetup.getHistory();
+		history.listen(this.handleHistoryLocation);
+		this.handleHistoryLocation(history.location);
 
 		return this;
-	}
-
-	public addConfig(config: RouteConfig<StoreStateT, any>) {
-		this.routeConfigs.push(config);
-		return this;
-	}
-
-	public navigate(route: string) {
-		route = '/' + this.trimPrefix(route);
-
-		if (this.prevRoute !== '/' + route) {
-			this.history.push(route);
-		}
-	}
-
-	/**
-	* Create a click handler that will navigate to the route,
-	* preventing an href from being fired.
-	**/
-	public onClickPartial(route: string) {
-		return (e: any) => {
-			this.navigate(route);
-			e.preventDefault();
-		};
-	}
-
-	private trimPrefix(route: string) {
-		let prefix = this.getRoutePrefix();
-
-		if (route && route.charAt(0) === prefix) {
-			route = route.substring(1);
-		}
-
-		return route;
-	}
-
-	private getRoutePrefix() {
-		if (this.env === 'hash') {
-			return '#';
-		}
-
-		return '/';
-	}
-
-	/**
-	 * Get a route string for a specified state. Uses defaults where
-	 *
-	 * @param  {Object}} map
-	 * @return {string} [description]
-	 */
-	public encodeAsHref(storeState: StoreStateT): string {
-		return this.getRoutePrefix() + this.getRouteString(storeState);
 	}
 
 	/**
@@ -198,83 +138,67 @@ export default class RouterSetup<StoreStateT> {
 	 * @return {string} [description]
 	 */
 	public encodeTransformHref(storeState: StoreStateT): string {
-		storeState = _.merge({}, this.store.getState(), storeState);
-
-		return this.getRoutePrefix() + this.getRouteString(storeState);
-	}
-
-	private getRouteString(store?: StoreStateT): string {
-		store = store || ({} as StoreStateT);
-		var params = {},
-			key,
-			str;
-
-		let fragments: string[] = [];
-		let configs = this.routeConfigs;
-
-		function encodeValArray(vals) {
-			return vals.join('/');
-		}
-
-		for (let i = 0, l = configs.length; i < l; ++i) {
-			params = _.extend(params, configs[i].encode(store));
-		}
-
-		for (key in params) {
-			if (key === '') {
-				// if it has an empty key, add to the beginning
-				fragments.unshift(encodeValArray(params[key]));
-			} else {
-				str =
-					encodeURIComponent(key) + '=' + encodeValArray(params[key]);
-				fragments.push(str);
-			}
-		}
-
-		return fragments.join('&');
+		storeState = merge({}, this.store.getState(), storeState);
+		return this.encodeAsHref(storeState);
 	}
 
 	private handleHistoryLocation = (location: HistoryLocation) => {
-		this.handleRoute(location.pathname);
+		this.handleRoute(location.pathname + location.search);
 	};
 
-	private handleRoute(str: string) {
-		if (str === this.prevRoute) {
+	private handleRoute(route: string) {
+		if (route === this.inboundRoute) {
 			return;
 		}
 
-		this.prevRoute = str;
+		this.inboundRoute = route;
 
 		if (this.isSyncingToState) {
 			return;
 		}
 
-		str = stripLeadingSlash(str);
+		const cleanRoute = stripLeadingSlash(route);
 
-		// flag that we're syncing, so related calls to
-		// RouterSetup's reducer are handled appropriately
-		this.isSyncingToRoute = true;
+		// load data necessary for route decoding
+		// and decode it
+		this.loadAndDecodeHrefToState(this.store.getState(), cleanRoute).then(
+			() => {
+				// if route is still valid after loading of data,
+				// apply it
+				if (route === this.inboundRoute) {
+					// flag that we're syncing, so related calls to
+					// RouterSetup's reducer are handled appropriately
+					this.isSyncingToRoute = true;
 
-		// dispatch the route change to the redux store
-		this.store.dispatch({ type: SET, val: str });
+					// dispatch the route change to the redux store
+					this.store.dispatch({ type: SET, val: cleanRoute });
 
-		this.isSyncingToRoute = false;
+					this.isSyncingToRoute = false;
+				}
+			},
+			err => console.log(err)
+		);
 	}
 
 	private reducer = (state: any, action: RouteStateAction = OtherAction) => {
-		// there are 3 types of actions which we need to distinguish
+		// there are several types of actions which we need to distinguish
 		// 1) Redux generated actions (INIT)
 		// 2) Router actions (parses URL down to state)
 		// 3) Other actions (parses state to URL)
 		// 4) Feedback actions (when a URL changes, state should be synced, and when state changes URL should synced)
 
-		if (!this.hasReduxInited) {
-			if ((action.type as any) === '@@redux/INIT') {
-				this.hasReduxInited = true;
+		if (!this.hasReduxInitialized) {
+			if ((action.type as string).indexOf('@@redux/INIT') >= 0) {
+				this.hasReduxInitialized = true;
 				return state;
 			} else {
 				throw 'expected initial redux init call';
 			}
+		}
+
+		if (!this.initialized) {
+			// handles case reducer has been added to redux, but router not yet initialized (for example when data needs to be preloaded before route can be handled).
+			return state;
 		}
 
 		if (action.type === SET) {
@@ -298,54 +222,149 @@ export default class RouterSetup<StoreStateT> {
 
 	private syncToState(state: any) {
 		// Encode state to url
-		const url = addLeadingSlash(this.getRouteString(state));
+		const route = addLeadingSlash(this.getRouteString(state));
 
-		if (this.history.location.pathname !== url) {
-			// flag that we're handling state change
-			// so route handling is suppressed
-			this.isSyncingToState = true;
+		if (route !== this.outboundRoute) {
+			this.outboundRoute = route;
 
-			// add route to history
-			this.history.push(url);
+			if (route !== this.inboundRoute) {
+				// flag that we're handling state change
+				// so route handling is suppressed
+				this.isSyncingToState = true;
 
-			this.isSyncingToState = false;
+				// add route to history
+				RouterSetup.getHistory().push(route);
+
+				this.isSyncingToState = false;
+			}
 		}
 	}
 
-	public decodeHrefToState(state: any, path: string): any {
-		// Decode url to state
+/**
+	* Create a click handler that will navigate to the route,
+	* preventing an href from being fired.
+	**/
+	public onClickPartial(route: string) {
+		return (e: any) => {
+			RouterSetup.navigate(route);
+			e.preventDefault();
+		};
+	}
 
-		function decodeValArray(inStr) {
-			return inStr.split('/');
+	/**
+	 * A generic click handler for an anchor element that pulls data from its default attributes
+	 */
+	static onAnchorClick(e: React.MouseEvent<HTMLAnchorElement> | MouseEvent) {
+		if (
+			!// don't intercept command/alt clicks
+			// or right button clicks
+			(
+				e.metaKey === true ||
+				e.button !== 0 ||
+				// attempt routing
+				RouterSetup.routeToLocation(
+					e.currentTarget as HTMLAnchorElement
+				)
+			)
+		) {
+			// if routed, prevent default behavior
+			e.preventDefault();
+			return false;
+		}
+		return true;
+	}
+
+	/**
+	 * A generic click handler for a non-anchor element that pulls data from it a 'data-href' attribute.
+	 * Generally should be used where element has a related anchor element that has an 'href' value, but
+	 * should a larger hit-area is preferred.
+	 */
+	static onHitAreaClick(e: React.MouseEvent<HTMLElement> | MouseEvent) {
+		const currentTarget = e.currentTarget as HTMLElement;
+		if (
+			!// don't intercept command/alt clicks
+			// or right button clicks
+			(
+				e.metaKey === true ||
+				e.button !== 0 ||
+				// attempt routing
+				RouterSetup.routeToLocation(
+					currentTarget.getAttribute('data-href')
+				)
+			)
+		) {
+			// if routed, prevent default behavior
+			e.preventDefault();
+			return false;
+		}
+		return true;
+	}
+
+	private static routeToLocation(location: HTMLAnchorElement | string) {
+		let a: HTMLAnchorElement;
+
+		if (typeof location === 'string') {
+			a = document.createElement('a');
+			a.href = location;
+		} else {
+			a = location;
 		}
 
-		let urlProps = {};
-		const configs = this.routeConfigs;
-		var keyValPair, fragments, fragment, i, l, config;
+		// TODO: make sure hostname and any path
+		// that precedes app are shared
+		if (a && (a.host === '' || a.host === window.location.host)) {
+			// remove any trailing slash from path
+			let route = (a.pathname || '').replace(/\/$/, '');
 
-		// break up URL keyed chunks
-		fragments = path.split('&');
+			if (a.hash && a.hash.length > 1) {
+				route += a.hash;
+			}
 
-		for (i = 0, l = fragments.length; i < l; ++i) {
-			let fragment = fragments[i];
-			keyValPair = fragment.split('=');
-
-			if (keyValPair.length === 2) {
-				urlProps[decodeURIComponent(keyValPair[0])] = decodeValArray(
-					keyValPair[1]
-				);
-			} else if (keyValPair.length === 1) {
-				urlProps[''] = decodeValArray(keyValPair[0]);
+			if (RouterSetup.navigate(route)) {
+				return false;
 			}
 		}
+		return true;
+	}
 
-		// successively allow the configurations to
-		// reduce the state based on the url props
-		for (i = 0, l = configs.length; i < l; ++i) {
-			let config = configs[i];
-			state = (config.decode(urlProps, state) as any) as any;
+	static navigate(route: string) {
+		let url = '/' + RouterSetup.trimPrefix(route);
+		const history = RouterSetup.getHistory();
+
+		if (history && history.push) {
+			history.push(url);
+			return true;
 		}
 
-		return state;
+		return false;
+	}
+
+	private static trimPrefix(route: string) {
+		if (route && route.charAt(0) === StatelessRouterSetup.prefix) {
+			route = route.substring(1);
+		}
+
+		return route;
+	}
+
+	private static createHistory() {
+		const env = process.env.router || 'browser';
+
+		if (env === 'browser') {
+			return createBrowserHistory({
+				forceRefresh: false
+			});
+		} else if (env === 'hash') {
+			return createHashHistory({
+				basename: '',
+				hashType: 'noslash'
+			});
+		} else {
+			return createMemoryHistory();
+		}
+	}
+	static getHistory() {
+		return (RouterSetup._history =
+			RouterSetup._history || RouterSetup.createHistory());
 	}
 }

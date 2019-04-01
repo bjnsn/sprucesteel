@@ -22,19 +22,6 @@ class Html extends React.Component<IHtmlProps, {}> {
 	}
 }
 
-export function prefetchData(
-	initialState: any,
-	callback: { (data: any): void }
-) {
-	let LCA: any = LowestCommonAncestor;
-
-	if (LCA.prefetchData) {
-		LCA.prefetchData(initialState, callback);
-	} else {
-		callback(initialState);
-	}
-}
-
 export default function renderHTML(
 	markup: string,
 	router: any,
