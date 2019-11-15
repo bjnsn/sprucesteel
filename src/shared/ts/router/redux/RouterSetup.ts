@@ -73,8 +73,6 @@ export type RouteStateAction = OtherAction | SetAction;
 export default class RouterSetup<StoreStateT> extends StatelessRouterSetup<
 	StoreStateT
 > {
-	private static _instance: RouterSetup<any>;
-
 	//private routeConfigs: RouteConfig<StoreStateT, any>[] = [];
 	private isSyncingToRoute: boolean = false;
 	private isSyncingToState: boolean = false;
@@ -86,27 +84,13 @@ export default class RouterSetup<StoreStateT> extends StatelessRouterSetup<
 
 	private static _history: History;
 
-	static createInstance(env = 'browser') {
-		if (RouterSetup._instance) {
-			throw 'RouterSetup already created';
-		}
-
-		return (RouterSetup._instance = new RouterSetup());
-	}
-
-	static get instance() {
-		if (!RouterSetup._instance) {
-			throw 'RouterSetup has not been created';
-		}
-
-		return RouterSetup._instance;
-	}
-
-	public wrapReducer<R extends IReducer<StoreStateT, any>>(reducer: R): R {
+	public wrapReducer = <R extends IReducer<StoreStateT, any>>(
+		reducer: R
+	): R => {
 		// piggy backs the router reducer on top of an existing reducer
 		// so that RouterSetup can adjust state when the route changes
 		return composeReducers(reducer, this.reducer) as R;
-	}
+	};
 
 	public setStore(store: Store<StoreStateT>) {
 		this.store = store;

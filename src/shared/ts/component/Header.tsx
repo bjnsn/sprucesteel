@@ -2,9 +2,11 @@ import React = require('react');
 import RouterSetup from '../router/redux/RouterSetup';
 import { Section, NavState } from '../nav/state';
 import Icon from './Icon';
+import StatelessRouterSetup from '../router/redux/StatelessRouterSetup';
 
 interface IProps {
 	nav: NavState;
+	router: StatelessRouterSetup<any>;
 }
 
 interface IState {
@@ -35,13 +37,17 @@ export default class Header extends React.PureComponent<IProps> {
 	}
 
 	render() {
-		const { nav } = this.props;
-		let router = RouterSetup.instance;
+		const { nav, router } = this.props;
 
 		return (
 			<header>
 				<div className="logo-block">
-					{Header.createDeepLink(router.encodeAsHref({}), '', 'logo')}
+					{Header.createDeepLink(
+						router,
+						router.encodeAsHref({}),
+						'',
+						'logo'
+					)}
 					<div className="description">WINDOW DISPLAY DESIGN</div>
 				</div>
 
@@ -84,6 +90,7 @@ export default class Header extends React.PureComponent<IProps> {
 											key={idx}
 										>
 											{Header.createDeepLink(
+												router,
 												router.encodeAsHref({
 													nav: {
 														section: data.section
@@ -102,11 +109,20 @@ export default class Header extends React.PureComponent<IProps> {
 		);
 	}
 
-	static createDeepLink(href: string, content: string, className?: string) {
+	static createDeepLink(
+		router: StatelessRouterSetup<any>,
+		href: string,
+		content: string,
+		className?: string
+	) {
 		return (
 			<a
 				className={className}
-				onClick={RouterSetup.instance.onClickPartial(href)}
+				onClick={
+					router instanceof RouterSetup
+						? router.onClickPartial(href)
+						: null
+				}
 				href={href}
 			>
 				{content}

@@ -25,28 +25,23 @@ export const appReducer = combineReducers({
 	data: s => s || 'data uninitialized' // identity (only bootstrapped data)
 }) as IReducer<IAppState, AppStateAction>;
 
-export class StoreVault {
-	private static _store: any;
+let hasCreatedStore = false;
 
-	static initStore(
-		router: any,
-		preloadedState: any,
-		server: boolean = false
-	) {
-		if (this._store && !server) {
-			throw 'StoreVault has already been initialized once';
-		}
-		this._store = createTypedStore(
-			(router.wrapReducer || _.identity)(appReducer),
-			preloadedState
-		);
+export function createStore(
+	router: any,
+	preloadedState: any,
+	server: boolean = false
+) {
+	if (hasCreatedStore && !server) {
+		throw 'Store has already been created';
 	}
-	static getStore() {
-		if (!this._store) {
-			throw 'StoreVault has not been initialized';
-		}
-		return this._store;
-	}
+
+	hasCreatedStore = true;
+
+	return createTypedStore(
+		(router.wrapReducer || _.identity)(appReducer),
+		preloadedState
+	);
 }
 
 export function prefetchData(initialState: any = {}): Promise<any> {

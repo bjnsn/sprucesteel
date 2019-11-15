@@ -12,9 +12,10 @@ import { ISiteData } from '../interfaces';
 import loadRootRelative from '../utils/loadRootRelative';
 import Prismic = require('prismic-javascript');
 import PrismicConfig from './prismicConfig';
-
+import StatelessRouterSetup from '../router/redux/StatelessRouterSetup';
 
 interface IMainProps {
+	router: StatelessRouterSetup<any>;
 	data?: ISiteData;
 	nav?: any;
 	filters?: any;
@@ -24,11 +25,11 @@ interface IMainProps {
 
 class LowestCommonAncestor extends React.Component<IMainProps, any> {
 	render() {
-		const { nav, data } = this.props;
+		const { nav, data, router } = this.props;
 
 		return (
 			<div>
-				<Header nav={nav} />
+				<Header nav={nav} router={router} />
 				{(() => {
 					switch (nav.section) {
 						case Section.our_company:
@@ -44,9 +45,16 @@ class LowestCommonAncestor extends React.Component<IMainProps, any> {
 								return <Client {...{ client }} />;
 							}
 
-							return <Clients clients={data.clients} />;
+							return (
+								<Clients
+									clients={data.clients}
+									router={router}
+								/>
+							);
 						default:
-							return <Landing {...data.homepage} />;
+							return (
+								<Landing {...data.homepage} router={router} />
+							);
 					}
 				})()}
 				<Footer />

@@ -10,10 +10,10 @@ import startup = require('./startup');
 // Router deps
 import RouterSetup from '../shared/ts/router/redux/RouterSetup';
 import registerRoutes from '../shared/ts/router/routes';
-import { StoreVault, prefetchData } from '../shared/ts/app/state';
+import { prefetchData, createStore } from '../shared/ts/app/state';
 
 // Create router and register routes
-const router = RouterSetup.createInstance();
+const router = new RouterSetup();
 registerRoutes(router);
 
 // Get initial store state from url path
@@ -26,13 +26,12 @@ prefetchData().then(initialState => {
 		.loadAndDecodeHrefToState(initialState, urlLocation as any)
 		.then(initialState => {
 			// Create Redux store with initial state and router
-			StoreVault.initStore(router, initialState);
-			const store = StoreVault.getStore();
+			const store = createStore(router, initialState);
 
 			// Initialize the router
-			router.setStore(store).init();
+			router.setStore(store as any).init();
 
 			// Get the party started
-			startup(store);
+			startup(store, router);
 		});
 });
