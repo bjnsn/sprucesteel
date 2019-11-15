@@ -25,7 +25,8 @@ export type SetAction = {
 };
 
 import StatelessRouterSetup from './StatelessRouterSetup';
-import { merge } from 'lodash-es';
+//import { merge } from 'lodash-es';
+import _ = require('lodash');
 
 // union of applicable action types
 export type RouteStateAction = OtherAction | SetAction;
@@ -101,7 +102,6 @@ export default class RouterSetup<StoreStateT> extends StatelessRouterSetup<
 		return RouterSetup._instance;
 	}
 
-
 	public wrapReducer<R extends IReducer<StoreStateT, any>>(reducer: R): R {
 		// piggy backs the router reducer on top of an existing reducer
 		// so that RouterSetup can adjust state when the route changes
@@ -138,7 +138,7 @@ export default class RouterSetup<StoreStateT> extends StatelessRouterSetup<
 	 * @return {string} [description]
 	 */
 	public encodeTransformHref(storeState: StoreStateT): string {
-		storeState = merge({}, this.store.getState(), storeState);
+		storeState = _.merge({}, this.store.getState(), storeState);
 		return this.encodeAsHref(storeState);
 	}
 
@@ -240,10 +240,10 @@ export default class RouterSetup<StoreStateT> extends StatelessRouterSetup<
 		}
 	}
 
-/**
-	* Create a click handler that will navigate to the route,
-	* preventing an href from being fired.
-	**/
+	/**
+	 * Create a click handler that will navigate to the route,
+	 * preventing an href from being fired.
+	 **/
 	public onClickPartial(route: string) {
 		return (e: any) => {
 			RouterSetup.navigate(route);
@@ -256,14 +256,16 @@ export default class RouterSetup<StoreStateT> extends StatelessRouterSetup<
 	 */
 	static onAnchorClick(e: React.MouseEvent<HTMLAnchorElement> | MouseEvent) {
 		if (
-			!// don't intercept command/alt clicks
-			// or right button clicks
-			(
-				e.metaKey === true ||
-				e.button !== 0 ||
-				// attempt routing
-				RouterSetup.routeToLocation(
-					e.currentTarget as HTMLAnchorElement
+			!(
+				// don't intercept command/alt clicks
+				// or right button clicks
+				(
+					e.metaKey === true ||
+					e.button !== 0 ||
+					// attempt routing
+					RouterSetup.routeToLocation(
+						e.currentTarget as HTMLAnchorElement
+					)
 				)
 			)
 		) {
@@ -282,14 +284,16 @@ export default class RouterSetup<StoreStateT> extends StatelessRouterSetup<
 	static onHitAreaClick(e: React.MouseEvent<HTMLElement> | MouseEvent) {
 		const currentTarget = e.currentTarget as HTMLElement;
 		if (
-			!// don't intercept command/alt clicks
-			// or right button clicks
-			(
-				e.metaKey === true ||
-				e.button !== 0 ||
-				// attempt routing
-				RouterSetup.routeToLocation(
-					currentTarget.getAttribute('data-href')
+			!(
+				// don't intercept command/alt clicks
+				// or right button clicks
+				(
+					e.metaKey === true ||
+					e.button !== 0 ||
+					// attempt routing
+					RouterSetup.routeToLocation(
+						currentTarget.getAttribute('data-href')
+					)
 				)
 			)
 		) {

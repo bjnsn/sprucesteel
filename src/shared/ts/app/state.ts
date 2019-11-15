@@ -37,7 +37,7 @@ export class StoreVault {
 			throw 'StoreVault has already been initialized once';
 		}
 		this._store = createTypedStore(
-			router.wrapReducer(appReducer),
+			(router.wrapReducer || _.identity)(appReducer),
 			preloadedState
 		);
 	}

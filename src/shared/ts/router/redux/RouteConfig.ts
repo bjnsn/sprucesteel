@@ -1,7 +1,8 @@
 import Transcode from '../Transcode';
 import AsapPromise from '../AsapPromise';
 import RouteUtils from './RouteUtils';
-import { identity, pick, isEqual, defaults as _defaults } from 'lodash-es';
+import _ = require('lodash');
+//import { identity, pick, isEqual, defaults as _defaults } from 'lodash-es';
 // import { Thenable } from '../es6-promise/shared';
 // import AsapPromise from '../es6-promise/Asap';
 // import RouteUtils from './RouteUtils';
@@ -72,11 +73,11 @@ class RouteConfigNode<ValT, StoreStateT, ConfigStateT> {
 		this.mountDecoded = opts.mountDecoded || identityMount;
 
 		let encode =
-			opts.encode || (identity as RouteEncoder<ValT, StoreStateT>);
+			opts.encode || (_.identity as RouteEncoder<ValT, StoreStateT>);
 
 		let decode =
 			opts.decode ||
-			(identity as RouteDecoder<ValT, StoreStateT, ConfigStateT>);
+			(_.identity as RouteDecoder<ValT, StoreStateT, ConfigStateT>);
 
 		// should this be wrapped to encodeURIComponent
 		// or will collision with '&/=' characters be handled within encode/decode
@@ -224,7 +225,7 @@ export default class RouteConfig<StoreStateT, DataT> {
 	private getApplicableDefaults() {
 		return (this._applicableDefaults =
 			this._applicableDefaults ||
-			pick(this.defaults, this._getModelKeys()));
+			_.pick(this.defaults, this._getModelKeys()));
 	}
 
 	private _getModelKeys() {
@@ -463,7 +464,7 @@ export default class RouteConfig<StoreStateT, DataT> {
 					// if last value so far isn't default, add all currently on the stack
 					if (
 						explicits[node.fieldKey] ||
-						!isEqual(val, defaults[node.fieldKey])
+						!_.isEqual(val, defaults[node.fieldKey])
 					) {
 						layersData.vals.push(...layersData.tempVals);
 						layersData.tempVals = [];
@@ -716,7 +717,7 @@ export default class RouteConfig<StoreStateT, DataT> {
 		// because the latter allows `undefined` to clobber defaults
 		// which would break the expected behavior: `undefined`  returned
 		// from a decode function results in the default value
-		const d = _defaults(
+		const d = _.defaults(
 			input,
 			branchSharedProjection,
 			this.getApplicableDefaults()

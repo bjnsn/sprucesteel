@@ -1,7 +1,8 @@
 import RouteConfig from './RouteConfig';
 import RouteUtils from './RouteUtils';
 import AsapPromise from '../AsapPromise';
-import { extend } from 'lodash-es';
+//import { extend } from 'lodash-es';
+import _ = require('lodash');
 
 function calcRoutePrefix() {
 	return process.env.router === 'hash' ? '#' : '/';
@@ -45,7 +46,7 @@ export default class StatelessRouterSetup<StoreStateT> {
 		}
 
 		for (let i = 0, l = configs.length; i < l; ++i) {
-			params = extend(params, configs[i].encode(store));
+			params = _.extend(params, configs[i].encode(store));
 		}
 
 		let leadChunk = '';
