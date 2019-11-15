@@ -1,6 +1,9 @@
 // currently unused
 // import AppConfig from '../AppConfig';
 
+// loading of environment variables
+require('dotenv').config();
+
 // Promise polyfill
 import * as e6p from 'es6-promise';
 (e6p as any).polyfill();
