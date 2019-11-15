@@ -49,58 +49,89 @@ export class StoreVault {
 	}
 }
 
-export function prefetchData(
-	initialState: any = {}
-): Promise<any> {	
-		return Prismic.api(PrismicConfig.apiEndpoint, {accessToken: PrismicConfig.accessToken}).then(api => {
-			return api.query('', {ref: api.ref('Initial-Release'), pageSize: 100} as any).then(resp => {
-				function getProject(id: string) {
-					const {data} = itemsById[id];
-					return {
-						...data,
-						gallery: data.gallery.map(item => item.image)
-					}
-				}
-
-				const itemsById = _.keyBy(resp.results, r => r.id);
-
-				const homepage = _.find(resp.results, r => r.type === 'homepage').data;
-
-				const clients = resp.results.filter(r => r.type === 'client')
-					.map(c => {
-						const data = c.data;
-						
+export function prefetchData(initialState: any = {}): Promise<any> {
+	return Prismic.api(PrismicConfig.apiEndpoint, {
+		accessToken: PrismicConfig.accessToken
+	})
+		.then(api => {
+			return api
+				.query('', {
+					//ref: api.ref('Initial-Release'),
+					pageSize: 100
+				} as any)
+				.then(resp => {
+					function getProject(id: string) {
+						const { data } = itemsById[id];
 						return {
-							id: c.uid,
-							shortName: data.shortname,
-							name: data.name,
-							highlight: data.highlight_image,
-							quote: {
-								text: data.quote_text,
-								attribution: data.quote_attribution
-							},
-							projects: data.projects.map(p => getProject(p.project.id)
-							)
-						}
-					});
+							...data,
+							gallery: data.gallery.map(item => item.image)
+						};
+					}
 
-				
-				return {
-					homepage,
-					clients
-				};
-			})
+					const itemsById = _.keyBy(resp.results, r => r.id);
+
+					const homepage = _.find(
+						resp.results,
+						r => r.type === 'homepage'
+					).data;
+
+					const clientsPageList = _.find(
+						resp.results,
+						r => r.type === 'clientspage'
+					).data.clients;
+
+					const tempClients = resp.results
+						.filter(r => r.type === 'client')
+						.map(c => {
+							const data = c.data;
+							const clientsPageIndex = _.findIndex(
+								clientsPageList,
+								(cp: any) => cp.client.id === c.id
+							);
+
+							return {
+								clientsPageIndex,
+								data: {
+									id: c.uid,
+
+									shortName: data.shortname,
+									name: data.name,
+									highlight: data.highlight_image,
+									quote: {
+										text: data.quote_text,
+										attribution: data.quote_attribution
+									},
+									projects: data.projects.map(p =>
+										getProject(p.project.id)
+									)
+								}
+							};
+						});
+
+					const clients = _.sortBy(tempClients, c =>
+						c.clientsPageIndex >= 0
+							? c.clientsPageIndex
+							: Number.POSITIVE_INFINITY
+					).map(c => ({
+						...c.data,
+						includeInClientsPage: c.clientsPageIndex >= 0
+					}));
+
+					return {
+						homepage,
+						clients
+					};
+				});
 			// api.query('', {}).then(resp => {
 			// 	debugger;
 			// });
-			
-		}).then(data => {
+		})
+		.then(data => {
 			return {
 				...initialState,
 				data
-			}
-		})
-	
+			};
+		});
 
 	// loadRootRelative('/public/siteData.json').then((text: string) => {
 	// 	let data = JSON.parse(text);

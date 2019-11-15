@@ -11,7 +11,8 @@ export default class Clients extends React.PureComponent<IProps> {
 	props: IProps;
 
 	render() {
-		const { clients } = this.props;
+		let { clients } = this.props;
+		clients = clients.filter(c => c.includeInClientsPage);
 		return (
 			<div className="clients">
 				<div className="main-col">
