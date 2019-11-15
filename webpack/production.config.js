@@ -30,7 +30,8 @@ const config = function(env) {
 		{
 			plugins: [
 				new CopyWebpackPlugin([
-					{ from: path.join(PATHS.rootDir, '.htaccess') }
+					{ from: path.join(PATHS.rootDir, '.htaccess') },
+					{ from: PATHS.publicDir }
 				]),
 				new CompressionPlugin({
 					asset: '[path].gz[query]',

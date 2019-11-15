@@ -9,6 +9,7 @@ const ManifestPlugin = require('webpack-manifest-plugin');
 
 const PATHS = {
 	rootDir: path.join(__dirname, '..'),
+	publicDir: path.join(__dirname, '..', 'public'),
 	nodeModulesDir: path.join(__dirname, '..', 'node_modules'),
 	tsDir: path.join(__dirname, '..', 'src', 'shared', 'ts'),
 	scriptEntryWithStyle: path.join(
