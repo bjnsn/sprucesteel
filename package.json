@@ -92,7 +92,7 @@
     "dotenv": "^4.0.0",
     "isomorphic-fetch": "https://registry.npmjs.org/isomorphic-fetch/-/isomorphic-fetch-2.2.1.tgz",
     "node-sass": "^4.7.2",
-    "prismic-javascript": "^2.0.3",
+    "prismic-javascript": "^2.1.1",
     "react-picture": "0.0.4"
   }
 }

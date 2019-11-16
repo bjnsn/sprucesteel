@@ -14,6 +14,10 @@ const express = require('express');
 const path = require('path');
 const compression = require('compression');
 
+// CMS
+import * as Prismic from 'prismic-javascript';
+import PrismicConfig from '../shared/ts/app/PrismicConfig';
+
 // DOM deps
 import renderHTML from './html';
 
@@ -31,6 +35,16 @@ const app = express();
 app.use(compression());
 // Make public assets available
 app.use('/public', express.static(path.join(__dirname, 'public')));
+
+app.get('/preview', function(req, res) {
+	const token = req.query.token;
+
+	Prismic.getApi(PrismicConfig.apiEndpoint, { req })
+		.then(api => api.previewSession(token, PrismicConfig.linkResolver, '/'))
+		.then(url => {
+			res.redirect(302, url);
+		});
+});
 
 // Catch everything else now
 app.get('*', (req, res) => {
