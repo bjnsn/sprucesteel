@@ -2,9 +2,13 @@ export interface IRawData {
 	clients: IClient[];
 }
 
-type PrismicStructuredText = { type: string; text: string; spans: any[] }[];
+export type PrismicStructuredText = {
+	type: string;
+	text: string;
+	spans: any[];
+}[];
 
-interface IPrismicImage {
+export interface IPrismicImage {
 	url: string;
 	alt?: string;
 	copyright?: string;
@@ -36,6 +40,28 @@ export interface IClient {
 	highlight: IPrismicSlide;
 	projects: IProject[];
 	quote?: IQuote;
+}
+
+export interface IPerson {
+	name: PrismicStructuredText;
+	position: PrismicStructuredText;
+	copy: PrismicStructuredText;
+	contact: PrismicStructuredText;
+	image: IPrismicImage;
+}
+
+export interface ICompanyPageData {
+	description: PrismicStructuredText;
+	people: IPerson[];
+}
+
+export interface IService {
+	title: string;
+	description: PrismicStructuredText;
+}
+
+export interface IServicesPageData {
+	services: IService[];
 }
 
 export interface IHomePageData {

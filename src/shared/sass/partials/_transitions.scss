@@ -18,10 +18,10 @@
 	}
 }
 
-.fade-leave {
+.fade-exit {
 	opacity: 1;
 
-	&.fade-leave-active {
+	&.fade-exit-active {
 		opacity: 0.01;
 
 		@include transition(all 0.3s ease-out);

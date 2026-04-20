@@ -1,8 +1,12 @@
 import React = require('react');
 import EmailAsync from './EmailAsync';
+import { IServicesPageData } from '../app/interfaces';
+import { RichText } from 'prismic-reactjs';
+import PrismicConfig from '../app/PrismicConfig';
 
-export default class Services extends React.PureComponent<any> {
+export default class Services extends React.PureComponent<IServicesPageData> {
 	render() {
+		const { services } = this.props;
 		return (
 			<div className="services">
 				<div
@@ -16,7 +20,26 @@ export default class Services extends React.PureComponent<any> {
 				/>
 				<div className="main-col">
 					<div className="col-shell">
-						<div className="service">
+						{services.map((s, idx) => (
+							<div className="service" key={idx}>
+								<div className="description">
+									<RichText
+										render={s.title}
+										linkResolver={
+											PrismicConfig.linkResolver
+										}
+									/>
+									<RichText
+										render={s.description}
+										linkResolver={
+											PrismicConfig.linkResolver
+										}
+									/>
+								</div>
+							</div>
+						))}
+
+						{/* <div className="service">
 							<div className="description">
 								<h5>Window Display Design</h5>Tell{' '}
 								<em>your story</em> to your potential customers
@@ -49,7 +72,7 @@ export default class Services extends React.PureComponent<any> {
 								design ideas through <em>Hand sketches</em>,{' '}
 								<em>3D models</em> and <em>Rendered Images</em>.
 							</div>
-						</div>
+						</div> */}
 					</div>
 				</div>
 

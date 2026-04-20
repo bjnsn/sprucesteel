@@ -11,6 +11,7 @@ import { ISiteData } from '../interfaces';
 import PrismicConfig from '../app/PrismicConfig';
 import Prismic = require('prismic-javascript');
 import _ = require('lodash');
+import Ops from '../utils/Ops';
 
 // union of applicable action types
 export type AppStateAction = OtherAction | NavStateAction;
@@ -65,15 +66,27 @@ export function prefetchData(initialState: any = {}): Promise<any> {
 
 					const itemsById = _.keyBy(resp.results, r => r.id);
 
-					const homepage = _.find(
-						resp.results,
-						r => r.type === 'homepage'
-					).data;
+					const homepage = Ops.elvis(
+						_.find(resp.results, r => r.type === 'homepage'),
+						r => r.data
+					);
 
-					const clientsPageList = _.find(
-						resp.results,
-						r => r.type === 'clientspage'
-					).data.clients;
+					const companypage = Ops.elvis(
+						_.find(resp.results, r => r.type === 'companypage'),
+						r => r.data
+					);
+
+					const servicespage = Ops.elvis(
+						_.find(resp.results, r => r.type === 'servicespage'),
+						r => r.data
+					);
+
+					const clientsPageList = Ops.elvis(
+						_.find(resp.results, r => r.type === 'clientspage'),
+						r => r.data,
+						d => d.clients,
+						c => c || []
+					);
 
 					const tempClients = resp.results
 						.filter(r => r.type === 'client')
@@ -114,6 +127,8 @@ export function prefetchData(initialState: any = {}): Promise<any> {
 
 					return {
 						homepage,
+						servicespage,
+						companypage,
 						clients
 					};
 				});

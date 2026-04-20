@@ -3,9 +3,12 @@ import { IClient, IProject } from '../app/interfaces';
 import SlideImage from './SlideImage';
 import { Section } from '../nav/state';
 import Icon from './Icon';
-import CSSTransitionGroup = require('react-addons-css-transition-group');
+import {
+	CSSTransition,
+	TransitionGroup,
+	Transition
+} from 'react-transition-group';
 import PDOM = require('prismic-dom');
-
 
 interface INavProps {
 	slideIndex: number;
@@ -58,8 +61,8 @@ export default class Project extends React.PureComponent<IProps, IState> {
 	props: IProps;
 	state: IState;
 
-	constructor() {
-		super();
+	constructor(props, state) {
+		super(props, state);
 		this.state = { slideIndex: 0 };
 	}
 
@@ -89,9 +92,7 @@ export default class Project extends React.PureComponent<IProps, IState> {
 			<div className="project">
 				<div className="project-head">
 					<div className="project-title-bar">
-						<h4>
-							{PDOM.RichText.asText(name)}
-						</h4>
+						<h4>{PDOM.RichText.asText(name)}</h4>
 						{(() => {
 							if (caption && caption.length) {
 								return (
@@ -110,20 +111,26 @@ export default class Project extends React.PureComponent<IProps, IState> {
 						}}
 					/>
 				</div>
+
 				{(() => {
 					return (
-						<CSSTransitionGroup
+						<TransitionGroup
 							className="gallery"
 							component="div"
-							transitionName="fade"
-							transitionEnterTimeout={300}
-							transitionLeaveTimeout={300}
 							onClick={this.increment}
 						>
-							<div className="slide" key={slideIndex}>
-								<SlideImage slide={project.gallery[slideIndex]} />
-							</div>
-						</CSSTransitionGroup>
+							<CSSTransition
+								classNames="fade"
+								timeout={300}
+								key={slideIndex}
+							>
+								<div className="slide">
+									<SlideImage
+										slide={project.gallery[slideIndex]}
+									/>
+								</div>
+							</CSSTransition>
+						</TransitionGroup>
 					);
 					/*return <div className="gallery" onClick={this.increment}>
 					<div className="slide"><SlideImage path={image}/></div>

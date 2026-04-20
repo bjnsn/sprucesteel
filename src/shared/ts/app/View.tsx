@@ -33,9 +33,9 @@ class LowestCommonAncestor extends React.Component<IMainProps, any> {
 				{(() => {
 					switch (nav.section) {
 						case Section.our_company:
-							return <Us />;
+							return <Us {...data.companypage} />;
 						case Section.what_we_do:
-							return <Services />;
+							return <Services {...data.servicespage} />;
 						case Section.clients:
 							let client = data.clients.filter(
 								c => c.id === nav.clientId
