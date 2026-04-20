@@ -7,7 +7,6 @@ const { merge } = require('webpack-merge');
 const parts = require('./parts');
 
 const path = require('path');
-const fs = require('fs');
 
 const PATHS = parts.PATHS;
 const nodeEnvs = parts.nodeEnvs;
@@ -15,21 +14,22 @@ const nodeEnvs = parts.nodeEnvs;
 const NODE_ENV = nodeEnvs.development;
 const VM_ENV = parts.virtualMachines.node;
 
-const nodeModules = {};
-fs.readdirSync('node_modules')
-	.filter(function(x) {
-		return ['.bin'].indexOf(x) === -1;
-	})
-	.forEach(function(mod) {
-		nodeModules[mod] = 'commonjs ' + mod;
-	});
+// Externalize every bare import (including subpaths like "react-dom/server").
+const externals = [
+	({ request }, callback) => {
+		if (/^[a-zA-Z@]/.test(request)) {
+			return callback(null, 'commonjs ' + request);
+		}
+		callback();
+	}
+];
 
 const config = merge(
 	{
 		mode: 'production',
 		target: 'node',
 		externalsPresets: { node: true },
-		externals: nodeModules
+		externals
 	},
 	parts.serverEntry,
 	parts.serverOutput,

@@ -5,7 +5,6 @@ const { merge } = require('webpack-merge');
 const parts = require('./parts');
 
 const path = require('path');
-const fs = require('fs');
 
 const PATHS = parts.PATHS;
 const nodeEnvs = parts.nodeEnvs;
@@ -13,23 +12,24 @@ const nodeEnvs = parts.nodeEnvs;
 const NODE_ENV = nodeEnvs.development;
 const VM_ENV = parts.virtualMachines.node;
 
-// build a list of node modules to mark as externals so the server
-// bundle requires them from node_modules at runtime.
-const nodeModules = {};
-fs.readdirSync('node_modules')
-	.filter(function(x) {
-		return ['.bin'].indexOf(x) === -1;
-	})
-	.forEach(function(mod) {
-		nodeModules[mod] = 'commonjs ' + mod;
-	});
+// Externalize every bare import (including subpaths like "react-dom/server").
+// The server runs in node_modules next to server.js, installed by deploy.sh.
+// Relative paths starting with "./" or "/" stay bundled.
+const externals = [
+	({ request }, callback) => {
+		if (/^[a-zA-Z@]/.test(request)) {
+			return callback(null, 'commonjs ' + request);
+		}
+		callback();
+	}
+];
 
 const config = merge(
 	{
 		mode: 'development',
 		target: 'node',
 		externalsPresets: { node: true },
-		externals: nodeModules
+		externals
 	},
 	parts.serverEntry,
 	parts.serverOutput,
