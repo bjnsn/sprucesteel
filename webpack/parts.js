@@ -1,11 +1,9 @@
 const path = require('path');
 const webpack = require('webpack');
-const CleanWebpackPlugin = require('clean-webpack-plugin');
-const ExtractTextPlugin = require('extract-text-webpack-plugin');
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const assert = require('assert');
-const { CheckerPlugin } = require('awesome-typescript-loader');
-const ManifestPlugin = require('webpack-manifest-plugin');
+const { WebpackManifestPlugin } = require('webpack-manifest-plugin');
 
 const PATHS = {
 	rootDir: path.join(__dirname, '..'),
@@ -45,10 +43,7 @@ exports.commonResolution = {
 	resolve: {
 		extensions: ['.webpack.js', '.web.js', '.ts', '.tsx', '.js', '.svg'],
 		alias: {
-			underscore: 'lodash',
-			'react-addons-css-transition-group':
-				'react/lib/ReactCSSTransitionGroup',
-			'react-scrollbar': 'react-scrollbar/dist/no-css'
+			underscore: 'lodash'
 		}
 	}
 };
@@ -79,7 +74,8 @@ exports.commonOutput = {
 		path: path.join(PATHS.buildDir, 'public'),
 		filename: '[name].[chunkhash].js',
 		sourceMapFilename: '[file].map',
-		chunkFilename: '[chunkhash].js'
+		chunkFilename: '[chunkhash].js',
+		clean: true
 	}
 };
 
@@ -89,7 +85,8 @@ exports.clientOutput = {
 		publicPath: '/',
 		filename: '[name].[chunkhash].js',
 		sourceMapFilename: '[file].map',
-		chunkFilename: '[chunkhash].js'
+		chunkFilename: '[chunkhash].js',
+		clean: true
 	}
 };
 
@@ -118,55 +115,51 @@ exports.commonLoaders = {
 			},
 			{
 				test: /\.svg$/,
+				issuer: /\.(ts|tsx|js|jsx)$/,
 				use: [
 					{
-						loader:
-							'svg-sprite-loader?' +
-							JSON.stringify({
-								name: '[name]_[hash]',
-								prefixize: true
-							})
+						loader: 'svg-sprite-loader',
+						options: {
+							symbolId: '[name]_[hash:8]',
+							extract: false
+						}
 					}
 				],
 				exclude: /static/
 			},
 			{
+				test: /\.svg$/,
+				issuer: /\.(s?css|hbs)$/,
+				type: 'asset/resource',
+				generator: {
+					filename: '[path][name].[contenthash][ext]'
+				},
+				exclude: /static/
+			},
+			{
 				test: /\.(json|jpg|jpeg|png|gif|csv|eot|ttf|woff|woff2)$/,
-				use: [
-					{
-						loader: 'file-loader',
-						options: {
-							name: '[path][name].[ext]'
-						}
-					}
-				],
+				type: 'asset/resource',
+				generator: {
+					filename: '[path][name][ext]'
+				},
 				include: /static/
 			},
 			{
-				test: /\.(json|jpg|jpeg|png|gif|csv|eot|ttf|woff|woff2)$/,
-				use: [
-					{
-						loader: 'file-loader',
-						options: {
-							name: '[path][hash].[name].[ext]'
-						}
-					}
-				],
+				test: /\.(jpg|jpeg|png|gif|csv|eot|ttf|woff|woff2)$/,
+				type: 'asset/resource',
+				generator: {
+					filename: '[path][name].[contenthash][ext]'
+				},
 				exclude: /static/
 			},
 			{
 				test: /\.(ts|tsx)$/,
 				use: [
 					{
-						loader: 'react-hot-loader'
-					}
-				]
-			},
-			{
-				test: /\.(ts|tsx)$/,
-				use: [
-					{
-						loader: 'awesome-typescript-loader'
+						loader: 'ts-loader',
+						options: {
+							transpileOnly: true
+						}
 					}
 				]
 			}
@@ -192,12 +185,11 @@ exports.serverLoaders = {
 				test: /\.svg$/,
 				use: [
 					{
-						loader:
-							'svg-sprite-loader?' +
-							JSON.stringify({
-								name: '[name]_[hash]',
-								prefixize: true
-							})
+						loader: 'svg-sprite-loader',
+						options: {
+							symbolId: '[name]_[hash:8]',
+							extract: false
+						}
 					}
 				],
 				exclude: /static/
@@ -206,7 +198,10 @@ exports.serverLoaders = {
 				test: /\.(ts|tsx)$/,
 				use: [
 					{
-						loader: 'awesome-typescript-loader'
+						loader: 'ts-loader',
+						options: {
+							transpileOnly: true
+						}
 					}
 				]
 			}
@@ -223,51 +218,22 @@ exports.commonPlugins = function(NODE_ENV) {
 				chunks: ['app'],
 				NODE_ENV
 			}),
-			new ManifestPlugin()
+			new WebpackManifestPlugin({ publicPath: '' })
 		]
 	};
 };
 
-exports.serverPlugins = function() {
-	return {
-		plugins: [new CheckerPlugin(), new ManifestPlugin()]
-	};
+exports.serverPlugins = {
+	plugins: [new WebpackManifestPlugin({ publicPath: '' })]
 };
 
 exports.devServer = function(options) {
 	return {
 		devServer: {
-			inline: true,
 			historyApiFallback: true,
-
-			// Display only errors to reduce the amount of output.
-			stats: 'errors-only',
-
-			host: options.host, // Defaults to `localhost`
-			port: options.port // Defaults to 8080
+			host: options.host,
+			port: options.port
 		}
-	};
-};
-
-exports.clean = function(path) {
-	return {
-		plugins: [
-			new CleanWebpackPlugin([path], {
-				root: process.cwd()
-			})
-		]
-	};
-};
-
-exports.minify = function() {
-	return {
-		plugins: [
-			new webpack.optimize.UglifyJsPlugin({
-				compress: {
-					warnings: false
-				}
-			})
-		]
 	};
 };
 
@@ -280,20 +246,6 @@ exports.setFreeVariable = function(key, value) {
 	};
 };
 
-exports.extractBundle = function(options) {
-	const entry = {};
-	entry[options.name] = options.entries;
-
-	return {
-		entry: entry,
-		plugins: [
-			new webpack.optimize.CommonsChunkPlugin({
-				names: [options.name, 'manifest']
-			})
-		]
-	};
-};
-
 // `hashMethod` can either be 'hash' for dev or 'chunkhash` for // production.
 exports.extractSASS = function(paths, hashMethod, shouldMapSource) {
 	assert(
@@ -302,32 +254,49 @@ exports.extractSASS = function(paths, hashMethod, shouldMapSource) {
 	);
 
 	return {
+		ignoreWarnings: [{ module: /sass-loader/ }],
 		module: {
 			rules: [
 				{
 					test: /\.scss$/,
-					use: ExtractTextPlugin.extract({
-						fallback: 'style-loader',
-						//loader: 'css?sourceMap!sass?sourceMap!sass-resources'
-						//loader: 'css-loader!sass-loader'
-						use: shouldMapSource
-							? 'css-loader?sourceMap!sass-loader?sourceMap'
-							: 'css-loader!sass-loader'
-					}),
+					use: [
+						MiniCssExtractPlugin.loader,
+						{
+							loader: 'css-loader',
+							options: { sourceMap: !!shouldMapSource }
+						},
+						{
+							loader: 'sass-loader',
+							options: {
+								sourceMap: !!shouldMapSource,
+								sassOptions: {
+									quietDeps: true,
+									silenceDeprecations: [
+										'legacy-js-api',
+										'import',
+										'slash-div',
+										'global-builtin',
+										'mixed-decls',
+										'if-function'
+									]
+								}
+							}
+						}
+					],
 					include: paths
 				}
 			]
 		},
-		plugins: [new ExtractTextPlugin('[name].[' + hashMethod + '].css')]
+		plugins: [
+			new MiniCssExtractPlugin({
+				filename: '[name].[' + hashMethod + '].css'
+			})
+		]
 	};
 };
 
 exports.serverNodeSettings = {
 	node: {
-		console: false,
-		global: false,
-		process: false,
-		Buffer: false,
 		__filename: false,
 		__dirname: false
 	}

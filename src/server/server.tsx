@@ -15,7 +15,7 @@ const path = require('path');
 const compression = require('compression');
 
 // CMS
-import * as Prismic from 'prismic-javascript';
+import Prismic from 'prismic-javascript';
 import PrismicConfig from '../shared/ts/app/PrismicConfig';
 
 // DOM deps

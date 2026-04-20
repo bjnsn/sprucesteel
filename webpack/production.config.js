@@ -1,9 +1,8 @@
 const webpack = require('webpack');
-const pgk = require('../package.json');
-const merge = require('webpack-merge');
+const { merge } = require('webpack-merge');
 const parts = require('./parts');
-var CompressionPlugin = require('compression-webpack-plugin');
-var CopyWebpackPlugin = require('copy-webpack-plugin');
+const CompressionPlugin = require('compression-webpack-plugin');
+const CopyWebpackPlugin = require('copy-webpack-plugin');
 const path = require('path');
 
 const PATHS = parts.PATHS;
@@ -14,14 +13,7 @@ const VM_ENV = parts.virtualMachines.browser;
 
 const config = function(env) {
 	return merge(
-		{
-			module: {
-				/*noParse: [
-        // see: https://github.com/webpack/webpack/issues/198#issuecomment-104688430
-        //  /moment.js/,
-      ]*/
-			}
-		},
+		{ mode: 'production' },
 		parts.commonEntry,
 		parts.commonOutput,
 		parts.commonResolution,
@@ -29,12 +21,16 @@ const config = function(env) {
 		parts.commonLoaders,
 		{
 			plugins: [
-				new CopyWebpackPlugin([
-					{ from: path.join(PATHS.rootDir, '.htaccess') },
-					{ from: PATHS.publicDir }
-				]),
+				new CopyWebpackPlugin({
+					patterns: [
+						{
+							from: path.join(PATHS.rootDir, '.htaccess'),
+							noErrorOnMissing: true
+						}
+					]
+				}),
 				new CompressionPlugin({
-					asset: '[path].gz[query]',
+					filename: '[path][base].gz[query]',
 					algorithm: 'gzip',
 					test: /\.js$|\.json|\.css|\.csv$/,
 					threshold: 10240,
@@ -42,7 +38,6 @@ const config = function(env) {
 				})
 			]
 		},
-		parts.clean(PATHS.buildDir),
 		parts.setFreeVariable('process.env.NODE_ENV', NODE_ENV),
 		parts.setFreeVariable('process.env.VM_ENV', VM_ENV),
 		parts.setFreeVariable('process.env.router', env.router),

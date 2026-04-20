@@ -11,12 +11,6 @@ export default class Services extends React.PureComponent<IServicesPageData> {
 			<div className="services">
 				<div
 					className="img-slice"
-					style={{
-						backgroundSize: 'cover',
-						backgroundImage:
-							'url(/public/brand/paper_flowers_slice.jpg)',
-						height: '150px'
-					}}
 				/>
 				<div className="main-col">
 					<div className="col-shell">

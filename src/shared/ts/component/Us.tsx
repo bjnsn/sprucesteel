@@ -7,7 +7,8 @@ import PrismicConfig from '../app/PrismicConfig';
 
 export default class Us extends React.PureComponent<ICompanyPageData> {
 	render() {
-		const { description, people } = this.props;
+		const { description, people = [] } = this.props;
+
 		return (
 			<div className="us">
 				<div className="main-col">

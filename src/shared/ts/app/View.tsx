@@ -9,9 +9,6 @@ import Us from '../component/Us';
 import Footer from '../component/Footer';
 import { Section } from '../nav/state';
 import { ISiteData } from '../interfaces';
-import loadRootRelative from '../utils/loadRootRelative';
-import Prismic = require('prismic-javascript');
-import PrismicConfig from './prismicConfig';
 import StatelessRouterSetup from '../router/redux/StatelessRouterSetup';
 
 interface IMainProps {
@@ -31,6 +28,9 @@ class LowestCommonAncestor extends React.Component<IMainProps, any> {
 			<div>
 				<Header nav={nav} router={router} />
 				{(() => {
+					if (!data) {
+						return null;
+					}
 					switch (nav.section) {
 						case Section.our_company:
 							return <Us {...data.companypage} />;

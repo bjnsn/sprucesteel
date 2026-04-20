@@ -9,7 +9,7 @@ import {
 import { nav, NavStateAction, NavState } from '../nav/state';
 import { ISiteData } from '../interfaces';
 import PrismicConfig from '../app/PrismicConfig';
-import Prismic = require('prismic-javascript');
+import Prismic from 'prismic-javascript';
 import _ = require('lodash');
 import Ops from '../utils/Ops';
 
@@ -46,7 +46,7 @@ export function createStore(
 }
 
 export function prefetchData(initialState: any = {}): Promise<any> {
-	return Prismic.api(PrismicConfig.apiEndpoint, {
+	return Prismic.getApi(PrismicConfig.apiEndpoint, {
 		accessToken: PrismicConfig.accessToken
 	})
 		.then(api => {

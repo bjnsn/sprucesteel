@@ -1,14 +1,18 @@
 {
     "compilerOptions": {
         "target": "es5",
+        "lib": ["dom", "dom.iterable", "es2017"],
         "jsx": "react",
         "module": "commonjs",
+        "moduleResolution": "node",
         "noImplicitAny": false,
         "removeComments": true,
         "preserveConstEnums": true,
         "sourceMap": true,
         "allowJs": true,
-        "moduleResolution": "node",
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
+        "skipLibCheck": true,
         "outDir": "js"
     },
     "exclude": [

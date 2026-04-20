@@ -6,6 +6,11 @@
 
 
 .services {
+	.img-slice {
+		background-size: cover;
+		background-image: url(/public/brand/paper_flowers_slice.jpg);
+		height: 150px;
+	}
 	.main-col {
 		margin: 78px auto;
 		font-family: $SERIF;

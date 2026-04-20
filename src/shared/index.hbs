@@ -56,13 +56,7 @@
 
 <body>
     <div id="app-container">{{{html}}}</div>
-    <script>
-        /* Facilitates Prismic previews*/
-        window.prismic = {
-            endpoint: 'https://sprucesteel.cdn.prismic.io/api/v2'
-        };
-    </script>
-    <script type="text/javascript" src="https://static.cdn.prismic.io/prismic.min.js?new=true"></script>
+    <script async defer src="//static.cdn.prismic.io/prismic.js?repo=sprucesteel&new=true"></script>
     {{{appJS}}}
 </body>
 

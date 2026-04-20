@@ -5,13 +5,12 @@ import { History, Location as HistoryLocation } from 'history';
 import createBrowserHistory from 'history/createBrowserHistory';
 import createMemoryHistory from 'history/createMemoryHistory';
 import createHashHistory from 'history/createHashHistory';
-import {
-	parsePath,
-	createPath,
-	stripLeadingSlash,
-	stripPrefix,
-	addLeadingSlash
-} from 'history/PathUtils';
+function stripLeadingSlash(path: string): string {
+	return path.charAt(0) === '/' ? path.substr(1) : path;
+}
+function addLeadingSlash(path: string): string {
+	return path.charAt(0) === '/' ? path : '/' + path;
+}
 import { Store, Action } from 'redux';
 
 import { OtherAction, composeReducers, IReducer } from './typed';

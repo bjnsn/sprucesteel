@@ -1,6 +1,5 @@
 const webpack = require('webpack');
-const pgk = require('../package.json');
-const merge = require('webpack-merge');
+const { merge } = require('webpack-merge');
 const parts = require('./parts');
 const path = require('path');
 const PATHS = parts.PATHS;
@@ -17,16 +16,16 @@ const config = function(env) {
 
 	return merge(
 		{
+			mode: 'development',
 			devtool: SCSS_SOURCE_MAP
 				? 'source-map'
-				: 'cheap-module-eval-source-map'
+				: 'eval-cheap-module-source-map'
 		},
 		parts.commonEntry,
 		output,
 		parts.commonResolution,
 		parts.commonPlugins(NODE_ENV),
 		parts.commonLoaders,
-		parts.clean(PATHS.buildDir),
 		parts.setFreeVariable('process.env.NODE_ENV', NODE_ENV),
 		parts.setFreeVariable('process.env.VM_ENV', VM_ENV),
 		parts.setFreeVariable('process.env.router', env.router),
