@@ -3,7 +3,7 @@ import {
 	createTypedStore,
 	OtherAction,
 	IReducer,
-	composeReducers
+	composeReducers,
 } from '../router/redux/typed';
 
 import { nav, NavStateAction, NavState } from '../nav/state';
@@ -12,6 +12,7 @@ import PrismicConfig from '../app/PrismicConfig';
 import Prismic from 'prismic-javascript';
 import _ = require('lodash');
 import Ops from '../utils/Ops';
+import { IFooter, IHeader } from './interfaces';
 
 // union of applicable action types
 export type AppStateAction = OtherAction | NavStateAction;
@@ -23,7 +24,7 @@ export interface IAppState {
 
 export const appReducer = combineReducers({
 	nav,
-	data: s => s || 'data uninitialized' // identity (only bootstrapped data)
+	data: (s) => s || 'data uninitialized', // identity (only bootstrapped data)
 }) as IReducer<IAppState, AppStateAction>;
 
 let hasCreatedStore = false;
@@ -47,50 +48,59 @@ export function createStore(
 
 export function prefetchData(initialState: any = {}): Promise<any> {
 	return Prismic.getApi(PrismicConfig.apiEndpoint, {
-		accessToken: PrismicConfig.accessToken
+		accessToken: PrismicConfig.accessToken,
 	})
-		.then(api => {
+		.then((api) => {
 			return api
 				.query('', {
 					//ref: api.ref('Initial-Release'),
-					pageSize: 100
+					pageSize: 100,
 				} as any)
-				.then(resp => {
+				.then((resp) => {
 					function getProject(id: string) {
 						const { data } = itemsById[id];
 						return {
 							...data,
-							gallery: data.gallery.map(item => item.image)
+							gallery: data.gallery.map((item) => item.image),
 						};
 					}
 
-					const itemsById = _.keyBy(resp.results, r => r.id);
+					const itemsById = _.keyBy(resp.results, (r) => r.id);
 
 					const homepage = Ops.elvis(
-						_.find(resp.results, r => r.type === 'homepage'),
-						r => r.data
+						_.find(resp.results, (r) => r.type === 'homepage'),
+						(r) => r.data
 					);
 
+					const header = Ops.elvis(
+						_.find(resp.results, (r) => r.type === 'header'),
+						(r) => r.data
+					) as IHeader | undefined;
+					const footer = Ops.elvis(
+						_.find(resp.results, (r) => r.type === 'footer'),
+						(r) => r.data
+					) as IFooter | undefined;
+
 					const companypage = Ops.elvis(
-						_.find(resp.results, r => r.type === 'companypage'),
-						r => r.data
+						_.find(resp.results, (r) => r.type === 'companypage'),
+						(r) => r.data
 					);
 
 					const servicespage = Ops.elvis(
-						_.find(resp.results, r => r.type === 'servicespage'),
-						r => r.data
+						_.find(resp.results, (r) => r.type === 'servicespage'),
+						(r) => r.data
 					);
 
 					const clientsPageList = Ops.elvis(
-						_.find(resp.results, r => r.type === 'clientspage'),
-						r => r.data,
-						d => d.clients,
-						c => c || []
+						_.find(resp.results, (r) => r.type === 'clientspage'),
+						(r) => r.data,
+						(d) => d.clients,
+						(c) => c || []
 					);
 
 					const tempClients = resp.results
-						.filter(r => r.type === 'client')
-						.map(c => {
+						.filter((r) => r.type === 'client')
+						.map((c) => {
 							const data = c.data;
 							const clientsPageIndex = _.findIndex(
 								clientsPageList,
@@ -107,39 +117,41 @@ export function prefetchData(initialState: any = {}): Promise<any> {
 									highlight: data.highlight_image,
 									quote: {
 										text: data.quote_text,
-										attribution: data.quote_attribution
+										attribution: data.quote_attribution,
 									},
-									projects: data.projects.map(p =>
+									projects: data.projects.map((p) =>
 										getProject(p.project.id)
-									)
-								}
+									),
+								},
 							};
 						});
 
-					const clients = _.sortBy(tempClients, c =>
+					const clients = _.sortBy(tempClients, (c) =>
 						c.clientsPageIndex >= 0
 							? c.clientsPageIndex
 							: Number.POSITIVE_INFINITY
-					).map(c => ({
+					).map((c) => ({
 						...c.data,
-						includeInClientsPage: c.clientsPageIndex >= 0
+						includeInClientsPage: c.clientsPageIndex >= 0,
 					}));
 
 					return {
 						homepage,
 						servicespage,
 						companypage,
-						clients
+						clients,
+						header,
+						footer,
 					};
 				});
 			// api.query('', {}).then(resp => {
 			// 	debugger;
 			// });
 		})
-		.then(data => {
+		.then((data) => {
 			return {
 				...initialState,
-				data
+				data,
 			};
 		});
 

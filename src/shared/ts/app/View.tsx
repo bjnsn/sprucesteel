@@ -26,7 +26,7 @@ class LowestCommonAncestor extends React.Component<IMainProps, any> {
 
 		return (
 			<div>
-				<Header nav={nav} router={router} />
+				<Header nav={nav} router={router} data={data?.header} />
 				{(() => {
 					if (!data) {
 						return null;
@@ -38,7 +38,7 @@ class LowestCommonAncestor extends React.Component<IMainProps, any> {
 							return <Services {...data.servicespage} />;
 						case Section.clients:
 							let client = data.clients.filter(
-								c => c.id === nav.clientId
+								(c) => c.id === nav.clientId
 							)[0];
 
 							if (client) {
@@ -57,7 +57,7 @@ class LowestCommonAncestor extends React.Component<IMainProps, any> {
 							);
 					}
 				})()}
-				<Footer />
+				<Footer data={data?.footer} />
 			</div>
 		);
 	}
@@ -67,7 +67,7 @@ function mapStateToProps(state, ownProps) {
 	return {
 		nav: state.nav,
 		data: state.data,
-		store: ownProps.store
+		store: ownProps.store,
 	};
 }
 

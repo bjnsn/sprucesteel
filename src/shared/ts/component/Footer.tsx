@@ -1,9 +1,9 @@
 import React = require('react');
+import { IFooter } from '../app/interfaces';
 
-export default class Footer extends React.PureComponent<any> {
+export default class Footer extends React.PureComponent<{ data?: IFooter }> {
 	render() {
-		return (
-			<footer>© Spruce & Steel Design LLC. All Rights Reserved</footer>
-		);
+		const { data } = this.props;
+		return <footer>{data?.copyright}</footer>;
 	}
 }

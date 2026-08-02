@@ -2,7 +2,9 @@ import {
 	IClient,
 	IHomePageData,
 	IServicesPageData,
-	ICompanyPageData
+	ICompanyPageData,
+	IHeader,
+	IFooter,
 } from './app/interfaces';
 
 export interface ISiteData {
@@ -10,4 +12,6 @@ export interface ISiteData {
 	companypage: ICompanyPageData;
 	servicespage: IServicesPageData;
 	clients: IClient[];
+	header: IHeader;
+	footer: IFooter;
 }

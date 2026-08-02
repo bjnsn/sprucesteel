@@ -3,10 +3,12 @@ import RouterSetup from '../router/redux/RouterSetup';
 import { Section, NavState } from '../nav/state';
 import Icon from './Icon';
 import StatelessRouterSetup from '../router/redux/StatelessRouterSetup';
+import { IHeader } from '../app/interfaces';
 
 interface IProps {
 	nav: NavState;
 	router: StatelessRouterSetup<any>;
+	data?: IHeader;
 }
 
 interface IState {
@@ -37,7 +39,7 @@ export default class Header extends React.PureComponent<IProps> {
 	}
 
 	render() {
-		const { nav, router } = this.props;
+		const { nav, router, data } = this.props;
 
 		return (
 			<header>
@@ -48,7 +50,7 @@ export default class Header extends React.PureComponent<IProps> {
 						'',
 						'logo'
 					)}
-					<div className="description">WINDOW DISPLAY DESIGN</div>
+					<div className="description">{data?.description}</div>
 				</div>
 
 				{(() => {
@@ -68,16 +70,16 @@ export default class Header extends React.PureComponent<IProps> {
 								{[
 									{
 										label: 'Our Company',
-										section: Section.our_company
+										section: Section.our_company,
 									},
 									{
 										label: 'What We Do',
-										section: Section.what_we_do
+										section: Section.what_we_do,
 									},
 									{
 										label: 'Clients',
-										section: Section.clients
-									}
+										section: Section.clients,
+									},
 								].map((data, idx) => {
 									let classes = ['menu-item'];
 
@@ -93,8 +95,8 @@ export default class Header extends React.PureComponent<IProps> {
 												router,
 												router.encodeAsHref({
 													nav: {
-														section: data.section
-													}
+														section: data.section,
+													},
 												}),
 												data.label
 											)}

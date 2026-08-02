@@ -67,3 +67,11 @@ export interface IServicesPageData {
 export interface IHomePageData {
 	leadimage: IPrismicSlide;
 }
+
+export interface IHeader {
+	description: string;
+}
+
+export interface IFooter {
+	copyright: string;
+}
