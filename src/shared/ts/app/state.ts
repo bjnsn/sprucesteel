@@ -119,9 +119,12 @@ export function prefetchData(initialState: any = {}): Promise<any> {
 										text: data.quote_text,
 										attribution: data.quote_attribution,
 									},
-									projects: data.projects.map((p) =>
-										getProject(p.project.id)
-									),
+									projects: data.projects
+										.filter(
+											(p) => p.project.type === 'project'
+										)
+
+										.map((p) => getProject(p.project.id)),
 								},
 							};
 						});
