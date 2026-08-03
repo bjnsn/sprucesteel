@@ -6,7 +6,7 @@ import Icon from './Icon';
 import {
 	CSSTransition,
 	TransitionGroup,
-	Transition
+	Transition,
 } from 'react-transition-group';
 import PDOM = require('prismic-dom');
 
@@ -96,9 +96,9 @@ export default class Project extends React.PureComponent<IProps, IState> {
 						{(() => {
 							if (caption && caption.length) {
 								return (
-									<em className="caption">
+									<div className="caption">
 										{PDOM.RichText.asText(caption)}
-									</em>
+									</div>
 								);
 							}
 						})()}
@@ -107,7 +107,7 @@ export default class Project extends React.PureComponent<IProps, IState> {
 						{...{
 							project,
 							slideIndex,
-							incrementSlideIndexBy: this.incrementSlideIndexBy
+							incrementSlideIndexBy: this.incrementSlideIndexBy,
 						}}
 					/>
 				</div>

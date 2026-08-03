@@ -48,31 +48,35 @@
 		@extend %unselectable;
 
 		.project-head {
-			margin: 60px 0 0 0;
+			margin: 60px 0 24px 0;
+			display: flex;
+			justify-content: space-between;
+			align-items: end;
+
 
 			.project-title-bar {
-				float: left;
 				max-width: 50%;
+				margin: 0 0 0 16px;
 
 				h4 {
-					@include sans(10, 20);
+					@include serif(11, 24);
 					@extend %caps;
-					font-weight: bold;
 					color: #000;
-					margin: 0 0 8px 15px;
+					margin: 0 8px 0 0;
 					display: inline-block;
 				}
 
-				em {
-					@include serif(8, 20);
-					margin-left: 8px;
+				.caption {
+					// display: inline;
+					@include sans(11, 24);
+					font-style: normal;
 				}
 			}
 
 			.project-nav {
 				float: right;
 				@include sans(8, 16);
-				margin: 0 7px 0 20px;
+				margin: 4px 7px 4px 20px;
 
 				.nav-arrow {
 					display: inline-block;
@@ -103,12 +107,6 @@
 						opacity: 0.3;
 					}
 				}
-			}
-
-			&:after {
-				content: '';
-				display: block;
-				clear: both;
 			}
 		}
 
