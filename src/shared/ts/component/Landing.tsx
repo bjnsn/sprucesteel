@@ -29,7 +29,7 @@ export default class SlidesWrap extends React.PureComponent<IProps> {
 	}
 
 	render() {
-		const { leadimage } = this.props;
+		const { leadimage, hook, teaser } = this.props;
 
 		return (
 			<div className="slidesWrap">
@@ -37,7 +37,7 @@ export default class SlidesWrap extends React.PureComponent<IProps> {
 					<li>
 						{this.anchorWrap(
 							{
-								nav: { section: Section.clients }
+								nav: { section: Section.clients },
 							},
 							<SlideImage slide={leadimage} />
 						)}
@@ -46,14 +46,11 @@ export default class SlidesWrap extends React.PureComponent<IProps> {
 						<div className="slidesFooter active">
 							{this.anchorWrap(
 								{
-									nav: { section: Section.our_company }
+									nav: { section: Section.our_company },
 								},
 								<span>
-									<span className="smallCaps">
-										Telling Stories
-									</span>
-									We create art that connects people to your
-									shop and your story.
+									<span className="smallCaps">{hook}</span>
+									{teaser}
 								</span>,
 								{ className: 'slidesTout' }
 							)}

@@ -66,6 +66,8 @@ export interface IServicesPageData {
 
 export interface IHomePageData {
 	leadimage: IPrismicSlide;
+	hook: string;
+	teaser: string;
 }
 
 export interface IHeader {
