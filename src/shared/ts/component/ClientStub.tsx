@@ -17,7 +17,7 @@ export default class ClientStub extends React.PureComponent<IProps> {
 	render() {
 		const { client, router } = this.props;
 		const href = router.encodeAsHref({
-			nav: { section: Section.clients, clientId: client.id }
+			nav: { section: Section.clients, clientId: client.id },
 		});
 		return (
 			<div className="client-stub">
@@ -31,9 +31,7 @@ export default class ClientStub extends React.PureComponent<IProps> {
 					}
 					href={href}
 				>
-					<span className="position">
-						<h3>{PDOM.RichText.asText(client.shortName)}</h3>
-					</span>
+					<h3>{PDOM.RichText.asText(client.shortName)}</h3>
 				</a>
 			</div>
 		);
