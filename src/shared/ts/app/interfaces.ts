@@ -53,6 +53,7 @@ export interface IPerson {
 export interface ICompanyPageData {
 	description: PrismicStructuredText;
 	people: IPerson[];
+	background: PrismicStructuredText;
 }
 
 export interface IService {

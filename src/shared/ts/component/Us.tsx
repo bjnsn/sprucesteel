@@ -7,7 +7,7 @@ import PrismicConfig from '../app/PrismicConfig';
 
 export default class Us extends React.PureComponent<ICompanyPageData> {
 	render() {
-		const { description, people = [] } = this.props;
+		const { description, people = [], background } = this.props;
 
 		return (
 			<div className="us">
@@ -62,6 +62,14 @@ export default class Us extends React.PureComponent<ICompanyPageData> {
 								</React.Fragment>
 							);
 						})}
+						{background && (
+							<div className="history">
+								<RichText
+									render={background}
+									linkResolver={PrismicConfig.linkResolver}
+								/>
+							</div>
+						)}
 					</div>
 				</div>
 
