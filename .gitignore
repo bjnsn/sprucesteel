@@ -5,6 +5,9 @@
 /release
 /dist
 
+# local environment variables and secrets
+.env
+
 # editor files
 *.sublime-project
 *.sublime-workspace

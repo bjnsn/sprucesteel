@@ -40,6 +40,51 @@ body {
 }
 /** end sticky footer */
 
+.payment-result-page {
+	min-height: 100vh;
+	min-height: 100dvh;
+	display: flex;
+	flex-direction: column;
+}
+
+.payment-result {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	margin: 0 10rem;
+	padding: 2rem 0;
+	text-align: center;
+	overflow-wrap: anywhere;
+
+	h1 {
+		font-family: $SERIF;
+		font-size: 4rem;
+		line-height: 1.4;
+	}
+
+	.payment-reference {
+		color: #ccc;
+		margin-top: 1.5rem;
+		font-size: 1.4rem;
+	}
+
+	&.payment-result--error h1,
+	.payment-error-code {
+		font-size: 2rem;
+	}
+
+	.payment-error-code {
+		margin-top: 1.5rem;
+		font-family: monospace;
+	}
+
+	@media (max-width: $MOBILE_WIDTH) {
+		margin: 0 2rem;
+	}
+}
+
 footer {
 	@extend %body-width-element;
 	background: #fff;

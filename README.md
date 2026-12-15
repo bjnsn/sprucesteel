@@ -40,7 +40,7 @@ The Node version is pinned via Volta (`package.json` → `"volta"`). With Volta 
 
 ## Production deployment
 
-Production runs on a single EC2 host behind Nginx with a Let's Encrypt TLS certificate. The Express SSR bundle runs under systemd and is deployed via a release-directory rsync pattern.
+Production runs on a single AWS Lightsail instance behind Nginx with a Let's Encrypt TLS certificate. The Express SSR bundle runs under systemd and is deployed via a release-directory rsync pattern.
 
 Infrastructure-as-code lives in `infra/`:
 
@@ -51,7 +51,7 @@ Infrastructure-as-code lives in `infra/`:
 
 ### One-time server bootstrap
 
-Point DNS A-records for `sprucesteel.com` and `www.sprucesteel.com` at the EC2 instance's public IP **first** (use an Elastic IP so it survives reboots). Then open AWS Security Group inbound rules for TCP `80` and `443` from `0.0.0.0/0`.
+Point DNS A-records for `sprucesteel.com` and `www.sprucesteel.com` at the Lightsail instance's static IP **first**. Then allow inbound TCP ports `80` and `443` in the instance's Lightsail networking firewall.
 
 From your laptop:
 
@@ -86,7 +86,7 @@ This runs `deploy.sh`, which:
 Useful environment overrides:
 
     SKIP_BUILD=1 npm run deploy        # redeploy existing dist/ without rebuilding
-    DEPLOY_HOST=ec2-user@host npm run deploy
+    DEPLOY_HOST=ubuntu@host npm run deploy
 
 ### Rolling back
 
@@ -103,6 +103,55 @@ Useful environment overrides:
 
     # Manually start/stop/restart
     ssh ubuntu@sprucesteel.com "sudo systemctl [start|stop|restart] sprucesteel"
+
+### Production secrets
+
+`.env.example` is a local development template for `STRIPE_API_KEY`, `PAY_LINK_ENCRYPTION_KEY`, `PAY_LINK_SIGNING_KEY_HASH`, and `SITE_URL`. Copy it to `.env` for local use and fill in the values. `.env` is ignored by Git. The production deploy script does not copy `.env` to the Lightsail instance; production secrets are stored on the instance and provided to Node by systemd.
+
+On the Lightsail instance, create `/etc/sprucesteel/secrets.env` with the variables the server needs. For example:
+
+    sudo install -d -o root -g root -m 700 /etc/sprucesteel
+    sudo install -o root -g root -m 600 /dev/null /etc/sprucesteel/secrets.env
+    sudoedit /etc/sprucesteel/secrets.env
+
+Add one `NAME=value` assignment per line, such as `STRIPE_API_KEY=...`, `PAY_LINK_ENCRYPTION_KEY=...`, `PAY_LINK_SIGNING_KEY_HASH=...`, and `SITE_URL=https://sprucesteel.com`. Do not add `export`, and never commit real credentials. Restrict the file to root; systemd reads it and passes the values to the service process.
+
+Attach the file to the service with a systemd drop-in:
+
+    sudo systemctl edit sprucesteel
+
+Add:
+
+    [Service]
+    EnvironmentFile=/etc/sprucesteel/secrets.env
+
+Then apply the change and restart the app:
+
+    sudo systemctl daemon-reload
+    sudo systemctl restart sprucesteel
+    sudo systemctl status --no-pager sprucesteel
+
+The server code must read each credential from `process.env` (for example, `process.env.STRIPE_API_KEY`) before it is usable. Restart the service after changing the secrets file so Node receives the updated values.
+
+### Invoice payment links
+
+`/signpaylink` creates `/pay?token=...` links. The token encrypts the invoice number, USD amount in cents, and customer email with AES-256-GCM. `/pay` verifies the token before opening Stripe Checkout. Invoice numbers and email addresses must omit colons. Use $0.00 for a no-charge Checkout Session. Positive amounts must be at least $0.50 USD.
+
+Generate a separate 32-byte encryption key and save the printed assignment in `.env` or `/etc/sprucesteel/secrets.env`.
+
+    node -p '"PAY_LINK_ENCRYPTION_KEY=" + require("node:crypto").randomBytes(32).toString("hex")'
+
+New links have no time-based expiration. Replacing the encryption key invalidates all links created with the previous key. Keep the old `PAY_LINK_SIGNING_SECRET` configured only while previously issued HMAC links need to work. Remove it and restart the service to retire those links.
+
+The checked-in Nginx site config logs paths without query strings or referrers and suppresses request URLs in upstream error logs for `/pay`. On an existing server, merge the Nginx settings into the active config and preserve the Certbot TLS settings. Apply the `sprucesteel_path_only` access log format in both the HTTPS and HTTP redirect server blocks, and apply the `/pay` location and shared proxy settings in the HTTPS block. Run `sudo nginx -t` before reloading Nginx.
+
+Generate the form access key on your local machine. This command creates 32 random bytes, encodes them as the key you enter in the browser, and prints the SHA-256 digest of that exact key text.
+
+    node -e 'const { randomBytes, createHash } = require("node:crypto"); const key = randomBytes(32).toString("hex"); console.log("Form access key (save in your password manager)", key); console.log("PAY_LINK_SIGNING_KEY_HASH=" + createHash("sha256").update(key, "utf8").digest("hex"));'
+
+Save the form access key in your password manager. Put the `PAY_LINK_SIGNING_KEY_HASH` assignment in `.env` locally or `/etc/sprucesteel/secrets.env` in production. If upgrading, remove the old `PAY_LINK_SIGNING_KEY` assignment and restart the service after updating its environment.
+
+Open `/signpaylink` over HTTPS and enter the original form access key, invoice number, amount in USD (such as `150.40`), and customer email. Before creating the encrypted link, the form checks Stripe Checkout for a paid or completed no-charge session with the same invoice number. The check covers all Stripe customers.
 
 ### TLS renewal
 
