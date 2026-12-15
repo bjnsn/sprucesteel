@@ -21,6 +21,7 @@ import PrismicConfig from '../shared/ts/app/PrismicConfig';
 // DOM deps
 import renderHTML, { renderPaymentResult } from './html';
 import paymentRoute, { getPaymentResult, PaymentResult } from './paymentRoute';
+import { createPaymentRateLimiter } from './paymentRateLimit';
 import payLinkRouter from './payLinkRoute';
 import type { Response } from 'express';
 
@@ -35,6 +36,10 @@ registerRoutes(router);
 
 // Create Express server and pile on the middleware
 const app = express();
+// The production service binds here for the local Nginx proxy.
+if (process.env.HOST === '127.0.0.1') {
+	app.set('trust proxy', '127.0.0.1');
+}
 app.use(compression());
 // Make public assets available
 app.use('/public', express.static(path.join(__dirname, 'public')));
@@ -55,7 +60,7 @@ async function sendPaymentResult(
 }
 
 // Signed invoice payment links
-app.get('/pay', (req, res, next) =>
+app.get('/pay', createPaymentRateLimiter(), (req, res, next) =>
 	paymentRoute(req, res, (status, message, errorCode) =>
 		sendPaymentResult(res, { message, errorCode }, status)
 	).catch(next)

@@ -2,6 +2,7 @@ import * as crypto from 'crypto';
 import { Request, Response, Router, urlencoded } from 'express';
 import { escape } from 'lodash';
 import { getPaymentAmountError } from './paymentAmount';
+import { createPaymentRateLimiter } from './paymentRateLimit';
 import { hasSettledInvoice } from './paymentRoute';
 import {
 	encryptPaymentLink,
@@ -206,8 +207,10 @@ payLinkRouter
 		next();
 	})
 	.get((_req, res) => renderForm(res))
-	.post(urlencoded({ extended: false, limit: '8kb' }), (req, res, next) =>
-		generatePayLink(req, res).catch(next)
+	.post(
+		createPaymentRateLimiter(),
+		urlencoded({ extended: false, limit: '8kb' }),
+		(req, res, next) => generatePayLink(req, res).catch(next)
 	);
 
 export default payLinkRouter;
