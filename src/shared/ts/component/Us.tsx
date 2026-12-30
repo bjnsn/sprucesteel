@@ -77,7 +77,7 @@ export default class Us extends React.PureComponent<ICompanyPageData> {
 					<div className="contact">
 						<h5 className="label">Contact Us</h5>
 
-						<EmailAsync name="hello" domain="sprucesteel.com" />
+						<EmailAsync name="bonnie" domain="sprucesteel.com" />
 					</div>
 				</div>
 			</div>

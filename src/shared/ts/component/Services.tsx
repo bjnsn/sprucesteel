@@ -9,9 +9,7 @@ export default class Services extends React.PureComponent<IServicesPageData> {
 		const { services } = this.props;
 		return (
 			<div className="services">
-				<div
-					className="img-slice"
-				/>
+				<div className="img-slice" />
 				<div className="main-col">
 					<div className="col-shell">
 						{services.map((s, idx) => (
@@ -73,7 +71,7 @@ export default class Services extends React.PureComponent<IServicesPageData> {
 				<div className="left-col">
 					<div className="contact">
 						<h5 className="label">Contact Us</h5>
-						<EmailAsync name="hello" domain="sprucesteel.com" />
+						<EmailAsync name="bonnie" domain="sprucesteel.com" />
 					</div>
 				</div>
 			</div>

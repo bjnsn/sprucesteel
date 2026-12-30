@@ -14,12 +14,12 @@ export default class Clients extends React.PureComponent<IProps> {
 
 	render() {
 		let { clients, router } = this.props;
-		clients = clients.filter(c => c.includeInClientsPage);
+		clients = clients.filter((c) => c.includeInClientsPage);
 		return (
 			<div className="clients">
 				<div className="main-col">
 					<div className="col-shell">
-						{clients.map(client => {
+						{clients.map((client) => {
 							return (
 								<ClientStub
 									{...{ client, router }}
@@ -33,7 +33,7 @@ export default class Clients extends React.PureComponent<IProps> {
 				<div className="left-col">
 					<div className="contact">
 						<h5 className="label">Contact Us</h5>
-						<EmailAsync name="hello" domain="sprucesteel.com" />
+						<EmailAsync name="bonnie" domain="sprucesteel.com" />
 					</div>
 				</div>
 			</div>
