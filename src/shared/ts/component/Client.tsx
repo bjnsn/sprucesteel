@@ -46,7 +46,7 @@ export default class Client extends React.PureComponent<IProps> {
 				<div className="left-col">
 					<div className="contact">
 						<h5 className="label">Contact Us</h5>
-						<EmailAsync name="hello" domain="sprucesteel.com" />
+						<EmailAsync name="bonnie" domain="sprucesteel.com" />
 					</div>
 				</div>
 			</div>
